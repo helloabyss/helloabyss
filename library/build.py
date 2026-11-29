@@ -8,9 +8,15 @@ add a row to VIDEOS, run this, and republish the artifact with both files.
 import json, re, html, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 VIDEOS = [  # newest first
+    {'slug': 'tmi-4pct', 'channel': 'The Meticulous Investor', 'tag': 'TMI',
+     'date': '2026-11-29', 'dur': '0:33', 'gate': '26/26', 'thumbs': ['A', 'B'],
+     'stale': 'Morningstar updates its rate each December: re-check for the 2027 figure.'},
+    {'slug': 'tmi-networth', 'channel': 'The Meticulous Investor', 'tag': 'TMI',
+     'date': '2026-11-29', 'dur': '0:33', 'gate': '26/26', 'thumbs': ['A', 'B'],
+     'stale': 'Valid until the next Survey of Consumer Finances (~late 2029).'},
     {'slug': 'tmi-limits-2027', 'channel': 'The Meticulous Investor', 'tag': 'TMI',
      'date': '2026-11-29', 'dur': '0:36', 'gate': '26/26',
-     'stale': 'Valid for the 2027 tax year. Re-check when the 2028 limits land (~12 Nov 2027).'},
+     'thumbs': ['A'], 'stale': 'Valid for the 2027 tax year. Re-check when the 2028 limits land (~12 Nov 2027).'},
 ]
 
 def section(md, name):

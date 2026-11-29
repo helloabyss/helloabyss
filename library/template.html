@@ -49,6 +49,9 @@ h2{font:700 clamp(20px,3vw,26px)/1.2 var(--display);margin:0;text-wrap:balance}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;
   font:13px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:0;min-width:0}
 .box.long{max-height:260px;overflow:auto}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap}.thumbs figure{margin:0;display:flex;flex-direction:column;gap:4px;align-items:center}
+.thumbs img{width:96px;aspect-ratio:9/16;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.thumbs figcaption{font:500 11px var(--mono);color:var(--muted)}
 .note{color:var(--muted);font-size:13px;margin:0;max-width:65ch}
 .note b{color:var(--fg);font-weight:600}
 .empty{color:var(--muted);padding:40px 0;border-top:1px solid var(--line)}
@@ -106,6 +109,7 @@ function render(){
           <span class="pill">${esc(v.date)}</span><span class="pill">${esc(v.dur)}</span>
           <span class="pill ok">Gate ${esc(v.gate)}</span></div>
         <h2>${esc(v.title)}</h2>
+        ${(v.thumbs||[]).length ? `<div class="field"><span class="label">Thumbnails</span><div class="thumbs">${v.thumbs.map(t => `<figure><img src="thumbs/${v.slug}-${t}.jpg" alt="Thumbnail ${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join('')}</div></div>` : ''}
         ${field('Title', v.title, v.slug + '-t')}
         ${field('Description', v.desc, v.slug + '-d', true)}
         ${field('Hashtags', v.tags, v.slug + '-h')}

@@ -1,0 +1,10 @@
+{"variants": [
+ {"name": "thumb-A", "bg": "plates/BEACH.webm", "bg_t": 4.0, "top": 330, "zul": "nb-bust-shock", "zul_bottom": 300, "zul_h": 500,
+  "lines": [{"t": "THE 4% RULE", "size": 70, "color": "white"},
+            {"t": "4.7%", "size": 300, "color": "amber", "gap": 30},
+            {"t": "OR 3.9%?", "size": 150, "color": "white"}]},
+ {"name": "thumb-B", "bg": "plates/STORM.webm", "bg_t": 3.0, "top": 360, "zul": "nb-bust-skeptical", "zul_bottom": 300, "zul_h": 500,
+  "lines": [{"t": "$1M PAYS", "size": 90, "color": "white"},
+            {"t": "$47K", "size": 280, "color": "amber", "gap": 10},
+            {"t": "$39K", "size": 200, "color": "white", "strike": true}]}
+]}

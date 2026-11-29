@@ -387,15 +387,22 @@ const LAY = {
   },
 
   versus: (b, u) => {
-    const v = b.vs || {}, g = ease(clamp(u / .3, 0, 1)), g2 = ease(clamp((u - .25) / .3, 0, 1));
+    // b.cont: this beat continues the previous one (a long line split at a word
+    // onset), so hold the finished state instead of replaying the reveal.
+    const v = b.vs || {}, g = b.cont ? 1 : ease(clamp(u / .3, 0, 1)), g2 = b.cont ? 1 : ease(clamp((u - .25) / .3, 0, 1));
+    // Fit value and label to the card. Size was a fixed 140px, which only held
+    // for short values ("2%"): "$1.24M" clipped in its card and "$216K" ran out
+    // into the host column (tmi-networth, caught by gate V13). 0.64em is a
+    // measured average advance for this bold face (0.64 left values undersized).
+    const fit = (s, cap, inner) => Math.max(18, Math.min(cap, Math.floor(inner / (Math.max(1, String(s).length) * 0.56))));
     const col = (x, lab, val, hot, o, cw) =>
       '<div class="cardbox" style="left:' + x + 'px;top:' + (660 + (1 - o) * 36).toFixed(0) +
         'px;width:' + cw + 'px;height:540px;opacity:' + o.toFixed(3) +
         (hot ? ';border:5px solid ' + LOOK.accent : '') + '"></div>' +
       '<div class="lab" style="left:' + (x + 48) + 'px;top:' + (708 + (1 - o) * 36).toFixed(0) +
-        'px;font-size:30px;opacity:' + o.toFixed(3) + (hot ? ';color:' + LOOK.accent : '') + '">' + lab + '</div>' +
+        'px;font-size:' + fit(lab, 30, cw - 72) + 'px;opacity:' + o.toFixed(3) + (hot ? ';color:' + LOOK.accent : '') + '">' + lab + '</div>' +
       '<div class="big" style="left:' + (x + 48) + 'px;top:' + (766 + (1 - o) * 36).toFixed(0) +
-        'px;font-size:140px;opacity:' + o.toFixed(3) + (hot ? ';color:' + LOOK.accent : '') + '">' + val + '</div>';
+        'px;font-size:' + fit(val, 140, cw - 72) + 'px;opacity:' + o.toFixed(3) + (hot ? ';color:' + LOOK.accent : '') + '">' + val + '</div>';
     const CW = Math.floor((clearW(56, 968, 660, 540) - 64) / 2);
     return { chrome: col(56, v.la || '', v.va || '', false, g, CW) +
                      col(56 + CW + 64, v.lb || '', v.vb || '', true, g2, CW),
@@ -477,7 +484,7 @@ window.setFrame = async function (t) {
     hero.innerHTML = '<span class="l">' + txt + '</span>';
   } else {
     hero.innerHTML = [...txt].map((c, i) => {
-      const s = b.heroInstant ? 1 : clamp((u - i * 0.022) / 0.16, 0, 1), o = ease(s);
+      const s = (b.heroInstant || b.cont) ? 1 : clamp((u - i * 0.022) / 0.16, 0, 1), o = ease(s);
       const over = 1 + 0.16 * Math.sin(Math.PI * s) * (1 - s);
       return '<span class="l" style="opacity:' + o.toFixed(3) +
         ';transform:translateY(' + ((1 - o) * 46).toFixed(1) + 'px) scale(' + over.toFixed(3) + ')">' +
@@ -496,7 +503,7 @@ window.setFrame = async function (t) {
   sub.style.left = lay.left + 'px';
   sub.style.width = lay.width + 'px';
   sub.style.textAlign = lay.align;
-  sub.style.opacity = b.heroInstant ? 1 : ease(clamp(u / .18, 0, 1));
+  sub.style.opacity = (b.heroInstant || b.cont) ? 1 : ease(clamp(u / .18, 0, 1));
   const note = document.getElementById('note');
   note.textContent = b.note || '';
   note.style.top = (lay.heroTop + (b.heroSize || 250) * 0.92 + 26) + 'px';

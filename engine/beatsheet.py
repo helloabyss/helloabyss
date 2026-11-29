@@ -75,6 +75,8 @@ def build(dur, merge, beats, plate_len, channel, notice, host=None, look='warmda
         ptime[plate] = pt0 + (z - a)
         d = {'t0': round(a, 3), 't1': round(z, 3), 'plate': plate, 'layout': layout,
              'move': MOVES[n % 4], 'trans': TRANS[n % 2], 'pt0': round(pt0, 2)}
+        if not first:
+            d['cont'] = True   # reel.js holds the finished reveal instead of replaying it
         if hero: d['hero'] = hero
         if sub: d['sub'] = sub
         d.update({k: v for k, v in ex.items()
