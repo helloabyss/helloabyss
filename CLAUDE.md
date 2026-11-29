@@ -242,6 +242,15 @@ S3 (Adobe Stock licensed masters), PyPI and npm work. The saved **helloabyss**
 environment allows `elevenlabsusercontent.com`. **Start production sessions on it**,
 or narration and generated plates cannot be downloaded. A running session cannot switch.
 
+**When stuck on the Default network anyway, finish server-side (verified 2026-11-29,
+`tmi-limits-2027/build-state.md`):** render the picture locally and gate it, then PUT it to
+the **S3 URL from HeyGen `create_asset_upload`** (S3 is reachable), have ElevenLabs
+`creative_attach_reference_file` fetch the HeyGen asset URL, and mix in
+`creative_execute_sandbox` with `-c:v copy`. Run the qc.py audio measurements there and check that
+the video-stream MD5 matches the gated render. The master stays on the ElevenLabs flow for the
+owner to download. Keep each sandbox call short (under 50s): the MCP client times out at 60s
+even when the run succeeds, so measure in a separate call.
+
 ## Every render is gated — do not hand-check instead
 
 **Build with `engine/build.sh <dir> <out.mp4>`, never `reel.js` directly.** It
