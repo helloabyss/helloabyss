@@ -235,12 +235,11 @@ page that does not visibly contain the figure**, strips logos and images, and lo
 provenance. It needs the open internet, so run it on the owner's Mac. In the cloud container
 irs.gov, vanguard.com, wikipedia.org, google.com and news hosts are all refused.
 
-**Network, re-measured 2026-11-29 on the Default environment:** no allowed hosts.
-`elevenlabsusercontent.com` (where the ElevenLabs bridge now serves files),
-`ftcdn.net` (Adobe Stock previews) and `at.adobe.com` (Adobe uploads) are all refused;
-S3 (Adobe Stock licensed masters), PyPI and npm work. The saved **helloabyss**
-environment allows `elevenlabsusercontent.com`. **Start production sessions on it**,
-or narration and generated plates cannot be downloaded. A running session cannot switch.
+**Network, re-measured 2026-11-29 on the Default environment:** `elevenlabsusercontent.com`
+(where the ElevenLabs bridge now serves files) was **added by the owner on 2026-11-29**, so
+ElevenLabs downloads work in every session now. Still refused: `ftcdn.net` (Adobe Stock previews) and `at.adobe.com` (Adobe uploads) are all refused;
+S3 (Adobe Stock licensed masters), PyPI and npm work. Deliver every finished video **into the chat** with `SendUserFile` once it passes
+the gate. The owner said that sending him to a third-party site to fetch it is counter-productive.
 
 **When stuck on the Default network anyway, finish server-side (verified 2026-11-29,
 `tmi-limits-2027/build-state.md`):** render the picture locally and gate it, then PUT it to

@@ -3,8 +3,10 @@
 **State: MASTER BUILT AND GATED, 26/26.** Complete, not watched. A human must
 watch it with sound before upload.
 
-**The master:** ElevenLabs asset `p1AZg7WCGdMkjlWpiFJt`, `limits-2027.mp4`, 18.8 MB, in flow
-https://elevenlabs.io/app/flows/cwRuiQt3C2SejwG9YcP2 — download it from there.
+**The master:** `tmi-limits-2027/limits-2027.mp4` (gitignored; delivered to the owner in chat
+2026-11-29). The gated picture plus the mixed audio track, stream-copied. Full `engine/qc.py` run
+locally on this exact file: **26/26 PASS**. The picture MD5 `c904bdf4…` matches the render.
+Copy on ElevenLabs: asset `p1AZg7WCGdMkjlWpiFJt`, flow `cwRuiQt3C2SejwG9YcP2`.
 
 ## How it was finished despite the blocked network (the route, for next time)
 Neither direction worked directly: the narration sits on `elevenlabsusercontent.com`
