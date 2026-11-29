@@ -355,7 +355,31 @@ def run(root, mp4, d, caps):
             ', '.join(low[:4]) or 'clear', warn_only=True)
 
 
+# Waivers. CLAUDE.md: "To waive a finding, write which and why in that video's
+# PRODUCTION.md." A line `WAIVE V11: <reason>` turns that gate's BLOCK into
+# WAIVED, with the reason printed in the report, so a waiver is always visible
+# and never silent. Compliance (C*) and the fake-quotation gate (V10) cannot be
+# waived: those are not editorial calls.
+UNWAIVABLE = ('C1', 'C2', 'C3', 'V10')
+
+
+def waivers(root):
+    import re
+    p = os.path.join(root, 'PRODUCTION.md')
+    if not os.path.exists(p):
+        return {}
+    w = {}
+    for ln in open(p):
+        m = re.match(r'^\s*WAIVE\s+([A-Z]\d+)\s*:\s*(.+?)\s*$', ln)
+        if m and m.group(1) not in UNWAIVABLE:
+            w[m.group(1)] = m.group(2)
+    return w
+
+
 def emit(root, mp4, rows):
+    wv = waivers(root)
+    rows = [(n, g, 'WAIVED', ev + ' -- waived in PRODUCTION.md: ' + wv[n])
+            if sev == 'BLOCK' and n in wv else (n, g, sev, ev) for n, g, sev, ev in rows]
     blocks = [r for r in rows if r[2] == 'BLOCK']
     warns = [r for r in rows if r[2] == 'WARN']
     out = ['# QA-GATE: %s' % os.path.basename(root),
@@ -364,9 +388,10 @@ def emit(root, mp4, rows):
            '| # | Gate | Result | Evidence |', '|---|---|---|---|']
     for n, gate, sev, ev in rows:
         out.append('| %s | %s | %s | %s |' % (n, gate, sev, ev))
-    out += ['', '**OVERALL: %s** (%d of %d gates pass, %d blocking, %d warnings)'
+    out += ['', '**OVERALL: %s** (%d of %d gates pass, %d blocking, %d warnings, %d waived)'
             % ('PASS' if not blocks else 'FAIL',
-               len(rows) - len(blocks) - len(warns), len(rows), len(blocks), len(warns)),
+               len(rows) - len(blocks) - len(warns) - sum(r[2] == 'WAIVED' for r in rows),
+               len(rows), len(blocks), len(warns), sum(r[2] == 'WAIVED' for r in rows)),
             '', 'Not posted. A human must watch the file with sound before it goes out.']
     open(os.path.join(root, 'QA-GATE.md'), 'w').write('\n'.join(out) + '\n')
     for n, gate, sev, ev in rows:

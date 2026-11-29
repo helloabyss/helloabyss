@@ -68,7 +68,7 @@ no logos, compliance card, mandatory counter-evidence) are unchanged at any runt
 
 | Setting | Value |
 |---|---|
-| **PARADOCS10X narrator** | **Alex Wright – Informative — `0db3abd83c74452fb2460b0dd113daad`** (HeyGen). Confirmed by the channel owner 2026-10-25 |
+| **PARADOCS10X narrator** | **From 2026-11-29: ElevenLabs `eleven_v3`, voice `AyRP76uqZQgTZhqjfr3D`** (the playbook's PX voice, owner's instruction). Previously Alex Wright (HeyGen `0db3abd83c74452fb2460b0dd113daad`) |
 | **TMI narrator** | **Alex Wright**, or **Sheldon** — a HeyGen voice. Sheldon does not surface through `list_voices` (the `search`/`voice_type` filters are ignored and it returns the public list); get the id from the HeyGen app |
 | **Aaron** | `ESDuPqgyZIDDVZTlIrH7` (ElevenLabs). **Not the channel voice.** Used on the stickman long-form; superseded |
 | **Channel host** | **Zul** — see `CHARACTER-ZUL.md`. Code in `engine/zul.py`; never drawn by hand |
@@ -254,6 +254,36 @@ the **S3 URL from HeyGen `create_asset_upload`** (S3 is reachable), have ElevenL
 the video-stream MD5 matches the gated render. The master stays on the ElevenLabs flow for the
 owner to download. Keep each sandbox call short (under 50s): the MCP client times out at 60s
 even when the run succeeds, so measure in a separate call.
+
+## PARADOCS10X format — the playbook's, made better (owner, 2026-11-29)
+
+"Clone the same style for paradocs10x that the grok bot team did (same VO, cadence and overall
+flow) BUT make it 10x better optimizing it for clicks SEO and retention." So, for PX:
+- **Voice: ElevenLabs `eleven_v3`, voice `AyRP76uqZQgTZhqjfr3D`** ("Sheldon Calm Voice (2025)",
+  the playbook's PX voice). It replaces Alex Wright *for PX only*. No timestamps come back, so get
+  word timings from ElevenLabs Scribe (`creative_transcribe_audio`, 0 credits) on the final take.
+- **Flow:** open loop by ~2s, receipts (figures on cards with the source named), an interrupt
+  near 1/3, a spoken re-hook near 60% ("So why...?"), a two-sided close, a spoken debate question
+  that is also the description's last line and the pinned comment's opener. SEO tag list in paste-in.
+- **Runtime:** theirs ran 60s; the channel-data rule is <40s. The owner's instruction wins for
+  PX, recorded as `WAIVE V11:` in that video's PRODUCTION.md. Re-measure against retention.
+- No financial disclaimer unless a ticker or valuation appears; sourcing strip on the frame.
+  Keep the strip short enough to stay on one line (`OPENAI HELP CENTER · SOURCES BELOW`).
+
+## Thumbnails — `engine/thumbs.py`, A/B for every video
+
+Owner: "Get better at Thumbnails" / "a thumbnail that opens the door". The engine builds an A/B
+pair from `<dir>/thumbs.json` to written rules (one idea, at most 4 words plus a number, lead
+>= 200px, an open loop, the picture as subject, white setup / amber answer / red struck) and
+**measures** them: rendered line width against the 936px column (caught "STRAW|BERRY" and
+"$215,900" running off the edge), the word count, and the Shorts-UI zone. Both variants go on the
+Upload Shelf for the owner to pick.
+
+## Waivers are read by the gate
+
+`engine/qc.py` reads `WAIVE <gate>: <reason>` lines from the video's PRODUCTION.md and reports
+that gate as WAIVED with the reason. Compliance (C1-C3) and the fake-quotation gate (V10) cannot
+be waived.
 
 ## Every render is gated — do not hand-check instead
 

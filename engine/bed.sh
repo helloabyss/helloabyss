@@ -21,6 +21,6 @@ for ln in r.splitlines():
   -f lavfi -t "$DUR" -i "anoisesrc=color=brown:amplitude=0.30:sample_rate=48000" \
   -filter_complex "[1:a]lowpass=f=320,highpass=f=40,volume=-30dB,aformat=channel_layouts=stereo[bed];
                    [0:a][bed]amix=inputs=2:duration=first:weights=1 0.9:normalize=0[mix];
-                   [mix]loudnorm=I=-14:TP=-1.0:LRA=11[out]" \
+                   [mix]loudnorm=I=-14:TP=-1.5:LRA=11[out]" \
   -map "[out]" -ar 48000 -ac 2 -c:a pcm_s16le "$OUT"
 echo "bed laid: $OUT"

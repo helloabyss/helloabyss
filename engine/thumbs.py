@@ -59,7 +59,7 @@ def html(v, bg, zul):
         strike = ('<span style="position:absolute;left:-2%;right:-2%;top:52%;height:{h}px;'
                   'background:{r};transform:rotate(-6deg)"></span>').format(
                       h=max(10, ln['size'] // 12), r=COL['red']) if ln.get('strike') else ''
-        lines.append('<div style="position:relative;display:inline-block;font-size:%dpx;color:%s;'
+        lines.append('<div class="ln" style="position:relative;display:inline-block;font-size:%dpx;color:%s;'
                      'letter-spacing:%s;line-height:1.0;margin:0 0 %dpx">%s%s</div><br>' % (
                          ln['size'], c, '-0.03em' if ln['size'] > 120 else ('0' if ln['size'] >= 90 else '0.12em'),
                          ln.get('gap', 18), ln['t'], strike))
@@ -81,6 +81,14 @@ def check(v, png):
     bad = []
     words = sum(len(l['t'].split()) for l in v['lines'] if not any(ch.isdigit() for ch in l['t']))
     if words > 4: bad.append('%d headline words (max 4)' % words)
+    # Width, measured in the browser (px-tokens thumb-B ran 'STRAW|BERRY' off the
+    # right edge; a character-count estimate was too crude in both directions).
+    mj = png + '.json'
+    if os.path.exists(mj):
+        for t, w in json.load(open(mj)):
+            if w > 1080 - 144:
+                bad.append('"%s" renders %dpx wide, over the 936px text column' % (t, w))
+        os.remove(mj)
     big = max(l['size'] for l in v['lines'])
     if big < 200: bad.append('lead size %dpx < 200' % big)
     if big * 160 / 1080 < 26: bad.append('lead unreadable at 160px')
@@ -94,7 +102,7 @@ def check(v, png):
 SHOT_JS = """
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--no-sandbox']});
 const p=await b.newPage({viewport:{width:1080,height:1920}});
-for(const [h,o] of JSON.parse(process.argv[2])){await p.goto('file://'+h);await p.waitForTimeout(250);await p.screenshot({path:o});}
+for(const [h,o] of JSON.parse(process.argv[2])){await p.goto('file://'+h);await p.waitForTimeout(250);await p.screenshot({path:o});const w=await p.evaluate(()=>[...document.querySelectorAll('.ln')].map(e=>[e.textContent,Math.round(e.getBoundingClientRect().width)]));require('fs').writeFileSync(o+'.json',JSON.stringify(w));}
 await b.close();})();"""
 
 

@@ -8,6 +8,9 @@ add a row to VIDEOS, run this, and republish the artifact with both files.
 import json, re, html, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 VIDEOS = [  # newest first
+    {'slug': 'px-tokens', 'channel': 'PARADOCS10X', 'tag': 'PX',
+     'date': '2026-11-29', 'dur': '0:46', 'gate': '26/26 (V11 waived)', 'thumbs': ['A', 'B'],
+     'stale': 'Re-check the strawberry claim against current models before reposting.'},
     {'slug': 'tmi-4pct', 'channel': 'The Meticulous Investor', 'tag': 'TMI',
      'date': '2026-11-29', 'dur': '0:33', 'gate': '26/26', 'thumbs': ['A', 'B'],
      'stale': 'Morningstar updates its rate each December: re-check for the 2027 figure.'},
