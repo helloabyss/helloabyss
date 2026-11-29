@@ -222,6 +222,26 @@ What to copy, not just admire:
 - **Hard stops and staleness dates** written down where a claim goes off.
 - **Nothing is posted by the builder.** A human posts.
 
+## Clips must act out the line — `clip-scout` + `engine/screenrec.js`
+
+Owner, 2026-11-29: "Do better clips man. This is weak." The cut had a coin jar, a
+calculator and fanned cash. Those shots say "money" and nothing else. **Use the
+`clip-scout` agent (`.claude/agents/clip-scout.md`) for every video**: it scores each
+clip Literal/Specific/Motion/Clean, ships at 9/12, and bans the stock clichés.
+
+Its first tier is **`engine/screenrec.js`**: it screen-records the real source page,
+pushes in, and sweeps an amber marker across the exact figure. It **refuses to record a
+page that does not visibly contain the figure**, strips logos and images, and logs
+provenance. It needs the open internet, so run it on the owner's Mac. In the cloud container
+irs.gov, vanguard.com, wikipedia.org, google.com and news hosts are all refused.
+
+**Network, re-measured 2026-11-29 on the Default environment:** no allowed hosts.
+`elevenlabsusercontent.com` (where the ElevenLabs bridge now serves files),
+`ftcdn.net` (Adobe Stock previews) and `at.adobe.com` (Adobe uploads) are all refused;
+S3 (Adobe Stock licensed masters), PyPI and npm work. The saved **helloabyss**
+environment allows `elevenlabsusercontent.com`. **Start production sessions on it**,
+or narration and generated plates cannot be downloaded. A running session cannot switch.
+
 ## Every render is gated — do not hand-check instead
 
 **Build with `engine/build.sh <dir> <out.mp4>`, never `reel.js` directly.** It

@@ -15,7 +15,10 @@ clip, not at one frame.
 import subprocess, sys, os, tempfile
 from PIL import Image, ImageStat
 
-FF = '/usr/local/lib/python3.11/dist-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2'
+import glob as _glob
+# Resolve the static ffmpeg by glob: the pinned v7.0.2 path broke when a fresh
+# container installed imageio-ffmpeg 9.x. Falls back to the system ffmpeg.
+FF = (sorted(_glob.glob('/usr/local/lib/python3.11/dist-packages/imageio_ffmpeg/binaries/ffmpeg-linux-*')) or ['ffmpeg'])[-1]
 f = sys.argv[1]
 lo, hi = 8.0, 200.0           # mean luma window for a usable plate
 SCRIM_AT = 120.0              # above this, type needs chrome or the foot scrim

@@ -8,7 +8,7 @@
 # Chromium here has no H.264 decoder, so a VP9 copy is written for reel.js.
 set -e
 D=$1; NAME=$2; URL=$3; TRIM=${4:-6}; BRI=${5:--0.13}; SAT=${6:-0.22}
-FF=/usr/local/lib/python3.11/dist-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2
+FF=$(ls /usr/local/lib/python3.11/dist-packages/imageio_ffmpeg/binaries/ffmpeg-linux-* 2>/dev/null | tail -1); FF=${FF:-ffmpeg}
 HERE=$(dirname "$0")
 mkdir -p "$D"
 curl -sS -L -o "$D/_raw.mov" "$URL"

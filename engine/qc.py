@@ -23,7 +23,10 @@ one later without knowing what it was holding back.
 """
 import json, os, re, subprocess, sys, tempfile
 
-FF = '/usr/local/lib/python3.11/dist-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2'
+import glob as _glob
+# Resolve the static ffmpeg by glob: the pinned v7.0.2 path broke when a fresh
+# container installed imageio-ffmpeg 9.x. Falls back to the system ffmpeg.
+FF = (sorted(_glob.glob('/usr/local/lib/python3.11/dist-packages/imageio_ffmpeg/binaries/ffmpeg-linux-*')) or ['ffmpeg'])[-1]
 W, H = 1080, 1920
 MAX_WORDS_FRAME = 8        # playbook gate 11
 MAX_WORDS_CAPTION = 3      # playbook: "Captions <= 3 words"

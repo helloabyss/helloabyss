@@ -12,7 +12,10 @@ performs. Word timings are divided by the same factor so alignment holds.
 """
 import sys, os, json, subprocess, urllib.request
 
-FF = '/usr/local/lib/python3.11/dist-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v7.0.2'
+import glob as _glob
+# Resolve the static ffmpeg by glob: the pinned v7.0.2 path broke when a fresh
+# container installed imageio-ffmpeg 9.x. Falls back to the system ffmpeg.
+FF = (sorted(_glob.glob('/usr/local/lib/python3.11/dist-packages/imageio_ffmpeg/binaries/ffmpeg-linux-*')) or ['ffmpeg'])[-1]
 
 
 def run(a, **k):
