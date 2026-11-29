@@ -240,6 +240,11 @@ irs.gov, vanguard.com, wikipedia.org, google.com and news hosts are all refused.
 ElevenLabs downloads work in every session now. Still refused: `ftcdn.net` (Adobe Stock previews) and `at.adobe.com` (Adobe uploads) are all refused;
 S3 (Adobe Stock licensed masters), PyPI and npm work. Deliver every finished video **into the chat** with `SendUserFile` once it passes
 the gate. The owner said that sending him to a third-party site to fetch it is counter-productive.
+**And add it to the Upload Shelf**, the owner's video library in the Claude app:
+https://claude.ai/artifact/NehK1Nwf9HyMrzaidSg6qm (source in `library/`). Make a viewing copy
+of 15 MB or less in `library/videos/<slug>.mp4` (gitignored, since it contains licensed stock)
+and a 540×960 poster in `library/thumbs/<slug>.jpg`, add the row to `VIDEOS` in `library/build.py`,
+run it, and republish `library/index.html` with those two files. Files already on the page persist.
 
 **When stuck on the Default network anyway, finish server-side (verified 2026-11-29,
 `tmi-limits-2027/build-state.md`):** render the picture locally and gate it, then PUT it to

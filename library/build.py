@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""Build library/index.html from each shipped video's paste-in.md.
+
+Add a video: put its viewing copy in library/videos/<slug>.mp4 (<=15 MB; the
+Artifact host caps binary files there), its poster in library/thumbs/<slug>.jpg,
+add a row to VIDEOS, run this, and republish the artifact with both files.
+"""
+import json, re, html, pathlib
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+VIDEOS = [  # newest first
+    {'slug': 'tmi-limits-2027', 'channel': 'The Meticulous Investor', 'tag': 'TMI',
+     'date': '2026-11-29', 'dur': '0:36', 'gate': '26/26',
+     'stale': 'Valid for the 2027 tax year. Re-check when the 2028 limits land (~12 Nov 2027).'},
+]
+
+def section(md, name):
+    m = re.search(r'^## ' + re.escape(name) + r'\s*\n(.*?)(?=^## |\Z)', md, re.S | re.M)
+    if not m: return ''
+    body = m.group(1).strip()
+    code = re.search(r'```\n?(.*?)```', body, re.S)
+    return (code.group(1) if code else body).strip()
+
+rows = []
+for v in VIDEOS:
+    md = (ROOT / v['slug'] / 'paste-in.md').read_text()
+    rows.append(dict(v, title=section(md, 'Title'), desc=section(md, 'Description'),
+                     tags=section(md, 'Hashtags'), pin=section(md, 'Pinned comment')))
+data = json.dumps(rows, ensure_ascii=False).replace('</', '<\\/')
+tpl = (ROOT / 'library' / 'template.html').read_text()
+(ROOT / 'library' / 'index.html').write_text(tpl.replace('/*DATA*/[]', data))
+print('library/index.html:', len(rows), 'video(s)')

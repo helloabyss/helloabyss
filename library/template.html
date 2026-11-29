@@ -1,0 +1,131 @@
+<title>Upload Shelf</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a shelf of finished shorts. Each row = the phone-sized player on the
+   left, everything needed to upload it (title, description, tags, pin) on the right. */
+:root{
+  /* The channels' warm-dark look, chosen by the owner 2026-10-26. One deliberate dark theme. */
+  --bg:#17110f; --panel:#221917; --raise:#2c211e; --line:#3d2e29;
+  --fg:#f3ebe2; --muted:#b5a59a; --amber:#e8a33a; --ok:#8fc58a;
+  --display:'Space Grotesk',system-ui,sans-serif;
+  --body:'Inter',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px}
+h1{font:700 clamp(28px,5vw,40px)/1.05 var(--display);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:6px 0 0;max-width:60ch}
+.count{font:500 12px var(--mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 12px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);
+  background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{color:var(--bg);background:var(--amber);border-color:var(--amber)}
+.chip:focus-visible,.copy:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.video{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;
+  padding-top:28px;border-top:1px solid var(--line)}
+.player{width:100%;max-width:300px;aspect-ratio:9/16;border-radius:14px;overflow:hidden;
+  background:#000;border:1px solid var(--line)}
+.player video{width:100%;height:100%;display:block;object-fit:cover;background:#000}
+.meta{min-width:0;display:flex;flex-direction:column;gap:18px}
+.line1{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{font:600 11px var(--body);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--amber);border:1px solid var(--amber);border-radius:4px;padding:2px 7px}
+.pill{font:500 12px var(--mono);color:var(--muted);background:var(--raise);border-radius:4px;padding:3px 8px;
+  font-variant-numeric:tabular-nums}
+.pill.ok{color:var(--ok)}
+h2{font:700 clamp(20px,3vw,26px)/1.2 var(--display);margin:0;text-wrap:balance}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fhead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.label{font:600 11px var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.copy{font:600 12px var(--body);color:var(--fg);background:var(--raise);border:1px solid var(--line);
+  border-radius:6px;padding:5px 10px;cursor:pointer;white-space:nowrap}
+.copy.done{color:var(--bg);background:var(--ok);border-color:var(--ok)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;
+  font:13px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:0;min-width:0}
+.box.long{max-height:260px;overflow:auto}
+.note{color:var(--muted);font-size:13px;margin:0;max-width:65ch}
+.note b{color:var(--fg);font-weight:600}
+.empty{color:var(--muted);padding:40px 0;border-top:1px solid var(--line)}
+@media (max-width:700px){
+  .video{grid-template-columns:minmax(0,1fr)}
+  .player{max-width:340px;margin:0 auto}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Upload Shelf</h1>
+      <p class="sub">Finished shorts, ready to post. Watch each one with sound first. Every field copies in one tap.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+      <span class="count" id="count"></span>
+      <div class="filters" id="filters" role="group" aria-label="Filter by channel"></div>
+    </div>
+  </header>
+  <main id="list"></main>
+</div>
+
+<script>
+const VIDEOS = /*DATA*/[];
+const list = document.getElementById('list');
+const filters = document.getElementById('filters');
+let current = 'ALL';
+try { current = localStorage.getItem('shelf-filter') || 'ALL'; } catch (e) {}
+
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function field(label, text, id, long){
+  if (!text) return '';
+  return `<div class="field"><div class="fhead"><span class="label">${label}</span>
+    <button class="copy" type="button" data-copy="${id}">Copy</button></div>
+    <pre class="box${long ? ' long' : ''}" id="${id}">${esc(text)}</pre></div>`;
+}
+
+function render(){
+  const tags = [...new Set(VIDEOS.map(v => v.tag))];
+  if (!tags.includes(current) && current !== 'ALL') current = 'ALL';
+  filters.innerHTML = tags.length > 1 ? ['ALL', ...tags].map(t =>
+    `<button class="chip" type="button" data-f="${t}" aria-pressed="${t === current}">${t === 'ALL' ? 'All' : t}</button>`).join('') : '';
+  const shown = VIDEOS.filter(v => current === 'ALL' || v.tag === current);
+  document.getElementById('count').textContent = shown.length + (shown.length === 1 ? ' video' : ' videos');
+  if (!shown.length) { list.innerHTML = '<p class="empty">No videos on the shelf yet.</p>'; return; }
+  list.innerHTML = shown.map(v => `
+    <article class="video" id="${v.slug}">
+      <div class="player"><video controls playsinline preload="metadata"
+        poster="thumbs/${v.slug}.jpg" src="videos/${v.slug}.mp4"></video></div>
+      <div class="meta">
+        <div class="line1"><span class="tag">${esc(v.channel)}</span>
+          <span class="pill">${esc(v.date)}</span><span class="pill">${esc(v.dur)}</span>
+          <span class="pill ok">Gate ${esc(v.gate)}</span></div>
+        <h2>${esc(v.title)}</h2>
+        ${field('Title', v.title, v.slug + '-t')}
+        ${field('Description', v.desc, v.slug + '-d', true)}
+        ${field('Hashtags', v.tags, v.slug + '-h')}
+        ${field('Pinned comment', v.pin, v.slug + '-p')}
+        <p class="note"><b>Before posting:</b> watch it once with sound. ${esc(v.stale || '')}</p>
+      </div>
+    </article>`).join('');
+}
+
+document.addEventListener('click', async e => {
+  const f = e.target.closest('[data-f]');
+  if (f) { current = f.dataset.f; try { localStorage.setItem('shelf-filter', current); } catch (err) {} render(); return; }
+  const b = e.target.closest('[data-copy]');
+  if (!b) return;
+  const el = document.getElementById(b.dataset.copy);
+  try { await navigator.clipboard.writeText(el.textContent); b.textContent = 'Copied'; }
+  catch (err) { const r = document.createRange(); r.selectNodeContents(el);
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected'; }
+  b.classList.add('done');
+  setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1600);
+});
+render();
+</script>

@@ -46,3 +46,6 @@ __pycache__/
 # Plate frames decoded by reel.js on first run; rebuilt automatically when a
 # plate changes. Large and fully derived.
 */plates/.frames/
+
+# Video library viewing copies (contain licensed stock; the page publishes them, git does not)
+library/videos/
