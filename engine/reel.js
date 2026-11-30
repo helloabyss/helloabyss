@@ -93,12 +93,12 @@ html,body{width:${W}px;height:${H}px;background:${LOOK.ground};overflow:hidden;
 #stage{position:absolute;inset:0;overflow:hidden}
 /* BASE -- live photographic footage, graded on ingest by getplate.sh. The
    first version of this file used <img> and silently rendered black plates. */
-.plate{position:absolute;left:-10%;top:-10%;width:120%;height:120%;
+.plate{position:absolute;left:-3%;top:-3%;width:106%;height:106%;
   object-fit:cover;display:none;will-change:transform}
 .plate.on{display:block}
 /* Near-black vignette so type always has something to sit on */
 #vig{position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(ellipse at 50% 42%,${LOOK.vig}.10) 0%,${LOOK.vig}.52) 58%,${LOOK.vig}.90) 100%)}
+  background:radial-gradient(ellipse at 50% 42%,${LOOK.vig}.03) 0%,${LOOK.vig}.26) 62%,${LOOK.vig}.66) 100%)}
 #grain{position:absolute;inset:0;opacity:.055;pointer-events:none;mix-blend-mode:overlay}
 /* MID -- motion graphics over the imagery */
 #mid{position:absolute;inset:0}
@@ -336,8 +336,8 @@ const LAY = {
   // the lit part of the frame, where cream on 170-luma footage disappears.
   full: (b, u) => ({ chrome:
       '<div class="pane" style="left:0;top:0;width:1080px;height:1920px;background:' +
-      'linear-gradient(transparent 26%,' + LOOK.ground + '66 46%,' + LOOK.ground +
-      'ee 62%,' + LOOK.ground + ' 76%)"></div>',
+      'linear-gradient(transparent 40%,' + LOOK.ground + '50 52%,' + LOOK.ground +
+      'b8 66%,' + LOOK.ground + 'd8 80%,' + LOOK.ground + 'b0 100%)"></div>',
     heroTop: b.heroY || 1035, align: 'left', left: 70,
     width: clearW(70, 940, b.heroY || 1035, 230) }),
 
@@ -350,8 +350,8 @@ const LAY = {
   //   fullbleed  -- type alone on the picture, no panel, no card, no band
   topper: (b, u) => ({ chrome:
       '<div class="pane" style="left:0;top:0;width:1080px;height:1920px;background:' +
-      'linear-gradient(' + LOOK.ground + ' 0%,' + LOOK.ground + 'ee 22%,' +
-      LOOK.ground + '55 36%,transparent 52%)"></div>' +
+      'linear-gradient(' + LOOK.ground + 'e8 0%,' + LOOK.ground + 'c8 18%,' +
+      LOOK.ground + '40 32%,transparent 44%)"></div>' +
       '<div class="band" style="left:70px;top:' + (150 + (1 - ease(clamp(u / .3, 0, 1))) * 14).toFixed(0) +
         'px;width:' + (110 * ease(clamp(u / .3, 0, 1))).toFixed(0) + 'px;height:7px"></div>',
     heroTop: 250, align: 'left', left: 70, width: clearW(70, 940, 196, 260), subTop: 196 }),
@@ -362,14 +362,14 @@ const LAY = {
       // background" STYLE-GUIDE.md section 1 forbids. The picture has to stay
       // the base layer; the type earns its legibility from its own shadow.
       '<div class="pane" style="left:0;top:0;width:1080px;height:1920px;background:' +
-      'radial-gradient(ellipse at 50% 46%,' + LOOK.ground + '26 0%,' +
-      LOOK.ground + '70 58%,' + LOOK.ground + 'b0 100%)"></div>',
+      'radial-gradient(ellipse at 50% 46%,' + LOOK.ground + '18 0%,' +
+      LOOK.ground + '48 58%,' + LOOK.ground + '90 100%)"></div>',
     heroTop: b.heroY || 760, align: 'left', left: 70,
     width: clearW(70, 970, 660, 320), subTop: 660,
     heroShadow: '0 6px 18px rgba(0,0,0,.95),0 14px 70px rgba(0,0,0,.9)' }),
 
   split: (b, u) => ({ chrome:
-      '<div class="pane" style="left:0;top:1020px;width:1080px;height:900px"></div>' +
+      '<div class="pane" style="left:0;top:900px;width:1080px;height:1020px;background:linear-gradient(transparent 0%,' + LOOK.ground + 'c0 14%,' + LOOK.ground + 'd8 60%,' + LOOK.ground + 'b0 100%)"></div>' +
       '<div class="band" style="left:0;top:1014px;width:' +
         (1080 * ease(clamp(u / .35, 0, 1))).toFixed(0) + 'px;height:6px"></div>',
     heroTop: 1070, align: 'left', left: 70, width: clearW(70, 940, 1070, 230) }),
@@ -490,7 +490,10 @@ window.setFrame = async function (t) {
     if (LOOK.style === 'broadsheet') for (const [tp, k] of PULSES) {
       if (t >= tp && t - tp < 0.6) kick += k * Math.exp(-(t - tp) / 0.16);
     }
-    el.style.transform = 'scale(' + ((1.06 + sc * .9) * (1 + kick)).toFixed(4) + ') translate(' + dx + 'px,' + dy + 'px)';
+    // Was scale(1.06 + sc*.9) with sc starting at 1.0: every plate rendered at ~2x
+    // inside a 120% box, ~2.4x in all, which is why footage read soft and cropped
+    // (owner 2026-11-30: "the background visuals are lame"). Now 1.0-1.13x.
+    el.style.transform = 'scale(' + ((1.0 + (sc - 1) * .9) * (1 + kick)).toFixed(4) + ') translate(' + dx + 'px,' + dy + 'px)';
   }
   const lay = (LAY[b.layout] || LAY.full)(b, u, t);
   document.getElementById('chrome').innerHTML = lay.chrome;
