@@ -139,6 +139,8 @@ def run(root, mp4, d, caps):
         n += len(str(g.get('la', '')).split()) + len(str(g.get('lb', '')).split())
         if b.get('layout') == 'chop':     # the word + one 'TOKEN n' label per chunk
             n += 1 + 2 * len(b.get('chunks') or [1])
+        if b.get('layout') == 'timeline':  # each node: its date (one unit) + its label
+            n += sum(1 + len(str(e[1]).split()) for e in (b.get('events') or []))
         if b.get('layout') == 'spell':    # the word + the counter + its label
             n += 1 + 1 + 2
         if n > worst:
@@ -326,8 +328,17 @@ def run(root, mp4, d, caps):
     elif chan == 'PX':
         row('C1', 'PX: on-frame sourcing strip present', bool(notice.strip()),
             repr(notice[:70]))
-        row('C2', 'PX: no finance disclaimer (nothing to disclaim)', not has_fin,
-            'notice=%r' % notice[:50])
+        # CLAUDE.md test: a PX video that names a ticker, values a company or
+        # quotes a share move gets the full money-channel card. beats.json
+        # declares it ('finance': true); then the card is REQUIRED, not banned.
+        # (px-nvidia-11days, the first PX documentary on a share price.)
+        if d.get('finance'):
+            row('C2', 'PX finance video (ticker/share moves): "Educational only. Not financial advice." on frame',
+                bool(re.search(r'educational only\.? not financial advice', notice, re.I)),
+                'notice=%r' % notice[:60])
+        else:
+            row('C2', 'PX: no finance disclaimer (nothing to disclaim)', not has_fin,
+                'notice=%r' % notice[:50])
         row('C3', 'PX: no host (Zul is the money channel only)',
             not d.get('host'), 'host=%s' % ('PRESENT - wrong channel' if d.get('host') else 'none'))
     else:

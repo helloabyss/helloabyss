@@ -61,6 +61,9 @@ def cues(beats):
             # only on a change of SCENE (plate), not every graphic swap: eleven
             # whooshes in 46s read as a preset, not as design (first mix)
             out.append((t0, 'whoosh', None))
+        if lay == 'timeline' and not b.get('cont'):
+            out.append((t0 + 0.15, 'whoosh', -26))          # the playhead travels
+            out.append((t0 + 0.85, 'error' if b.get('hot') else 'pop', None))
         if b.get('riser'):
             out.append((t0, 'riser', None))
         if b.get('bad') and not b.get('cont'):
@@ -69,7 +72,11 @@ def cues(beats):
             for i, t in enumerate(b.get('tiles', [])):
                 if t.get('mark'):
                     out.append((t0 + (0.45 + i * 0.1 + 0.12) * d, 'chime' if t['mark'] == 'ok' else 'error', None))
-        if lay == 'mpanel' and not b.get('cont'):
+        if lay == 'mpanel' and b.get('rowsAt'):
+            for i, r in enumerate(b.get('rows', [])):
+                if t0 <= b['rowsAt'][i] < b['t1']:
+                    out.append((b['rowsAt'][i] + 0.05, 'error' if r[1] == 'bad' else 'pop', None))
+        elif lay == 'mpanel' and not b.get('cont'):
             for i, r in enumerate(b.get('rows', [])):
                 out.append((t0 + (0.12 + i * 0.14 + 0.06) * d, 'error' if r[1] == 'bad' else 'pop', None))
         if b.get('count') and not b.get('cont'):

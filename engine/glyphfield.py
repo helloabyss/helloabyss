@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Token field: a living ground for AI explainers, made here, not borrowed.
 
-    python3 engine/glyphfield.py <out.webm> [W H] [seconds]
+    python3 engine/glyphfield.py <out.webm> [W H] [seconds] [chunks.txt, '|'-separated]
+
+The ground is the story's own material: tokens for a story about reading, the
+tape (tickers, dates, moves) for a story about a market.
 
 Owner, 2026-11-30: don't copy the reference video as a style bible. The reference
 put its diagrams over space because its story WAS space. For a story about how a
@@ -24,7 +27,7 @@ FF = (sorted(glob.glob('/usr/local/lib/python3.11/dist-packages/imageio_ffmpeg/b
 FONT = (glob.glob('/usr/share/fonts/truetype/jetbrains-mono/*Regular*.ttf') or
         glob.glob('/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf'))[0]
 random.seed(11)
-CHUNKS = ['straw', 'berry', ' the', 'ing', ' to', 'ken', ' model', ' read', 'er', ' word', 's', ' chunk',
+CHUNKS = open(sys.argv[5]).read().split('|') if len(sys.argv) > 5 else ['straw', 'berry', ' the', 'ing', ' to', 'ken', ' model', ' read', 'er', ' word', 's', ' chunk',
           ' count', ' let', 'ters', ' AI', ' fast', ' bill', ' con', 'text', ' limit', ' spell', ' out',
           ' 4', ' char', 'acters', ' 100', ' 75', ' why', ' never', ' sees', ' inside', ' compute', ' is']
 

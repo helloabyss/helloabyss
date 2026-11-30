@@ -51,3 +51,4 @@ __pycache__/
 library/videos/
 engine/audio/*
 !engine/audio/manifest.json
+px-nvidia-11days/raw/

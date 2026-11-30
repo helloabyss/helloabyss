@@ -496,11 +496,13 @@ const LAY = {
       (b.credit ? '<div class="mcred">' + b.credit + '</div>' : ''),
       heroTop: -9999, align: 'center', left: 40, width: 1000 };
   },
-  mpanel: (b, u) => {
+  mpanel: (b, u, t) => {
     const rows = b.rows || [], Y0 = b.rowsY || 640, g = b.cont ? 1 : ease(clamp(u / .2, 0, 1));
     let h = b.hero ? '<div class="mg" style="left:0;width:1080px;top:' + (Y0 - 190) + 'px;font-size:' + (b.heroSize || 120) + 'px;opacity:' + g.toFixed(3) + '">' + b.hero + '</div>' : '';
     rows.forEach((r, i) => {
-      const a = b.cont ? 1 : ease(clamp((u - .12 - i * .14) / .16, 0, 1)), y = Y0 + i * 132;
+      // b.rowsAt: absolute times, so a row lands on its own spoken line even
+      // when the panel spans several beats (px-nvidia-11days, "no findings")
+      const a = b.rowsAt ? ease(clamp((t - b.rowsAt[i]) / .3, 0, 1)) : b.cont ? 1 : ease(clamp((u - .12 - i * .14) / .16, 0, 1)), y = Y0 + i * 132;
       const col = r[1] === 'ok' ? LOOK.green : r[1] === 'bad' ? LOOK.red : LOOK.accent;
       h += '<div class="mpanel" style="left:110px;top:' + (y + (1 - a) * 24).toFixed(0) + 'px;width:860px;height:106px;opacity:' + a.toFixed(3) + '"></div>' +
         '<div class="mrow" style="left:150px;top:' + (y + 24 + (1 - a) * 24).toFixed(0) + 'px;font-size:52px;opacity:' + a.toFixed(3) + '">' + r[0] + '</div>' +
@@ -567,6 +569,36 @@ const LAY = {
         'px;background:#fff;box-shadow:0 0 18px ' + LOOK.red + ',0 0 44px ' + LOOK.red + ';opacity:' + fadeB.toFixed(3) + '"></div>';
     }
     if (b.hero) h += '<div class="mg" style="left:0;width:1080px;top:' + (b.heroY || 420) + 'px;font-size:' + (b.heroSize || 96) + 'px;opacity:' + inA.toFixed(3) + '">' + b.hero + '</div>';
+    return { chrome: h, heroTop: -9999, align: 'center', left: 40, width: 1000 };
+  },
+
+  // timeline: the documentary's spine. The same dated strip returns across the
+  // story and a playhead travels to where the narration now is: back for "Eight
+  // days earlier", forward for "November twenty-third", on to the deadline.
+  // Past nodes are lit, the current one pulses, the future is dim.
+  //   b.events [[date, label], ...], b.at index, b.from index (playhead start)
+  timeline: (b, u, t) => {
+    const E = b.events || [], k = E.length, X0 = 150, X1 = 930, Y = b.lineY || 860;
+    const xs = i => X0 + (X1 - X0) * i / Math.max(1, k - 1);
+    const g0 = b.g0 !== undefined ? b.g0 : b.t0, from = b.from !== undefined ? b.from : b.at;
+    const m = b.cont ? 1 : ease(clamp((t - g0 - .15) / .7, 0, 1));
+    const px = xs(from) + (xs(b.at) - xs(from)) * m, inA = b.cont ? 1 : ease(clamp((t - g0) / .3, 0, 1));
+    let h = '<div class="mline" style="left:' + X0 + 'px;top:' + Y + 'px;width:' + (X1 - X0) + 'px;opacity:' + inA.toFixed(3) + '"></div>' +
+      '<div style="position:absolute;left:' + X0 + 'px;top:' + (Y - 2) + 'px;width:' + (px - X0).toFixed(0) + 'px;height:5px;background:' + LOOK.accent + ';box-shadow:0 0 14px ' + LOOK.accent + ';opacity:' + inA.toFixed(3) + '"></div>';
+    E.forEach((e, i) => {
+      const x = xs(i), lit = i <= b.at, cur = i === b.at && m > .95;
+      const pulse = cur ? .5 + .5 * Math.sin((MISSION.T || 0) * 5) : 0;
+      const col = cur && b.hot ? LOOK.red : LOOK.accent;
+      h += '<div class="mdot" style="left:' + (x - 16) + 'px;top:' + (Y - 14) + 'px;width:32px;height:32px;' +
+        (lit ? 'background:' + col + ';box-shadow:0 0 ' + (18 + 26 * pulse).toFixed(0) + 'px ' + col : 'border:2px solid rgba(160,175,205,.5);background:rgba(8,12,24,.9)') +
+        ';opacity:' + inA.toFixed(3) + '"></div>' +
+        (cur ? '<div class="mdot" style="left:' + (x - 40 - 14 * pulse) + 'px;top:' + (Y - 38 - 14 * pulse) + 'px;width:' + (80 + 28 * pulse) + 'px;height:' + (80 + 28 * pulse) + 'px;border:2px solid ' + col + ';opacity:' + (.7 - .5 * pulse).toFixed(3) + '"></div>' : '') +
+        '<div class="ml" style="left:' + (x - 130) + 'px;width:260px;top:' + (Y - 96) + 'px;font-size:' + (cur ? 44 : 36) + 'px;color:' + (lit ? '#eef2f8' : '#6f7d99') + ';opacity:' + inA.toFixed(3) + '">' + e[0] + '</div>' +
+        '<div class="mg" style="left:' + (x - 140) + 'px;width:280px;top:' + (Y + 48) + 'px;font-size:' + (cur ? 64 : 40) + 'px;' + (cur && b.hot ? 'color:' + LOOK.red + ';' : '') + (lit ? '' : 'color:#5d6a85;text-shadow:none;') + 'opacity:' + (lit ? inA : inA * .8).toFixed(3) + '">' + e[1] + '</div>';
+    });
+    // the playhead itself
+    h += '<div class="mdot" style="left:' + (px - 9).toFixed(0) + 'px;top:' + (Y - 7) + 'px;width:18px;height:18px;background:#fff;box-shadow:0 0 16px #fff,0 0 30px ' + LOOK.accent + ';opacity:' + inA.toFixed(3) + '"></div>';
+    if (b.hero) h += '<div class="mg" style="left:0;width:1080px;top:' + (b.heroY || 520) + 'px;font-size:' + (b.heroSize || 110) + 'px;opacity:' + inA.toFixed(3) + '">' + b.hero + '</div>';
     return { chrome: h, heroTop: -9999, align: 'center', left: 40, width: 1000 };
   },
 

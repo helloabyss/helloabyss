@@ -36,7 +36,7 @@ def captions(words, merge):
 
 def build(dur, merge, beats, plate_len, channel, notice, host=None, look='warmdark',
           split=2.0, words_file='words.json', out_beats='beats.json',
-          out_caps='captions.json', punct=None):
+          out_caps='captions.json', punct=None, finance=False):
     words = [tuple(x) for x in json.load(open(words_file))]
     if punct:  # add sentence punctuation to plain words: {index: 'text.'}
         words = [(punct.get(k, w[0]),) + tuple(w[1:]) for k, w in enumerate(words)]
@@ -90,6 +90,7 @@ def build(dur, merge, beats, plate_len, channel, notice, host=None, look='warmda
             out[n]['trans'] = 'cut'
     sheet = {'channel': channel, 'notice': notice, 'look': look, 'beats': out}
     if host: sheet['host'] = host
+    if finance: sheet['finance'] = True
     json.dump(sheet, open(out_beats, 'w'), indent=1)
 
     share = {}

@@ -255,6 +255,25 @@ the video-stream MD5 matches the gated render. The master stays on the ElevenLab
 owner to download. Keep each sandbox call short (under 50s): the MCP client times out at 60s
 even when the run succeeds, so measure in a separate call.
 
+## PARADOCS10X is a DOCUMENTARY channel — "para-docs, as in documentary" (owner, 2026-11-30)
+
+The name is the brief. Every PX video, short or long, is a documentary: a true story
+told in time, not an explainer read over graphics. That is why the reference held the
+owner "in awe": it was a mission story with a clock running. The grammar
+(`ENGAGEMENT.md` §Documentary):
+
+- **Cold open in the moment of crisis**, then go back: "To understand how we got here..."
+- **Datelines** on footage (`PLACE · DATE`, `mtag`): the viewer always knows where and
+  when they are. Real time markers make it a story, not a lecture.
+- **A clock or a count the story runs against**: a deadline, a countdown, a running total.
+- **Receipts**: the real artefacts, such as the filing, the post, the chart, or the product
+  page, screen-recorded (`engine/screenrec.js`) and pushed in on the exact line.
+- **Turn, consequence, meaning**: the reveal, what it cost, and what it says about where this
+  is going. The close is the bigger picture (awe), plus the debate question.
+- **Narrator, not presenter**: measured and certain, never hype. Score under every second.
+- Faceless still holds: no presenter or avatar. Real people appear only as they appear in
+  real archival footage, never as a host.
+
 ## PARADOCS10X format — the playbook's, made better (owner, 2026-11-29)
 
 "Clone the same style for paradocs10x that the grok bot team did (same VO, cadence and overall
@@ -343,7 +362,7 @@ music; a real music bed is a separate decision.
 One directory per video: `SCRIPT.md` (VO, fact table, shot list, packaging) and
 `PRODUCTION.md` (session IDs, settings, verification checklist, constraints hit).
 
-Shorts: `moat-short`, `pdt-short`, `paradocs-short-1`, `paradocs-short-3` ("The $30,000
+Shorts: `px-nvidia-11days` (**first PARADOCS documentary**: timeline spine, tape ground, PX finance card), `moat-short`, `pdt-short`, `paradocs-short-1`, `paradocs-short-3` ("The $30,000
 Wafer"), `paradocs-short-4` ("Moore's Law Was Never About Speed"), `paradocs-short-5`
 ("82% / 25%" — Agents' Last Exam; **first portrait short built on the local engine**, with
 burned-in captions, sentence-aligned cuts and a measured layout guard).
