@@ -39,6 +39,15 @@ const LOOKS = {
                card:'#221d26', vig:'rgba(20,17,24,' },
   light:     { ground:'#f4f1ea', ink:'#15171a', mute:'#6b7280', accent:'#c8102e',
                card:'#ffffff', vig:'rgba(244,241,234,' },
+  // The competitor's PX look, measured in reference/GROK-BOT-TEARDOWN.md: serif display
+  // headlines in gold, data in dark panels with a thin gold border, small monospace
+  // captions in a dark pill, punch-in pulses on key words. Owner 2026-11-30: "The style
+  // is weak" -- the voice, cadence and flow had been cloned, the look had not.
+  // EXPERIMENT, NOT THE PX STYLE: the owner rejected this direction the same day
+  // ("basic PowerPoint"). The PX look must be measured from the competitor's real
+  // video, which the owner is supplying, not rebuilt from written notes.
+  broadsheet:{ ground:'#100c0e', ink:'#f4ede2', mute:'#b7a58f', accent:'#e3a63a',
+               card:'rgba(16,12,14,.88)', vig:'rgba(16,12,14,', style:'broadsheet' },
   editorial: { ground:'#0e1a2b', ink:'#f2f6fb', mute:'#8fa3bd', accent:'#ffb020',
                card:'#16263d', vig:'rgba(14,26,43,' },
 };
@@ -135,6 +144,23 @@ html,body{width:${W}px;height:${H}px;background:${LOOK.ground};overflow:hidden;
 #cap span{color:#fff;-webkit-text-stroke:9px #000;paint-order:stroke fill;
   text-shadow:0 5px 18px rgba(0,0,0,.95)}
 #cap span.now{color:${LOOK.accent}}
+@font-face{font-family:'DM Serif Display';src:url('file:///home/user/helloabyss/engine/fonts/dm-serif-display-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-weight:500;src:url('file:///home/user/helloabyss/engine/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-weight:700;src:url('file:///home/user/helloabyss/engine/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2')}
+${LOOK.style === 'broadsheet' ? `
+#hero{font-family:'DM Serif Display',Georgia,serif;font-weight:400;letter-spacing:-1px;line-height:.98;
+  color:${LOOK.accent};text-shadow:0 8px 44px rgba(0,0,0,.92)}
+#sub,#note,#chrome .lab{font-family:'JetBrains Mono',monospace;font-weight:700;letter-spacing:3px}
+#chrome .big{font-family:'DM Serif Display',Georgia,serif;font-weight:400;letter-spacing:-1px}
+#chrome .qt{font-family:'DM Serif Display',Georgia,serif;font-weight:400}
+#chrome .cardbox{border:2px solid ${LOOK.accent};border-radius:18px;backdrop-filter:blur(2px)}
+#cap{left:50%;transform:translateX(-50%);width:auto;max-width:${W - 160}px;height:auto;top:1330px;
+  padding:14px 26px;gap:0 12px;background:rgba(12,9,10,.86);border:1px solid rgba(227,166,58,.35);
+  border-radius:16px;font-family:'JetBrains Mono',monospace;font-size:38px;font-weight:500;line-height:1.35}
+#cap:empty{display:none}
+#cap span{-webkit-text-stroke:0;text-shadow:none;color:#efe6da}
+#cap span.now{color:${LOOK.accent}}
+` : ''}
 /* Host rig. Each pose is a stack: body, then head on its own transform. */
 #host{position:absolute;left:0;top:0;transform-origin:0 0}
 .zp{position:absolute;left:0;top:0;display:none}
@@ -430,6 +456,11 @@ const LAY = {
 window.painted = () => new Promise(r =>
   requestAnimationFrame(() => requestAnimationFrame(r)));
 
+const PULSES = (() => {
+  const p = BEATS.filter(b => !b.cont).map(b => [b.t0, /\d/.test(b.hero || '') ? 0.07 : 0.035]);
+  (typeof WORDS !== 'undefined' ? WORDS : []).forEach(w => { if (/\d/.test(w.w)) p.push([w.t0, 0.05]); });
+  return p;
+})();
 window.setFrame = async function (t) {
   let bi = 0;
   for (let i = 0; i < BEATS.length; i++) if (t >= BEATS[i].t0) bi = i;
@@ -453,7 +484,13 @@ window.setFrame = async function (t) {
     const sc = 1.0 + (b.move === 'pull' ? 0.14 - 0.14 * u : 0.14 * u);
     const dx = (b.move === 'driftL' ? -40 : b.move === 'driftR' ? 40 : 0) * u;
     const dy = (b.move === 'up' ? -34 : b.move === 'down' ? 34 : 0) * u * amp;
-    el.style.transform = 'scale(' + (1.06 + sc * .9).toFixed(4) + ') translate(' + dx + 'px,' + dy + 'px)';
+    // Punch-in pulse: a quick zoom kick on every cut and on every number word,
+    // decaying over ~0.2s. The playbook cut ran 28 of these in 60s.
+    let kick = 0;
+    if (LOOK.style === 'broadsheet') for (const [tp, k] of PULSES) {
+      if (t >= tp && t - tp < 0.6) kick += k * Math.exp(-(t - tp) / 0.16);
+    }
+    el.style.transform = 'scale(' + ((1.06 + sc * .9) * (1 + kick)).toFixed(4) + ') translate(' + dx + 'px,' + dy + 'px)';
   }
   const lay = (LAY[b.layout] || LAY.full)(b, u, t);
   document.getElementById('chrome').innerHTML = lay.chrome;
