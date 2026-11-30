@@ -1,0 +1,53 @@
+{
+ "variants": [
+  {
+   "name": "thumb-A",
+   "bg": "plates/BERRY.webm",
+   "bg_t": 2.0,
+   "top": 360,
+   "lines": [
+    {
+     "t": "AI SAYS",
+     "size": 70,
+     "color": "white"
+    },
+    {
+     "t": "2 R's",
+     "size": 320,
+     "color": "amber",
+     "gap": 20
+    },
+    {
+     "t": "STRAWBERRY",
+     "size": 130,
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "name": "thumb-B",
+   "bg": "plates/TILE.webm",
+   "bg_t": 3.0,
+   "top": 340,
+   "lines": [
+    {
+     "t": "STRAW",
+     "size": 260,
+     "color": "amber",
+     "gap": 0
+    },
+    {
+     "t": "BERRY",
+     "size": 260,
+     "color": "white",
+     "gap": 40
+    },
+    {
+     "t": "CAN'T SPELL",
+     "size": 110,
+     "color": "amber"
+    }
+   ]
+  }
+ ]
+}

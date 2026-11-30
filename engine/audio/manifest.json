@@ -1,0 +1,11 @@
+{"source": "HeyGen audio library via search_audio_sounds (2026-11-30). Files gitignored; re-fetch by id. Licence for use outside HeyGen renders NOT verified -- see ENGAGEMENT.md.",
+ "music": {
+  "pulse-build": {"id": "d6d278e3b85d41e4a0a1fdafe9c1e4cf", "desc": "cinematic ambient documentary score, low pulsing synth bed, soft piano and strings, building subtly", "dur": 88},
+  "dark-pulse": {"id": "a8a2bc8c7dfa495eb3e70b815937f749", "desc": "dark cinematic documentary score, restrained strings, slow pulse, dramatic and curious", "dur": 87},
+  "tense-pulse": {"id": "c1d7f63156114085af1ae9177b166877", "desc": "tense cinematic ambient, subtle rhythmic pulse, documentary explainer mood", "dur": 68},
+  "driving": {"id": "76a62d7abbd24b5e95c015c3d113d964", "desc": "cinematic documentary score, warm, driving, instrumental", "dur": 30}},
+ "sfx": {
+  "whoosh": {"id": "a4855a82116cd4cc", "peak": 0.45}, "subhit": {"id": "128d8419bd34e7bb", "peak": 0.42},
+  "riser": {"id": "3279cad015939f23", "peak": 1.745}, "error": {"id": "f0dc033718d41d58", "peak": 0.44},
+  "chime": {"id": "a26de62bfb206d77", "peak": 0.305}, "pop": {"id": "4558aa1365870399", "peak": 0.05},
+  "typing": {"id": "fa6fa6ac02aa27fe", "peak": 2.35}, "beep": {"id": "af9279e37cb2908c", "peak": 0.045}}}

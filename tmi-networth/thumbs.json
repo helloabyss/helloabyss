@@ -1,0 +1,57 @@
+{
+ "variants": [
+  {
+   "name": "thumb-A",
+   "bg": "plates/MAN.webm",
+   "bg_t": 3.0,
+   "top": 330,
+   "zul": "nb-bust-shock",
+   "lines": [
+    {
+     "t": "AVERAGE",
+     "size": 60,
+     "color": "white"
+    },
+    {
+     "t": "$1.24M",
+     "size": 250,
+     "color": "white",
+     "strike": true,
+     "gap": 60
+    },
+    {
+     "t": "TYPICAL",
+     "size": 60,
+     "color": "amber"
+    },
+    {
+     "t": "$215,900",
+     "size": 200,
+     "color": "amber"
+    }
+   ],
+   "zul_bottom": 300,
+   "zul_h": 500
+  },
+  {
+   "name": "thumb-B",
+   "bg": "plates/SUB.webm",
+   "bg_t": 4.0,
+   "top": 380,
+   "zul": "nb-bust-skeptical",
+   "lines": [
+    {
+     "t": "5.7×",
+     "size": 360,
+     "color": "amber",
+     "gap": 30
+    },
+    {
+     "t": "AVERAGE ≠ YOU",
+     "size": 110,
+     "color": "white"
+    }
+   ]
+  }
+ ]
+}
