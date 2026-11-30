@@ -49,3 +49,5 @@ __pycache__/
 
 # Video library viewing copies (contain licensed stock; the page publishes them, git does not)
 library/videos/
+engine/audio/*
+!engine/audio/manifest.json

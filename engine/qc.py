@@ -130,8 +130,17 @@ def run(root, mp4, d, caps):
             n += len((b.get(k) or '').split())
         v = b.get('vs') or {}
         n += sum(len(str(v.get(k, '')).split()) for k in ('la', 'va', 'lb', 'vb'))
+        n += len((b.get('tag') or '').split())
+        L = b.get('link') or {}
+        n += len(str(L.get('a', '')).split()) + len(str(L.get('b', '')).split())
+        n += sum(len(str(r[0]).split()) for r in (b.get('rows') or []))
+        n += sum(len(str(t.get('n', '')).split()) for t in (b.get('tiles') or []))
         g = b.get('mid') or {}
         n += len(str(g.get('la', '')).split()) + len(str(g.get('lb', '')).split())
+        if b.get('layout') == 'chop':     # the word + one 'TOKEN n' label per chunk
+            n += 1 + 2 * len(b.get('chunks') or [1])
+        if b.get('layout') == 'spell':    # the word + the counter + its label
+            n += 1 + 1 + 2
         if n > worst:
             worst, worstb = n, i
     row('V1', 'Max %d words on a frame (overlay text, excl. captions)' % MAX_WORDS_FRAME,
@@ -177,6 +186,23 @@ def run(root, mp4, d, caps):
                'the failures cluster 38-58s)',
         script_dur <= 40.0, '%.2fs' % script_dur, warn_only=script_dur <= 45.0)
 
+    # --- ENGAGEMENT (engine/engagement.py, ENGAGEMENT.md). The owner was "in awe"
+    # of a reference that cuts LESS than our shorts; what it had and ours lacked
+    # was sound under every second (quietest 10% at -27 dB; ours -43 to -55) and
+    # no moment where nothing happens. Measured on the master, not asserted.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from engagement import measure
+    em = measure(mp4)
+    row('E1', 'Sound under every second: quietest 10% of audio >= -38 dB '
+              '(score or bed, never digital quiet between lines)',
+        em['bed_floor_db'] is not None and em['bed_floor_db'] >= -38.0,
+        'floor %s dB (reference -27, v1 shorts -43 to -55)' % em['bed_floor_db'])
+    row('E2', 'Dead seconds <= 10% (1s windows where nothing moves)',
+        em['dead_seconds_pct'] <= 10.0, '%s%% dead' % em['dead_seconds_pct'])
+    row('E3', 'Nothing happens for no longer than 6s (no cut, no reveal)',
+        em['longest_still_s'] <= 6.0, 'longest still %.1fs; %s events/10s' % (
+            em['longest_still_s'], em['events_per_10s']))
+
     # --- COMPOSITION VARIETY. The competitor gate counts words on a frame but
     # never asks whether the frame keeps the same shape. A review of this
     # engine found "six layouts" was really three: full, split and card are one
@@ -198,9 +224,15 @@ def run(root, mp4, d, caps):
 
     # --- b-roll reuse. Playbook gate 12 is 0 reused clips. This engine loops
     # plates deliberately, so the gate is share-of-runtime instead.
+    # STARS* plates are the PX mission ground (procedural starfield, see
+    # reference/GROK-PX-LONGFORM-TEARDOWN.md), not b-roll: the diagrams sit on it
+    # for most of the runtime by design, so it is excluded from the b-roll share.
     share = {}
     for b in beats:
+        if b['plate'].startswith(('STARS', 'TOKENS', 'GROUND')):
+            continue
         share[b['plate']] = share.get(b['plate'], 0) + (b['t1'] - b['t0'])
+    share = share or {'(ground only)': 0}
     top, tsec = max(share.items(), key=lambda kv: kv[1])
     row('V7', 'No plate over 22%% of runtime (b-roll syncs to narration)',
         tsec / script_dur <= 0.22,

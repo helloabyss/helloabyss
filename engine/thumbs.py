@@ -32,7 +32,9 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FF = (sorted(glob.glob('/usr/local/lib/python3.11/dist-packages/imageio_ffmpeg/binaries/ffmpeg-linux-*')) or ['ffmpeg'])[-1]
-COL = {'white': '#f4ede2', 'amber': '#e8a33a', 'red': '#d8463b', 'muted': '#c9b8aa'}
+COL = {'white': '#f4ede2', 'amber': '#e8a33a', 'red': '#d8463b', 'muted': '#c9b8aa',
+       'gold': '#f6d58a', 'mred': '#e2483c', 'cyan': '#46d4ff'}
+FONTS = os.path.join(ROOT, 'engine/fonts')
 
 
 def data_uri(path):
@@ -65,15 +67,19 @@ def html(v, bg, zul):
                          ln.get('gap', 18), ln['t'], strike))
     z = ('<img src="%s" style="position:absolute;right:%dpx;bottom:%dpx;height:%dpx">' % (
         zul, v.get('zul_right', 40), v.get('zul_bottom', 430), v.get('zul_h', 560))) if zul else ''
-    return """<html><head><meta charset="utf-8"><style>
+    mission = v.get('style') == 'mission'
+    face = ("@font-face{font-family:'BC';font-weight:800;src:url('file://%s/barlow-condensed-latin-800-normal.woff2')}" % FONTS) if mission else ''
+    fam = "'BC','Barlow Condensed',sans-serif" if mission else "'Helvetica Neue',Arial,sans-serif"
+    glow = '0 0 22px rgba(246,213,138,.6),0 0 60px rgba(246,190,90,.4)' if mission else '0 6px 30px rgba(0,0,0,.55)'
+    return """<html><head><meta charset="utf-8"><style>""" + face + """
 body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#140e12;
-     font-family:'Helvetica Neue',Arial,sans-serif;font-weight:800}
+     font-family:%s;font-weight:800}
 .bg{position:absolute;inset:0;background:url(%s) center/cover;filter:brightness(%s) saturate(.85)}
 .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,18,.15) 0%%,
      rgba(20,14,18,.55) 35%%,rgba(20,14,18,.80) 75%%,rgba(20,14,18,.9) 100%%)}
-.tx{position:absolute;left:72px;right:72px;top:%dpx;text-shadow:0 6px 30px rgba(0,0,0,.55)}
+.tx{position:absolute;left:72px;right:72px;top:%dpx;text-shadow:%s}
 </style></head><body><div class=bg></div><div class=sh></div><div class=tx>%s</div>%s</body></html>""" % (
-        bg, v.get('bright', 0.62), v.get('top', 300), ''.join(lines), z)
+        fam, bg, v.get('bright', 0.62), v.get('top', 300), glow, ''.join(lines), z)
 
 
 def check(v, png):

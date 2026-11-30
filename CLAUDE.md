@@ -270,6 +270,17 @@ flow) BUT make it 10x better optimizing it for clicks SEO and retention." So, fo
 - No financial disclaimer unless a ticker or valuation appears; sourcing strip on the frame.
   Keep the strip short enough to stay on one line (`OPENAI HELP CENTER · SOURCES BELOW`).
 
+## Engagement is measured, not copied — read `ENGAGEMENT.md`
+
+Owner, 2026-11-30: "I don't want you to copy that video as the style bible. Just learn to
+make videos like that with visual effects that keep the viewer engaged." The reference he
+was "in awe" of cuts LESS than our shorts. What it had and ours lacked was **a score under
+every second** and **numbers that happen** (tick, travel, count, drain). For every video:
+`score.json` (opt-in score + picture-driven sound effects via `engine/score.py`), at least one live
+mechanism (`count`, `chop`, `spell`, or a new one for the story), and a ground that is the
+subject's own world (`engine/glyphfield.py` for AI; never the reference's starfield). Gates
+E1 to E3 measure it.
+
 ## Thumbnails — `engine/thumbs.py`, A/B for every video
 
 Owner: "Get better at Thumbnails" / "a thumbnail that opens the door". The engine builds an A/B

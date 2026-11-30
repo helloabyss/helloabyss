@@ -83,6 +83,11 @@ def build(dur, merge, beats, plate_len, channel, notice, host=None, look='warmda
                   if k != 'pt0' and not (k == 'heroInstant' and a > 0)})
         out.append(d)
 
+    # A split inside one line must be invisible: no whip-blur into a continuation
+    # (px-tokens-v2 smeared the STRAW/BERRY tiles on an internal split).
+    for n in range(len(out) - 1):
+        if out[n + 1].get('cont'):
+            out[n]['trans'] = 'cut'
     sheet = {'channel': channel, 'notice': notice, 'look': look, 'beats': out}
     if host: sheet['host'] = host
     json.dump(sheet, open(out_beats, 'w'), indent=1)

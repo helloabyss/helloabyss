@@ -14,6 +14,12 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 
 AUDIO="$DIR/vo.wav"
 [ -f "$DIR/vo-bed.wav" ] && AUDIO="$DIR/vo-bed.wav"
+# Score + sound design (engine/score.py), driven by beats.json. A video opts in
+# with score.json; the mix replaces the room-tone bed.
+if [ -f "$DIR/score.json" ]; then
+  python3 "$ROOT/engine/score.py" "$DIR"
+  AUDIO="$DIR/mix.wav"
+fi
 echo "narration: $AUDIO"
 
 ( cd "$DIR" && node "$ROOT/engine/reel.js" beats.json plates \

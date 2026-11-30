@@ -48,6 +48,12 @@ const LOOKS = {
   // video, which the owner is supplying, not rebuilt from written notes.
   broadsheet:{ ground:'#100c0e', ink:'#f4ede2', mute:'#b7a58f', accent:'#e3a63a',
                card:'rgba(16,12,14,.88)', vig:'rgba(16,12,14,', style:'broadsheet' },
+  // THE PX LOOK, measured from the competitor's own long-form
+  // (reference/GROK-PX-LONGFORM-TEARDOWN.md): navy starfield ground, glowing node
+  // diagrams, gold condensed stats, mission-software panels, clean tagged footage.
+  mission:   { ground:'#070b1c', ink:'#eef2f8', mute:'#9aa8c2', accent:'#f6d58a',
+               card:'rgba(10,18,38,.9)', vig:'rgba(6,10,26,', style:'mission',
+               red:'#e2483c', green:'#3ddc84', cyan:'#46d4ff', blue:'#2f7fff' },
   editorial: { ground:'#0e1a2b', ink:'#f2f6fb', mute:'#8fa3bd', accent:'#ffb020',
                card:'#16263d', vig:'rgba(14,26,43,' },
 };
@@ -147,6 +153,34 @@ html,body{width:${W}px;height:${H}px;background:${LOOK.ground};overflow:hidden;
 @font-face{font-family:'DM Serif Display';src:url('file:///home/user/helloabyss/engine/fonts/dm-serif-display-latin-400-normal.woff2') format('woff2')}
 @font-face{font-family:'JetBrains Mono';font-weight:500;src:url('file:///home/user/helloabyss/engine/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2')}
 @font-face{font-family:'JetBrains Mono';font-weight:700;src:url('file:///home/user/helloabyss/engine/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:800;src:url('file:///home/user/helloabyss/engine/fonts/barlow-condensed-latin-800-normal.woff2') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:700;src:url('file:///home/user/helloabyss/engine/fonts/barlow-condensed-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:600;font-style:italic;src:url('file:///home/user/helloabyss/engine/fonts/barlow-condensed-latin-600-italic.woff2') format('woff2')}
+@font-face{font-family:'Barlow';font-weight:500;src:url('file:///home/user/helloabyss/engine/fonts/barlow-latin-500-normal.woff2') format('woff2')}
+${LOOK.style === 'mission' ? `
+.mg{position:absolute;font-family:'Barlow Condensed',sans-serif;font-weight:800;color:${LOOK.accent};
+  text-shadow:0 0 18px rgba(246,213,138,calc(var(--glow,.5) + .1)),0 0 50px rgba(246,190,90,var(--glow,.32));letter-spacing:1px;
+  line-height:.95;white-space:nowrap;text-align:center}
+.mg.bad{color:${LOOK.red};text-shadow:0 0 18px rgba(226,72,60,.5),0 0 50px rgba(226,72,60,.3)}
+.ml{position:absolute;font-family:'Barlow',sans-serif;font-weight:500;color:#c9d2e3;letter-spacing:4px;
+  text-transform:uppercase;white-space:nowrap;text-align:center}
+.mtag{position:absolute;left:56px;top:196px;background:rgba(8,14,30,.88);border:1.5px solid rgba(160,190,230,.35);
+  border-left:7px solid #2bc4e0;border-radius:6px;padding:10px 22px 8px;font-family:'Barlow Condensed',sans-serif;
+  font-weight:800;font-size:46px;color:#fff;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap}
+.mcred{position:absolute;right:56px;top:1470px;background:rgba(8,12,24,.72);padding:4px 12px;border-radius:4px;
+  font-family:'Barlow',sans-serif;font-size:22px;color:#c8d0dc}
+.mpanel{position:absolute;background:rgba(10,18,38,.88);border:1.5px solid rgba(120,150,200,.35);border-radius:14px}
+.mrow{position:absolute;font-family:'Barlow Condensed',sans-serif;font-weight:700;color:#eef2f8;letter-spacing:2px;text-transform:uppercase;white-space:nowrap}
+.mdot{position:absolute;border-radius:50%}
+.mline{position:absolute;height:2px;background:rgba(200,214,244,.35);transform-origin:0 50%}
+#cap{left:50%;transform:translateX(-50%);width:auto;max-width:${W - 160}px;height:auto;top:1330px;
+  padding:12px 26px;gap:0 11px;background:rgba(8,12,28,.86);border:1px solid rgba(160,190,230,.28);
+  border-radius:14px;font-family:'Barlow',sans-serif;font-size:40px;font-weight:500;line-height:1.3}
+#cap:empty{display:none}
+#cap span{-webkit-text-stroke:0;text-shadow:none;color:#eef2f8}
+#cap span.now{color:${LOOK.accent}}
+#note{font-family:'Barlow',sans-serif}
+` : ''}
 ${LOOK.style === 'broadsheet' ? `
 #hero{font-family:'DM Serif Display',Georgia,serif;font-weight:400;letter-spacing:-1px;line-height:.98;
   color:${LOOK.accent};text-shadow:0 8px 44px rgba(0,0,0,.92)}
@@ -435,6 +469,135 @@ const LAY = {
       heroTop: -9999, align: 'center', left: 40, width: 1000 };
   },
 
+  // ---- MISSION layouts (PX). Each builds within its beat; b.cont holds the end state.
+  mstat: (b, u, t) => {
+    const g = (b.cont || b.heroInstant) ? 1 : ease(clamp(u / .22, 0, 1));
+    const Y = b.statY || 600, hs = b.heroSize || 220;
+    // b.count: the number is an event, not a label -- it runs up to its value
+    // as it lands (score.py ticks under it). Layout is sized on the final text.
+    const fin = b.hero || '';
+    const txt = (b.count && !b.cont) ? fin.replace(/[0-9]+([.][0-9]+)?/, m => {   // no backslashes: this script lives in a template literal
+      // over a fixed 0.9s, not a share of the beat: keyed to u it finished in
+      // 0.3s on a split beat and nobody saw it count (first live-number render)
+      const p = ease(clamp((t - b.t0) / .9, 0, 1)), v = parseFloat(m) * p;
+      return m.includes('.') ? v.toFixed(m.split('.')[1].length) : String(Math.round(v));
+    }) : fin;
+    const size = Math.min(hs, Math.floor(960 / (Math.max(1, fin.length) * 0.48)));
+    let h = (b.sub ? '<div class="ml" style="left:0;width:1080px;top:' + (Y - 70) + 'px;font-size:38px;opacity:' + g.toFixed(3) + '">' + b.sub + '</div>' : '') +
+      '<div class="mg' + (b.bad ? ' bad' : '') + '" style="left:0;width:1080px;top:' + Y + 'px;font-size:' + size +
+      'px;opacity:' + g.toFixed(3) + ';transform:scale(' + (0.92 + 0.08 * g).toFixed(3) + ')">' + txt + '</div>';
+    if (b.link) h += MISSION.link(b.link, b.cont ? 1 : u, b.linkY || 1040);
+    return { chrome: h, heroTop: -9999, align: 'center', left: 40, width: 1000 };
+  },
+  mtag: (b, u) => {
+    const g = b.cont ? 1 : ease(clamp(u / .25, 0, 1));
+    return { chrome:
+      (b.tag ? '<div class="mtag" style="opacity:' + g.toFixed(3) + ';transform:translateX(' + ((1 - g) * -30).toFixed(0) + 'px)">' + b.tag + '</div>' : '') +
+      (b.credit ? '<div class="mcred">' + b.credit + '</div>' : ''),
+      heroTop: -9999, align: 'center', left: 40, width: 1000 };
+  },
+  mpanel: (b, u) => {
+    const rows = b.rows || [], Y0 = b.rowsY || 640, g = b.cont ? 1 : ease(clamp(u / .2, 0, 1));
+    let h = b.hero ? '<div class="mg" style="left:0;width:1080px;top:' + (Y0 - 190) + 'px;font-size:' + (b.heroSize || 120) + 'px;opacity:' + g.toFixed(3) + '">' + b.hero + '</div>' : '';
+    rows.forEach((r, i) => {
+      const a = b.cont ? 1 : ease(clamp((u - .12 - i * .14) / .16, 0, 1)), y = Y0 + i * 132;
+      const col = r[1] === 'ok' ? LOOK.green : r[1] === 'bad' ? LOOK.red : LOOK.accent;
+      h += '<div class="mpanel" style="left:110px;top:' + (y + (1 - a) * 24).toFixed(0) + 'px;width:860px;height:106px;opacity:' + a.toFixed(3) + '"></div>' +
+        '<div class="mrow" style="left:150px;top:' + (y + 24 + (1 - a) * 24).toFixed(0) + 'px;font-size:52px;opacity:' + a.toFixed(3) + '">' + r[0] + '</div>' +
+        '<div class="mdot" style="left:884px;top:' + (y + 40).toFixed(0) + 'px;width:28px;height:28px;background:' + col +
+        ';box-shadow:0 0 16px ' + col + ',0 0 36px ' + col + ';opacity:' + a.toFixed(3) + '"></div>';
+    });
+    return { chrome: h, heroTop: -9999, align: 'center', left: 40, width: 1000 };
+  },
+  mtiles: (b, u) => {
+    const T = b.tiles || [], k = T.length || 1, gap = 44, w = Math.min(250, Math.floor((1000 - gap * (k - 1)) / k)), X0 = (1080 - (k * w + (k - 1) * gap)) / 2;
+    let h = b.sub ? '<div class="ml" style="left:0;width:1080px;top:520px;font-size:40px;color:#9fb0cf">' + b.sub + '</div>' : '';
+    T.forEach((t, i) => {
+      const a = b.cont ? 1 : ease(clamp((u - i * .16) / .18, 0, 1)), x = X0 + i * (w + gap);
+      const m = b.cont ? 1 : ease(clamp((u - .45 - i * .1) / .15, 0, 1));
+      h += '<div class="mg" style="left:' + x + 'px;width:' + w + 'px;top:600px;font-size:' + Math.min(130, Math.floor(w / (Math.max(1, String(t.n).length) * 0.5))) + 'px;color:#e9edf5;text-shadow:none;opacity:' + a.toFixed(3) + '">' + t.n + '</div>' +
+        '<div class="mpanel" style="left:' + x + 'px;top:770px;width:' + w + 'px;height:' + w + 'px;border-color:rgba(200,60,70,.6);border-left:5px solid ' + LOOK.red + ';opacity:' + a.toFixed(3) + '"></div>' +
+        '<div class="mdot" style="left:' + (x + 50) + 'px;top:' + (770 + w / 2 - 10) + 'px;width:20px;height:20px;background:' + LOOK.cyan + ';box-shadow:0 0 14px ' + LOOK.cyan + ',0 0 30px ' + LOOK.cyan + ';opacity:' + a.toFixed(3) + '"></div>' +
+        (t.mark ? '<div class="mg" style="left:' + x + 'px;width:' + w + 'px;top:' + (770 + w / 2 + 20) + 'px;font-size:110px;' +
+          (t.mark === 'ok' ? 'color:' + LOOK.green + ';text-shadow:0 0 20px ' + LOOK.green : 'color:' + LOOK.red + ';text-shadow:0 0 20px ' + LOOK.red) +
+          ';opacity:' + m.toFixed(3) + '">' + (t.mark === 'ok' ? '&#10003;' : '&#10005;') + '</div>' : '');
+    });
+    if (b.hero) h += '<div class="mg" style="left:0;width:1080px;top:1100px;font-size:' + (b.heroSize || 96) + 'px">' + b.hero + '</div>';
+    return { chrome: h, heroTop: -9999, align: 'center', left: 40, width: 1000 };
+  },
+
+  // ---- LIVE MECHANISM layouts (2026-11-30). The owner was "in awe" of a reference
+  // whose numbers were events (a clock ticking, a signal travelling, a battery
+  // draining), not cards. These show the mechanism the line describes HAPPENING,
+  // keyed to absolute time (b.g0..) so a line split across beats plays once.
+  //
+  // chop: a word arrives as letters, a blade slices it, each chunk boxes up on
+  // its spoken cue, then the letters inside go dark: "it never sees them".
+  //   b.word 'STRAWBERRY', b.chunks [5,5], b.at {cut, box:[t,t], dark}
+  chop: (b, u, t) => {
+    const W0 = b.word || '', C = b.chunks || [W0.length], A = b.at || {};
+    const k = W0.length, gap = 10, w = Math.min(92, Math.floor((960 - gap * (k - 1)) / k)), X0 = (1080 - (k * w + (k - 1) * gap)) / 2;
+    const Y = b.chopY || 640, g0 = b.g0 !== undefined ? b.g0 : b.t0;
+    const inA = ease(clamp((t - g0) / .5, 0, 1));
+    const cut = A.cut !== undefined ? ease(clamp((t - A.cut) / .25, 0, 1)) : 0;
+    const dark = A.dark !== undefined ? ease(clamp((t - A.dark) / .6, 0, 1)) : 0;
+    let h = '', i0 = 0;
+    const spread = 46 * cut;   // chunks drift apart once cut
+    C.forEach((n, ci) => {
+      const shift = (ci - (C.length - 1) / 2) * spread;
+      const bx = A.box && A.box[ci] !== undefined ? ease(clamp((t - A.box[ci]) / .3, 0, 1)) : 0;
+      const x0 = X0 + i0 * (w + gap) + shift, cw = n * w + (n - 1) * gap;
+      // the token block: it fills in as the letters go dark
+      h += '<div class="mpanel" style="left:' + (x0 - 16).toFixed(0) + 'px;top:' + (Y - 22) + 'px;width:' + (cw + 32) + 'px;height:' + (w * 1.55 + 44).toFixed(0) +
+        'px;opacity:' + bx.toFixed(3) + ';border:3px solid ' + LOOK.accent + ';box-shadow:0 0 ' + (24 * bx).toFixed(0) + 'px rgba(246,213,138,.45);background:rgba(' +
+        (10 + 30 * dark).toFixed(0) + ',' + (18 + 22 * dark).toFixed(0) + ',' + (38 + 10 * dark).toFixed(0) + ',.92)"></div>' +
+        '<div class="mg" style="left:' + (x0 - 16).toFixed(0) + 'px;width:' + (cw + 32) + 'px;top:' + (Y + w * 1.55 + 46).toFixed(0) + 'px;font-size:40px;opacity:' + bx.toFixed(3) + '">TOKEN ' + (ci + 1) + '</div>';
+      for (let j = 0; j < n; j++) {
+        const li = i0 + j, a = ease(clamp((t - g0 - li * .05) / .3, 0, 1)) * inA;
+        const x = x0 + j * (w + gap);
+        h += '<div class="mg" style="left:' + x.toFixed(0) + 'px;width:' + w + 'px;top:' + (Y + (1 - a) * 30).toFixed(0) + 'px;font-size:' + Math.floor(w * 1.35) +
+          'px;color:#eef2f8;text-shadow:none;opacity:' + (a * (1 - .88 * dark)).toFixed(3) + '">' + W0[li] + '</div>';
+      }
+      i0 += n;
+    });
+    // the blade: a bright vertical slash between chunks at the cut
+    if (A.cut !== undefined && t >= A.cut - .05) {
+      const sx = X0 + C[0] * (w + gap) - gap / 2, sw = clamp((t - A.cut) / .18, 0, 1), fadeB = 1 - clamp((t - A.cut - .35) / .4, 0, 1);
+      h += '<div style="position:absolute;left:' + (sx - 3).toFixed(0) + 'px;top:' + (Y - 70 + (1 - sw) * 0) + 'px;width:6px;height:' + ((w * 1.55 + 140) * sw).toFixed(0) +
+        'px;background:#fff;box-shadow:0 0 18px ' + LOOK.red + ',0 0 44px ' + LOOK.red + ';opacity:' + fadeB.toFixed(3) + '"></div>';
+    }
+    if (b.hero) h += '<div class="mg" style="left:0;width:1080px;top:' + (b.heroY || 420) + 'px;font-size:' + (b.heroSize || 96) + 'px;opacity:' + inA.toFixed(3) + '">' + b.hero + '</div>';
+    return { chrome: h, heroTop: -9999, align: 'center', left: 40, width: 1000 };
+  },
+
+  // spell: the fix, performed. Letters land one by one on their cue, then each
+  // target letter lights in turn and a live counter ticks up with it.
+  //   b.word, b.target 'R', b.at {letters:[t0,t1], hits:[t,t,t]}
+  spell: (b, u, t) => {
+    const W0 = b.word || '', A = b.at || {}, L = A.letters || [b.t0, b.t1], H = A.hits || [];
+    const k = W0.length, gap = 12, w = Math.min(90, Math.floor((980 - gap * (k - 1)) / k)), X0 = (1080 - (k * w + (k - 1) * gap)) / 2;
+    const Y = b.spellY || 640;
+    let h = '', hit = 0, ti = 0;
+    for (let i = 0; i < k; i++) {
+      const at = L[0] + (L[1] - L[0]) * i / Math.max(1, k - 1), a = ease(clamp((t - at) / .18, 0, 1));
+      const isT = W0[i] === b.target, ht = isT ? H[ti] : undefined;
+      if (isT) ti++;
+      const on = ht !== undefined ? ease(clamp((t - ht) / .15, 0, 1)) : 0;
+      if (ht !== undefined && t >= ht) hit++;
+      // a brief overshoot as each letter is counted, settling back to 1
+      const x = X0 + i * (w + gap), pop = ht !== undefined ? 1 + .22 * on * (1 - clamp((t - ht - .15) / .3, 0, 1)) : 1;
+      h += '<div class="mpanel" style="left:' + x + 'px;top:' + Y + 'px;width:' + w + 'px;height:' + Math.round(w * 1.4) + 'px;opacity:' + a.toFixed(3) +
+        (on ? ';border:3px solid ' + LOOK.green + ';box-shadow:0 0 ' + (26 * on).toFixed(0) + 'px ' + LOOK.green : '') + '"></div>' +
+        '<div class="mg" style="left:' + x + 'px;width:' + w + 'px;top:' + (Y + w * .12 + (1 - a) * -40).toFixed(0) + 'px;font-size:' + Math.floor(w * 1.05) + 'px;color:' +
+        (on ? LOOK.green : '#eef2f8') + ';text-shadow:' + (on ? '0 0 20px ' + LOOK.green : 'none') + ';opacity:' + a.toFixed(3) + ';transform:scale(' + pop.toFixed(3) + ')">' + W0[i] + '</div>';
+    }
+    const ca = ease(clamp((t - (H[0] || 1e9) + .1) / .2, 0, 1));
+    h += '<div class="mg" style="left:0;width:1080px;top:' + (Y + w * 1.4 + 70).toFixed(0) + 'px;font-size:200px;opacity:' + ca.toFixed(3) + '">' + hit + '</div>' +
+      '<div class="ml" style="left:0;width:1080px;top:' + (Y + w * 1.4 + 290).toFixed(0) + 'px;font-size:40px;opacity:' + ca.toFixed(3) + '">' + (b.target || '') + "'S COUNTED</div>";
+    if (b.hero) h += '<div class="mg" style="left:0;width:1080px;top:' + (b.heroY || 420) + 'px;font-size:' + (b.heroSize || 96) + 'px">' + b.hero + '</div>';
+    return { chrome: h, heroTop: -9999, align: 'center', left: 40, width: 1000 };
+  },
+
   band: (b, u) => {
     // The hero is near-black by design, reversed out of the amber band. While
     // the band wiped in, the uncovered part of the word was near-black type on
@@ -456,6 +619,27 @@ const LAY = {
 window.painted = () => new Promise(r =>
   requestAnimationFrame(() => requestAnimationFrame(r)));
 
+const MISSION = {
+  // Two glowing bodies joined by a thin line, a red light pulse travelling between them.
+  link: (L, u, Y) => {
+    const ax = 200, bx = 880, rev = L.dir === 'rl';
+    const node = (x, kind, label, lc) => {
+      const c = kind === 'gold' ? LOOK.accent : kind === 'red' ? LOOK.red : LOOK.blue;
+      const ring = kind === 'gold' ? '<div class="mdot" style="left:' + (x - 84) + 'px;top:' + (Y - 84) + 'px;width:168px;height:168px;border:2px solid rgba(190,60,70,.55)"></div>' : '';
+      return ring + '<div class="mdot" style="left:' + (x - 34) + 'px;top:' + (Y - 34) + 'px;width:68px;height:68px;background:radial-gradient(circle at 40% 38%,#fff 0%,' + c + ' 38%,rgba(0,0,0,0) 72%);box-shadow:0 0 30px ' + c + ',0 0 70px ' + c + '"></div>' +
+        '<div class="ml" style="left:' + (x - 220) + 'px;width:440px;top:' + (Y + 96) + 'px;font-size:34px;color:' + lc + '">' + label + '</div>';
+    };
+    // Loops on absolute time (T), never stops: a one-shot pulse left a frozen
+    // frame once it landed (freezedetect, px-tokens-v2).
+    const p = ((MISSION.T || 0) * 0.55) % 1, px = rev ? bx - (bx - ax) * p : ax + (bx - ax) * p;
+    const trail = 120, tl = rev ? px : px - trail;
+    return '<div class="mline" style="left:' + ax + 'px;top:' + Y + 'px;width:' + (bx - ax) + 'px"></div>' +
+      node(ax, L.ak || 'blue', L.a || '', '#eef2f8') + node(bx, L.bk || 'gold', L.b || '', LOOK.accent) +
+      (L.pulse === false ? '' :
+        '<div style="position:absolute;left:' + tl + 'px;top:' + (Y - 3) + 'px;width:' + trail + 'px;height:6px;border-radius:3px;background:linear-gradient(' + (rev ? '270deg' : '90deg') + ',rgba(226,72,60,0),' + LOOK.red + ')"></div>' +
+        '<div class="mdot" style="left:' + (px - 11) + 'px;top:' + (Y - 11) + 'px;width:22px;height:22px;background:#ffd2cc;box-shadow:0 0 14px ' + LOOK.red + ',0 0 34px ' + LOOK.red + '"></div>');
+  },
+};
 const PULSES = (() => {
   const p = BEATS.filter(b => !b.cont).map(b => [b.t0, /\d/.test(b.hero || '') ? 0.07 : 0.035]);
   (typeof WORDS !== 'undefined' ? WORDS : []).forEach(w => { if (/\d/.test(w.w)) p.push([w.t0, 0.05]); });
@@ -487,14 +671,16 @@ window.setFrame = async function (t) {
     // Punch-in pulse: a quick zoom kick on every cut and on every number word,
     // decaying over ~0.2s. The playbook cut ran 28 of these in 60s.
     let kick = 0;
-    if (LOOK.style === 'broadsheet') for (const [tp, k] of PULSES) {
-      if (t >= tp && t - tp < 0.6) kick += k * Math.exp(-(t - tp) / 0.16);
+    if (LOOK.style === 'broadsheet' || LOOK.style === 'mission') for (const [tp, k] of PULSES) {
+      if (t >= tp && t - tp < 0.6) kick += (LOOK.style === 'mission' ? .5 : 1) * k * Math.exp(-(t - tp) / 0.16);
     }
     // Was scale(1.06 + sc*.9) with sc starting at 1.0: every plate rendered at ~2x
     // inside a 120% box, ~2.4x in all, which is why footage read soft and cropped
     // (owner 2026-11-30: "the background visuals are lame"). Now 1.0-1.13x.
     el.style.transform = 'scale(' + ((1.0 + (sc - 1) * .9) * (1 + kick)).toFixed(4) + ') translate(' + dx + 'px,' + dy + 'px)';
   }
+  MISSION.T = t;
+  if (LOOK.style === 'mission') document.documentElement.style.setProperty('--glow', (0.42 + 0.18 * Math.sin(t * 2.6)).toFixed(3));
   const lay = (LAY[b.layout] || LAY.full)(b, u, t);
   document.getElementById('chrome').innerHTML = lay.chrome;
   setMid(b, u);
