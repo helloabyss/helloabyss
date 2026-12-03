@@ -1,0 +1,11 @@
+# Local Postgres 16 with pgvector. Then:
+#   PG_SUPERUSER_URL=postgres://postgres:postgres@localhost:5432/postgres pnpm db:setup
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_PASSWORD: postgres
+    ports: ["5432:5432"]
+    volumes: ["prism-pg:/var/lib/postgresql/data"]
+volumes:
+  prism-pg: {}

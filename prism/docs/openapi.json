@@ -1,0 +1,1380 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/auth/login": {
+      "post": {
+        "operationId": "AuthController_login",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "tenant": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "tenant",
+                  "email",
+                  "password"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Email + password login within a tenant",
+        "tags": [
+          "auth"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "operationId": "AuthController_me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Current user, roles and effective permissions",
+        "tags": [
+          "auth"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/auth/oidc/{tenant}/start": {
+      "get": {
+        "operationId": "AuthController_oidcStart",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Begin OIDC login (redirects to the IdP)",
+        "tags": [
+          "auth"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/auth/oidc/callback": {
+      "get": {
+        "operationId": "AuthController_oidcCallback",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "OIDC redirect target; links the IdP subject to an existing user by verified email",
+        "tags": [
+          "auth"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "MetaController_health",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Liveness",
+        "tags": [
+          "meta"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/meta": {
+      "get": {
+        "operationId": "MetaController_meta",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "AI provider mode, engine version, rule catalogue, my permissions and the stub list",
+        "tags": [
+          "meta"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/contracts": {
+      "get": {
+        "operationId": "ContractsController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List outcome contracts",
+        "tags": [
+          "analysis — outcome contracts"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "ContractsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 200
+                  },
+                  "kpi_name": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 200
+                  },
+                  "kpi_unit": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 60
+                  },
+                  "kpi_direction": {
+                    "type": "string",
+                    "enum": [
+                      "decrease",
+                      "increase"
+                    ]
+                  },
+                  "baseline": {
+                    "type": "number"
+                  },
+                  "target": {
+                    "type": "number"
+                  },
+                  "deadline": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  },
+                  "audience": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 300
+                  },
+                  "audience_size": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "business_context": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "constraints": {
+                    "default": [],
+                    "maxItems": 20,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 300
+                    }
+                  },
+                  "behaviors": {
+                    "minItems": 1,
+                    "maxItems": 12,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "description": {
+                          "type": "string",
+                          "minLength": 3,
+                          "maxLength": 400
+                        },
+                        "metric": {
+                          "type": "string",
+                          "maxLength": 200
+                        }
+                      },
+                      "required": [
+                        "description"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "title",
+                  "kpi_name",
+                  "kpi_unit",
+                  "kpi_direction",
+                  "baseline",
+                  "target",
+                  "deadline",
+                  "audience",
+                  "business_context",
+                  "constraints",
+                  "behaviors"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Create a draft outcome contract from a business problem",
+        "tags": [
+          "analysis — outcome contracts"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/contracts/{id}": {
+      "get": {
+        "operationId": "ContractsController_get",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Contract with behaviours, diagnosis, genome and pathways — the trace root",
+        "tags": [
+          "analysis — outcome contracts"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "ContractsController_update",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Edit a contract (draft or diagnosing only — signed contracts are immutable)",
+        "tags": [
+          "analysis — outcome contracts"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/contracts/{id}/diagnosis/start": {
+      "post": {
+        "operationId": "ContractsController_startDiagnosis",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Start (or restart) the performance-gap diagnosis interview",
+        "tags": [
+          "analysis — outcome contracts"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/contracts/{id}/diagnosis/answer": {
+      "post": {
+        "operationId": "ContractsController_answer",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "answer": {
+                    "default": "",
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  "option_index": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5
+                  }
+                },
+                "required": [
+                  "answer"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Answer the current diagnosis question; returns the next question or the outcome",
+        "tags": [
+          "analysis — outcome contracts"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/contracts/{id}/propose": {
+      "post": {
+        "operationId": "ContractsController_propose",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Submit the contract for sign-off (requires a completed diagnosis that recommends training)",
+        "tags": [
+          "analysis — outcome contracts"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/contracts/{id}/close-not-training": {
+      "post": {
+        "operationId": "ContractsController_closeNotTraining",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Close the contract with the diagnosis's non-training recommendation (the Honesty Engine outcome)",
+        "tags": [
+          "analysis — outcome contracts"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/contracts/{id}/genome": {
+      "post": {
+        "operationId": "GenomesController_create",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Draft the competency genome for a SIGNED contract (AI) and commit it to main",
+        "tags": [
+          "design — competency genome"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/genomes/{id}": {
+      "get": {
+        "operationId": "GenomesController_get",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Genome with branches and its contract",
+        "tags": [
+          "design — competency genome"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/genomes/{id}/branches/{branch}": {
+      "get": {
+        "operationId": "GenomesController_branch",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Head content of a branch, plus coverage (gap heatmap)",
+        "tags": [
+          "design — competency genome"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/genomes/{id}/branches": {
+      "post": {
+        "operationId": "GenomesController_createBranch",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Create a branch from another branch",
+        "tags": [
+          "design — competency genome"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/genomes/{id}/branches/{branch}/commits": {
+      "post": {
+        "operationId": "GenomesController_commit",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "content": {
+                    "$schema": "https://json-schema.org/draft/2020-12/schema",
+                    "type": "object",
+                    "properties": {
+                      "format_version": {
+                        "default": "0.1",
+                        "type": "string",
+                        "const": "0.1"
+                      },
+                      "role": {
+                        "type": "string",
+                        "minLength": 2,
+                        "maxLength": 160
+                      },
+                      "nodes": {
+                        "maxItems": 2000,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "stable_id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 64,
+                              "pattern": "^[a-z0-9][a-z0-9_-]*$"
+                            },
+                            "kind": {
+                              "type": "string",
+                              "enum": [
+                                "concept",
+                                "procedure",
+                                "decision",
+                                "soft_skill"
+                              ]
+                            },
+                            "title": {
+                              "type": "string",
+                              "minLength": 2,
+                              "maxLength": 160
+                            },
+                            "description": {
+                              "default": "",
+                              "type": "string",
+                              "maxLength": 2000
+                            },
+                            "bloom_level": {
+                              "type": "string",
+                              "enum": [
+                                "remember",
+                                "understand",
+                                "apply",
+                                "analyze",
+                                "evaluate",
+                                "create"
+                              ]
+                            },
+                            "difficulty": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            "decay_half_life_days": {
+                              "type": "number",
+                              "exclusiveMinimum": 0,
+                              "maximum": 3650
+                            },
+                            "decay_source": {
+                              "default": "default_heuristic",
+                              "type": "string",
+                              "enum": [
+                                "default_heuristic",
+                                "measured",
+                                "expert_estimate"
+                              ]
+                            },
+                            "critical": {
+                              "default": false,
+                              "type": "boolean"
+                            },
+                            "tags": {
+                              "default": [],
+                              "maxItems": 20,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "maxLength": 40
+                              }
+                            }
+                          },
+                          "required": [
+                            "stable_id",
+                            "kind",
+                            "title",
+                            "bloom_level",
+                            "difficulty",
+                            "decay_half_life_days"
+                          ]
+                        }
+                      },
+                      "edges": {
+                        "maxItems": 10000,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "from": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 64,
+                              "pattern": "^[a-z0-9][a-z0-9_-]*$"
+                            },
+                            "to": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 64,
+                              "pattern": "^[a-z0-9][a-z0-9_-]*$"
+                            },
+                            "kind": {
+                              "default": "prerequisite",
+                              "type": "string",
+                              "enum": [
+                                "prerequisite",
+                                "related"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "from",
+                            "to"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "role",
+                      "nodes",
+                      "edges"
+                    ]
+                  },
+                  "message": {
+                    "type": "string"
+                  },
+                  "expected_head": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Commit new genome content to an unprotected branch (optimistic concurrency via expected_head)",
+        "tags": [
+          "design — competency genome"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/genomes/{id}/commits": {
+      "get": {
+        "operationId": "GenomesController_commits",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Commit log (all commits, newest first)",
+        "tags": [
+          "design — competency genome"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/genomes/{id}/diff": {
+      "get": {
+        "operationId": "GenomesController_diff",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Diff between two refs (branch names or commit ids)",
+        "tags": [
+          "design — competency genome"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/genomes/{id}/merge-preview": {
+      "get": {
+        "operationId": "GenomesController_preview",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "What merging source into target would do (fast-forward, three-way, or conflicts)",
+        "tags": [
+          "design — competency genome"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/genomes/{id}/branches/{branch}/sync": {
+      "post": {
+        "operationId": "GenomesController_sync",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Merge target into this branch with conflict resolutions (creates a merge commit on the branch)",
+        "tags": [
+          "design — competency genome"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/genomes/{id}/merge-requests": {
+      "post": {
+        "operationId": "GenomesController_requestMerge",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Request approval to merge a branch into main (the genome publish gate)",
+        "tags": [
+          "design — competency genome"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/genomes/{id}/pathways": {
+      "post": {
+        "operationId": "PathwaysController_generate",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Generate a full pathway (lessons + assessment) from the head of main. Runs in the background; poll GET /pathways/:id",
+        "tags": [
+          "development — pathways & assets"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pathways/{id}": {
+      "get": {
+        "operationId": "PathwaysController_get",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Pathway with its learning objects, current versions and latest pedagogy reports",
+        "tags": [
+          "development — pathways & assets"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/learning-objects/{id}": {
+      "get": {
+        "operationId": "PathwaysController_getLo",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "A learning object: current content, all versions, all reports, and the rule catalogue",
+        "tags": [
+          "development — pathways & assets"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "PathwaysController_edit",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Save a human edit as a new version; it is re-scored immediately",
+        "tags": [
+          "development — pathways & assets"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/learning-objects/{id}/revise": {
+      "post": {
+        "operationId": "PathwaysController_revise",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Run the score → auto-revise loop on the current version",
+        "tags": [
+          "development — pathways & assets"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/learning-objects/{id}/request-review": {
+      "post": {
+        "operationId": "PathwaysController_requestReview",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Send an asset to SME review (asset publish gate). Requires a passing report or a recorded override reason",
+        "tags": [
+          "development — pathways & assets"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pedagogy/rules": {
+      "get": {
+        "operationId": "PathwaysController_rules",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Pedagogy Engine rule catalogue with citations",
+        "tags": [
+          "development — pathways & assets"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/approvals": {
+      "get": {
+        "operationId": "ApprovalsController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List approvals (default: pending)",
+        "tags": [
+          "approvals"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/approvals/{id}/decide": {
+      "post": {
+        "operationId": "ApprovalsController_decide",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "decision": {
+                    "type": "string",
+                    "enum": [
+                      "approved",
+                      "rejected"
+                    ]
+                  },
+                  "comment": {
+                    "type": "string",
+                    "maxLength": 2000
+                  }
+                },
+                "required": [
+                  "decision"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Approve or reject. Approving performs the gated action (sign, merge, approve asset)",
+        "tags": [
+          "approvals"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/pathways/{id}/publications": {
+      "post": {
+        "operationId": "PublicationsController_publish",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Publish a pathway (all assets must be SME-approved). kind: hosted | scorm12",
+        "tags": [
+          "implementation — publish & deliver"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/publications": {
+      "get": {
+        "operationId": "PublicationsController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List publications",
+        "tags": [
+          "implementation — publish & deliver"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/publications/{id}/scorm.zip": {
+      "get": {
+        "operationId": "PublicationsController_scorm",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Download the SCORM 1.2 package for a publication",
+        "tags": [
+          "implementation — publish & deliver"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/player/{token}": {
+      "get": {
+        "operationId": "PublicationsController_open",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Open a hosted publication; enrols the current user (the enrolment id is the xAPI registration)",
+        "tags": [
+          "implementation — publish & deliver"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/player/{token}/events": {
+      "post": {
+        "operationId": "PublicationsController_events",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Record learner events. The server builds and validates the xAPI statements and scores answers itself",
+        "tags": [
+          "implementation — publish & deliver"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/player": {
+      "get": {
+        "operationId": "PublicationsController_mine",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "My enrolments and available hosted publications",
+        "tags": [
+          "implementation — publish & deliver"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/analytics/pathways/{id}": {
+      "get": {
+        "operationId": "AnalyticsController_pathway",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Completion funnel, mastery by genome node, and item analysis for a pathway (Kirkpatrick L1 proxy + L2)",
+        "tags": [
+          "evaluation — analytics"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/analytics/overview": {
+      "get": {
+        "operationId": "AnalyticsController_overview",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Per-contract status overview",
+        "tags": [
+          "evaluation — analytics"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/admin/users": {
+      "get": {
+        "operationId": "AdminController_users",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List users and roles",
+        "tags": [
+          "administration"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "AdminController_createUser",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Create a user (SCIM provisioning is a Phase 2 stub)",
+        "tags": [
+          "administration"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/admin/users/{id}": {
+      "delete": {
+        "operationId": "AdminController_erase",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "GDPR erasure: removes personal data; learning records stay pseudonymous (opaque user id only)",
+        "tags": [
+          "administration"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/admin/export": {
+      "get": {
+        "operationId": "AdminController_exportAll",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Export all tenant data as JSON (data portability). History and benchmarks are included for this tenant only",
+        "tags": [
+          "administration"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/admin/settings": {
+      "get": {
+        "operationId": "AdminController_settings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Tenant settings (house style, branding)",
+        "tags": [
+          "administration"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "AdminController_updateSettings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Update the house style the Pedagogy Engine scores against",
+        "tags": [
+          "administration"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/audit": {
+      "get": {
+        "operationId": "AdminController_audit",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Audit log (append-only)",
+        "tags": [
+          "administration"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/ai-runs": {
+      "get": {
+        "operationId": "AdminController_aiRuns",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "AI call log: prompt id+version, model, tokens, latency, status",
+        "tags": [
+          "administration"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/platform/tenants": {
+      "post": {
+        "operationId": "AdminController_createTenant",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Super admin: create a tenant with its first tenant admin",
+        "tags": [
+          "administration"
+        ],
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "PRISM API",
+    "description": "ADDIE-native Instructional Design OS — Phase 1. Every UI action is available here. Auth: Bearer JWT from POST /auth/login.",
+    "version": "0.1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {}
+  }
+}

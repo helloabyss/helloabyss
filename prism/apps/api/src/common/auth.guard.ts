@@ -23,7 +23,7 @@ export async function signToken(config: AppConfig, c: TokenClaims): Promise<stri
     .setProtectedHeader({ alg: "HS256" })
     .setSubject(c.sub)
     .setIssuedAt()
-    .setExpirationTime("12h")
+    .setExpirationTime("8h")
     .setIssuer("prism")
     .sign(new TextEncoder().encode(config.jwtSecret));
 }
