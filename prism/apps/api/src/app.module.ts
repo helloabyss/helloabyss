@@ -1,4 +1,4 @@
-import { Module } from "@nestjs/common";
+import { Module, type OnApplicationShutdown } from "@nestjs/common";
 import { APP_GUARD } from "@nestjs/core";
 import { createDb } from "@prism/db";
 import { AuthGuard } from "./common/auth.guard";
@@ -22,16 +22,26 @@ export interface AppModuleOptions {
 }
 
 export function buildAppModule(opts: AppModuleOptions) {
+  const pools: { end(): Promise<void> }[] = [];
+  const open = (url: string, max?: number) => {
+    const { pool, db } = createDb(url, max);
+    pools.push(pool);
+    return db;
+  };
   @Module({
     controllers: [AuthController, MetaController, ContractsController, GenomesController, PathwaysController, ApprovalsController, PublicationsController, AnalyticsController, AdminController],
     providers: [
       { provide: CONFIG, useFactory: loadConfig },
-      { provide: DB, useFactory: () => createDb(opts.databaseUrl).db },
-      { provide: OWNER_DB, useFactory: () => createDb(opts.ownerDatabaseUrl, 2).db },
+      { provide: DB, useFactory: () => open(opts.databaseUrl) },
+      { provide: OWNER_DB, useFactory: () => open(opts.ownerDatabaseUrl, 2) },
       TenantDb, GenomeService, PathwayService,
       { provide: APP_GUARD, useClass: AuthGuard },
     ],
   })
-  class AppModule {}
+  class AppModule implements OnApplicationShutdown {
+    async onApplicationShutdown() {
+      await Promise.all(pools.splice(0).map((p) => p.end()));
+    }
+  }
   return AppModule;
 }

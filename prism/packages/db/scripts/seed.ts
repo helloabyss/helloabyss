@@ -7,13 +7,13 @@
  *   pnpm db:seed            (uses DATABASE_OWNER_URL)
  */
 import bcrypt from "bcryptjs";
-import { eq, sql } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { applyScores, decide, emptyBemState, QUESTION_BANK, structuralAutofix, type BemState } from "@prism/ai";
 import type { GenomeContent } from "@prism/genome-schema";
 import { canonicalize, mergeGenomes, snapshotHash } from "@prism/genome-vcs";
 import { DEFAULT_HOUSE_STYLE, scoreAsset, type LearningAsset, type NodeInfo } from "@prism/pedagogy-engine";
 import { buildStatement } from "@prism/xapi";
-import { createDb, schema, withTenant, type Db, type Tx } from "../src/index";
+import { createDb, dropTenant, schema, withTenant, type Db, type Tx } from "../src/index";
 import { ASSESSMENT, CAMERA_BRANCH_EDGES, CAMERA_BRANCH_NODES, FAULT_LESSON_V1, GENOME_V1, ITEM_RATES, LESSONS, RAIN_BRANCH_NODES } from "./demo-content";
 
 export const DEMO_SLUG = "northline";
@@ -37,13 +37,7 @@ export async function seedDemo(db: Db, opts: { learners?: number; quiet?: boolea
   const nLearners = opts.learners ?? 120;
 
   // ---------------------------------------------------------------- reset
-  await db.transaction(async (tx) => {
-    await tx.execute(sql`alter table audit_log disable trigger audit_log_append_only`);
-    await tx.execute(sql`alter table ai_runs disable trigger ai_runs_append_only`);
-    await tx.delete(schema.tenants).where(eq(schema.tenants.slug, DEMO_SLUG));
-    await tx.execute(sql`alter table audit_log enable trigger audit_log_append_only`);
-    await tx.execute(sql`alter table ai_runs enable trigger ai_runs_append_only`);
-  });
+  await dropTenant(db, DEMO_SLUG);
 
   const [tenant] = await db.insert(schema.tenants).values({
     slug: DEMO_SLUG, name: "Northline Freight (fictional demo)", demo: true, dataRegion: "us",

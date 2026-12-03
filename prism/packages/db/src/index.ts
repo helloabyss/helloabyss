@@ -1,5 +1,5 @@
 import { drizzle, type NodePgDatabase } from "drizzle-orm/node-postgres";
-import { sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import pg from "pg";
 import * as schema from "./schema";
 
@@ -33,4 +33,20 @@ export async function tenantBySlug(db: Db, slug: string) {
     sql`select * from prism_tenant_by_slug(${slug})`,
   );
   return r.rows[0] ?? null;
+}
+
+/**
+ * Owner-only: delete a tenant and everything it owns. The append-only
+ * triggers on audit_log / ai_runs are suspended for this one transaction
+ * (the app role cannot do this — it lacks the privilege). Used by the demo
+ * seed, tests and GDPR tenant off-boarding.
+ */
+export async function dropTenant(ownerDb: Db, slug: string) {
+  await ownerDb.transaction(async (tx) => {
+    await tx.execute(sql`alter table audit_log disable trigger audit_log_append_only`);
+    await tx.execute(sql`alter table ai_runs disable trigger ai_runs_append_only`);
+    await tx.delete(schema.tenants).where(eq(schema.tenants.slug, slug));
+    await tx.execute(sql`alter table audit_log enable trigger audit_log_append_only`);
+    await tx.execute(sql`alter table ai_runs enable trigger ai_runs_append_only`);
+  });
 }
