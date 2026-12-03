@@ -1,0 +1,23 @@
+{
+  "name": "prism",
+  "private": true,
+  "version": "0.1.0",
+  "description": "PRISM — an ADDIE-native Instructional Design Operating System (Phase 1)",
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "db:setup": "pnpm --filter @prism/db run setup",
+    "db:seed": "pnpm --filter @prism/db run seed",
+    "dev:api": "pnpm --filter @prism/api run dev",
+    "dev:web": "pnpm --filter @prism/web run dev",
+    "test": "vitest run",
+    "typecheck": "pnpm -r --parallel run typecheck",
+    "openapi": "pnpm --filter @prism/api run openapi"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "5.9.3",
+    "vitest": "^3.2.4",
+    "tsx": "^4.20.0"
+  }
+}

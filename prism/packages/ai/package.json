@@ -1,0 +1,17 @@
+{
+  "name": "@prism/ai",
+  "version": "0.1.0",
+  "description": "Model-agnostic AI orchestration: task router, prompt registry, audit logging, Claude + deterministic providers.",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc -p ." },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "@prism/genome-schema": "workspace:*",
+    "@prism/genome-vcs": "workspace:*",
+    "@prism/pedagogy-engine": "workspace:*",
+    "zod": "^4.1.0"
+  }
+}
