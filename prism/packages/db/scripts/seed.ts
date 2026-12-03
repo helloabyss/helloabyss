@@ -206,28 +206,25 @@ export async function seedDemo(db: Db, opts: { learners?: number; quiet?: boolea
     const P = p!.id;
     const assetIds: { loId: string; version: number; content: LearningAsset }[] = [];
 
-    const addAsset = async (position: number, versions: { content: LearningAsset; source: string; applied?: string[] }[]) => {
-      const last = versions[versions.length - 1]!.content;
-      const [lo] = await tx.insert(schema.learningObjects).values({ tenantId: T, pathwayId: P, kind: last.kind, title: last.title, position, currentVersion: versions.length, status: "published", createdAt: days(29) }).returning();
-      await tx.insert(schema.loNodeLinks).values([...new Set(last.node_ids)].map((s) => ({ tenantId: T, loId: lo!.id, genomeId: G, stableId: s })));
-      let i = 0;
-      for (const v of versions) {
-        const [row] = await tx.insert(schema.loVersions).values({ tenantId: T, loId: lo!.id, version: ++i, content: v.content, source: v.source, createdBy: maya.id, createdAt: days(29) }).returning();
-        const r = scoreAsset(v.content, { nodes });
-        await tx.insert(schema.pedagogyReports).values({ tenantId: T, loVersionId: row!.id, engineVersion: r.engine_version, overallScore: r.overall_score, passed: r.passed, results: r.results, revisionRound: i - 1, appliedFixes: v.applied ?? [] });
-        if (i === versions.length && !r.passed) throw new Error(`demo asset "${v.content.title}" should pass`);
-      }
-      const [ap] = await tx.insert(schema.approvals).values({ tenantId: T, subjectType: "asset", subjectId: lo!.id, requestedBy: maya.id, status: "approved", decidedBy: sam.id, decidedAt: days(27), comment: "Accurate to Northline policy.", payload: { title: last.title, version: versions.length }, createdAt: days(28) }).returning();
+    /** rounds: the Pedagogy Engine history for the stored version — exactly what PathwayService.buildAsset records. */
+    const addAsset = async (position: number, content: LearningAsset, rounds: { report: ReturnType<typeof scoreAsset>; applied: string[] }[] = [{ report: scoreAsset(content, { nodes }), applied: [] }]) => {
+      const [lo] = await tx.insert(schema.learningObjects).values({ tenantId: T, pathwayId: P, kind: content.kind, title: content.title, position, currentVersion: 1, status: "published", createdAt: days(29) }).returning();
+      await tx.insert(schema.loNodeLinks).values([...new Set(content.node_ids)].map((s) => ({ tenantId: T, loId: lo!.id, genomeId: G, stableId: s })));
+      const [row] = await tx.insert(schema.loVersions).values({ tenantId: T, loId: lo!.id, version: 1, content, source: "generated", createdBy: maya.id, createdAt: days(29) }).returning();
+      await tx.insert(schema.pedagogyReports).values(rounds.map((r, i) => ({ tenantId: T, loVersionId: row!.id, engineVersion: r.report.engine_version, overallScore: r.report.overall_score, passed: r.report.passed, results: r.report.results, revisionRound: i, appliedFixes: r.applied })));
+      if (!rounds[rounds.length - 1]!.report.passed) throw new Error(`demo asset "${content.title}" should pass`);
+      const [ap] = await tx.insert(schema.approvals).values({ tenantId: T, subjectType: "asset", subjectId: lo!.id, requestedBy: maya.id, status: "approved", decidedBy: sam.id, decidedAt: days(27), comment: "Accurate to Northline policy.", payload: { title: content.title, version: 1 }, createdAt: days(28) }).returning();
       await audit(sam.id, "approval.approved", "asset", lo!.id, { approval: ap!.id }, days(27));
-      assetIds.push({ loId: lo!.id, version: versions.length, content: last });
+      assetIds.push({ loId: lo!.id, version: 1, content });
     };
 
     let pos = 0;
-    for (const l of LESSONS) await addAsset(pos++, [{ content: l, source: "generated" }]);
+    for (const l of LESSONS) await addAsset(pos++, l);
+    // The first draft of this lesson fails P5/P6/P9; the real structural autofix repairs it (round 0 → round 1).
     const before = scoreAsset(FAULT_LESSON_V1, { nodes });
     const fixed = structuralAutofix(FAULT_LESSON_V1, before, [30]);
-    await addAsset(pos++, [{ content: FAULT_LESSON_V1, source: "generated" }, { content: fixed.asset, source: "auto_revised", applied: fixed.applied }]);
-    await addAsset(pos++, [{ content: ASSESSMENT, source: "generated" }]);
+    await addAsset(pos++, fixed.asset, [{ report: before, applied: fixed.applied }, { report: scoreAsset(fixed.asset, { nodes }), applied: [] }]);
+    await addAsset(pos++, ASSESSMENT);
     await audit(maya.id, "pathway.generated", "pathway", P, { assets: pos }, days(29));
 
     // -------------------------------------------------------------- publications
