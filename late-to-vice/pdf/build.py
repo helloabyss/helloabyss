@@ -86,9 +86,10 @@ def md(text):
 jobs = []
 assets_rel = "../../assets"  # from pdf/_stage/
 
-# 1-3. Web guides: copy with print CSS, rewrite asset paths.
+# 1-4. Web guides: copy with print CSS, rewrite asset paths.
 for name, pdf in [("guides.html", "late-to-vice-field-guide-ch1-2.pdf"), ("road-ahead.html", "late-to-vice-road-ahead-ch3-5.pdf"),
-                  ("hidden-tips.html", "late-to-vice-endgame-ch4-5-after-credits.pdf")]:
+                  ("hidden-tips.html", "late-to-vice-endgame-ch4-5-after-credits.pdf"),
+                  ("side-quests.html", "late-to-vice-hidden-side-quests.pdf")]:
     src = (ROOT / name).read_text()
     src = src.replace('src="assets/', f'src="{assets_rel}/')
     html = '<!doctype html><html><head><meta charset="utf-8"></head><body>' + src + GUIDE_PRINT_CSS + '</body></html>'
@@ -103,12 +104,13 @@ html = head("Late to Vice Channel Plan") + brand("Channel plan · weekly routine
 (STAGE / "plan.html").write_text(html)
 jobs.append({"html": str(STAGE / "plan.html"), "pdf": str(OUT / "late-to-vice-channel-plan.pdf")})
 
-# 4-7. One storyboard per TikTok: cover, scene frames, script.
+# 5-9. One storyboard per TikTok: cover, scene frames, script.
 videos = [
     ("tiktok-ch1-explainer", "late-to-vice-ch1.mp4", "TikTok 1 · storyboard", "Broke in Chapter 1?", "late-to-vice-tiktok-1-chapter-1.pdf"),
     ("tiktok-tips-explainer", "late-to-vice-tips.mp4", "TikTok 2 · storyboard", "Stuff GTA 6 never tells you", "late-to-vice-tiktok-2-tips.pdf"),
     ("tiktok-ch3-money", "late-to-vice-ch3-money.mp4", "TikTok 3 · storyboard", "Chapter 3 money math", "late-to-vice-tiktok-3-chapter-3-money.pdf"),
     ("tiktok-hidden-tips", "late-to-vice-hidden-tips.mp4", "TikTok 4 · storyboard", "5 tricks nobody's talking about", "late-to-vice-tiktok-4-hidden-tips.pdf"),
+    ("tiktok-side-quests", "late-to-vice-side-quests.mp4", "TikTok 5 · storyboard", "Side quests the map never shows", "late-to-vice-tiktok-5-side-quests.pdf"),
 ]
 for folder, mp4, eyebrow, title, pdf in videos:
     d = ROOT / folder

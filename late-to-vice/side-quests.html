@@ -1,0 +1,238 @@
+<title>Late to Vice Side Quests</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,800;1,800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: sticker-led hero, sticky chapter nav, then stacked guide sections of cards. Single dark look by choice, matched to the Late to Vice stickers. */
+:root {
+  --night: #150a2e;      /* sticker ground */
+  --panel: #21123f;
+  --line: #3a2763;
+  --pink: #ff3fbf;
+  --sun: #ffb347;
+  --cyan: #1fd6ff;
+  --text: #f6f1ff;
+  --muted: #b7a9d6;
+  --warn: #ffd166;
+  --display: "Poppins", "Segoe UI", system-ui, sans-serif;
+  --body: "Poppins", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--night); color: var(--text); font-family: var(--body);
+  font-size: 15px; line-height: 1.6;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--night); }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 800; font-style: italic; }
+h3 { font-size: 1.05rem; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--cyan); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+/* Hero */
+.hero { padding-block: 2.5rem 2rem; }
+.hero .wrap { display: grid; grid-template-columns: 180px 1fr; gap: 2rem; align-items: center; }
+.hero img { width: 180px; max-width: 100%; height: auto; transform: rotate(-6deg); filter: drop-shadow(0 10px 24px rgba(255,63,191,.25)); }
+.eyebrow { font-family: var(--mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--cyan); }
+.hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 800; font-style: italic; margin-block: .35rem .75rem;
+  background: linear-gradient(180deg, var(--sun), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p.lede { color: var(--muted); max-width: 58ch; }
+.notice { margin-top: 1rem; display: inline-block; font-size: .8rem; color: var(--warn); border: 1px solid #5a4a1c; background: #2a2210; padding: .45rem .7rem; border-radius: 8px; }
+
+/* Nav */
+nav.chap { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--night); border-bottom: 1px solid var(--line); }
+nav.chap .wrap { display: flex; gap: .5rem; overflow-x: auto; padding-block: .6rem; }
+nav.chap a { flex: none; text-decoration: none; color: var(--text); font-weight: 600; font-size: .85rem; padding: .4rem .9rem; border-radius: 999px; border: 1px solid var(--line); }
+nav.chap a:hover { border-color: var(--pink); color: var(--pink); }
+
+section.guide { padding-block: 3rem 1rem; scroll-margin-top: 60px; }
+.sec-head { display: flex; align-items: end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.sec-head .tag { font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.sec-head h2 span { color: var(--cyan); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem; display: flex; flex-direction: column; gap: .6rem; min-width: 0; }
+.card p, .card li { color: var(--muted); font-size: .9rem; }
+.card ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .3rem; }
+.card strong { color: var(--text); font-weight: 600; }
+
+/* Mini image tiles: original icons + slot for the creator's own capture */
+.shot { aspect-ratio: 16 / 9; max-width: 100%; border-radius: 10px; border: 1.5px dashed var(--line);
+  background: radial-gradient(120% 120% at 80% 0%, #3b1450 0%, var(--night) 60%);
+  display: grid; place-items: center; position: relative; overflow: hidden; }
+.shot svg { width: 46%; height: auto; }
+.shot .cap { position: absolute; left: 8px; bottom: 6px; right: 8px; font-family: var(--mono); font-size: .62rem; color: var(--muted); letter-spacing: .04em; }
+
+.pill { align-self: flex-start; font-family: var(--mono); font-size: .68rem; padding: .15rem .55rem; border-radius: 999px; letter-spacing: .05em; text-transform: uppercase; }
+.pill.ok { color: #0d2b1c; background: #6be3a4; }
+.pill.check { color: #2a2210; background: var(--warn); }
+.pill.miss { color: #fff; background: #d6336c; }
+
+/* Settings table */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; min-width: 520px; }
+th, td { text-align: left; padding: .7rem .9rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); background: var(--panel); }
+td.val { font-family: var(--mono); color: var(--sun); white-space: nowrap; font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: 0; }
+
+/* Mission flow */
+ol.flow { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; counter-reset: m; }
+ol.flow li { counter-increment: m; display: grid; grid-template-columns: 2.2rem 1fr; gap: .75rem; align-items: start; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: .75rem .9rem; }
+ol.flow li::before { content: counter(m, decimal-leading-zero); font-family: var(--mono); color: var(--pink); font-size: .85rem; padding-top: .1rem; }
+ol.flow li p { color: var(--muted); font-size: .88rem; }
+ol.flow li.lock { border-color: #d6336c; }
+
+.callout { margin-top: 1.25rem; border-left: 3px solid var(--pink); background: #2a1040; padding: 1rem 1.1rem; border-radius: 0 12px 12px 0; }
+.callout h3 { color: var(--pink); margin-bottom: .35rem; }
+.callout p, .callout li { color: var(--text); font-size: .9rem; }
+.callout ul { margin: .3rem 0 0; padding-left: 1.1rem; }
+
+.subhead { margin-block: 2rem 1rem; font-size: 1.2rem; font-weight: 800; font-style: italic; color: var(--sun); }
+
+footer { padding-block: 3rem; color: var(--muted); font-size: .8rem; border-top: 1px solid var(--line); margin-top: 3rem; }
+footer .wrap { display: grid; grid-template-columns: 1fr 140px; gap: 1.5rem; align-items: start; }
+footer ul { padding-left: 1rem; margin: .5rem 0 0; display: grid; gap: .2rem; }
+footer img { width: 140px; max-width: 100%; height: auto; }
+
+@media (max-width: 620px) {
+  .hero .wrap { grid-template-columns: 1fr; gap: 1rem; }
+  .hero img { width: 120px; }
+  footer .wrap { grid-template-columns: 1fr; }
+  footer img { width: 110px; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style><style>
+.cover-logo { width: 220px; max-width: 100%; height: auto; }
+.hero .stack { display: flex; flex-direction: column; gap: .75rem; align-items: center; }
+code.pad { font-family: var(--mono); color: var(--sun); font-size: .85rem; }
+.spoiler-note { color: var(--muted); font-size: .85rem; margin-top: .75rem; }
+.yt li { color: var(--muted); }
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div class="stack">
+      <img class="cover-logo" src="assets/gta6-logo-cutout.png" alt="GTA VI logo">
+      <img src="assets/sticker-f.png" alt="Late to Vice sticker" width="630" height="944" style="width:110px">
+    </div>
+    <div>
+      <div class="eyebrow">Field guide, part 4 · hidden side quests · light spoilers on setup only</div>
+      <h1>Side quests the map<br>never shows you.</h1>
+      <p class="lede">Three quests with no marker until you find the trigger yourself, plus the smaller side strands worth your time. Each one tells you how to start it, which chapter it opens, what it pays, and where guides disagree. No endings spoiled.</p>
+      <p class="notice">Unofficial fan guide, checked 4 Dec 2026. These quests were only mapped out in the last two weeks, so guides still disagree on some details. Those are marked "check".</p>
+    </div>
+  </div>
+</header>
+<nav class="chap" aria-label="Guide sections">
+  <div class="wrap">
+    <a href="#flush">The Final Flush</a>
+    <a href="#tourists">Missing Tourists</a>
+    <a href="#skunk">Skunk Ape</a>
+    <a href="#more">More side strands</a>
+    <a href="#order">Best order</a>
+    <a href="#sources">Sources</a>
+  </div>
+</nav>
+
+<main>
+<section class="guide" id="flush">
+  <div class="wrap">
+    <div class="sec-head"><h2>The Final Flush <span>· permanent stamina</span></h2><span class="tag">From Chapter 1 · no marker</span></div>
+    <ol class="flow">
+      <li><div><h3>Find the "Don't Flush" poster</h3><p>It's in the men's room of the public restroom at the north tip of <strong>Corsair Key</strong> (Mariana County), the only building on that island. Some guides say other restrooms have it too.</p></div></li>
+      <li><div><h3>Scan it with the WAiNK app</h3><p>Reply <code class="pad">TRUTH</code> to the text you get back. You're sent the code <code class="pad">00-00-02</code> and Frank's Waffles appears on your map.</p></div></li>
+      <li><div><h3>Meet Dr. Merle at Frank's Waffles</h3><p>It's in Tequesta, Vice City. Give him the code. If the marker shows a padlock, it's the wrong time of day: come back at night or after your next story mission.</p></div></li>
+      <li><div><h3>Ride along and keep watch</h3><p>Drive his van to Gloriana Key. At the fence, use <strong>Warn</strong> when a guard gets close, then follow his tracker inside.</p></div></li>
+      <li><div><h3>Finish it</h3><p>The last step is in the chamber downstairs. Guides disagree on the button, so follow the on-screen prompt.</p></div></li>
+    </ol>
+    <div class="callout"><h3>Why it's worth it</h3><ul><li>Your maximum stamina goes up permanently, so you sprint, swim and climb for longer.</li><li><strong>Check:</strong> one guide says only the character who finishes it gets the boost. Do it with whoever you play most.</li></ul></div>
+  </div>
+</section>
+
+<section class="guide" id="tourists">
+  <div class="wrap">
+    <div class="sec-head"><h2>Gellhorn's Missing Tourists <span>· the creepy one</span></h2><span class="tag">Chapter 2 · Port Gellhorn</span></div>
+    <ol class="flow">
+      <li><div><h3>Read the poster at the Starlet Motel</h3><p>The missing-persons poster at reception adds the <strong>Kelly County Tip Line</strong> to your phone.</p></div></li>
+      <li><div><h3>Go to the warehouse across from Moses' garage</h3><p>Get in through the gap the foxes use. In a room with a red light, you'll find <strong>three photos</strong> on the wall, one for each missing tourist.</p></div></li>
+      <li><div><h3>Follow each photo</h3><p>Each photo points to a spot in or near Port Gellhorn: the junkyard behind the Pay 'n' Spray, the trailer park north of the water tower, and a small lake toward Wild Hog Point. Report each find to the tip line.</p></div></li>
+      <li><div><h3>Wait for the callback</h3><p>After the third report, the tip line calls you back. If it doesn't, one guide says to finish the story mission Coffee Break first.</p></div></li>
+    </ol>
+    <div class="callout"><h3>Before you start</h3><ul><li><strong>No cash reward.</strong> Most guides agree you do this one for the story. One says there's a cosmetic item at the end.</li><li>You need both Jason and Lucia available, which happens in Chapter 2.</li><li>The ending is the good part, so we're not spoiling it here.</li></ul></div>
+  </div>
+</section>
+
+<section class="guide" id="skunk">
+  <div class="wrap">
+    <div class="sec-head"><h2>The Skunk Ape <span>· the Bigfoot hunt</span></h2><span class="tag">From Chapter 1 · 3 missions</span></div>
+    <div class="grid">
+      <div class="card"><span class="pill ok">Start</span><h3>Find Kirk's flyer</h3><p>It's on the wall at the <strong>Rusty Anchor</strong> (North Key Lento) or Skeeter's Bar (Hamlet). Reading it saves Kirk's number. Call him to start.</p></div>
+      <div class="card"><span class="pill ok">Missions</span><h3>Three parts</h3><ul><li>Search for the Skunk Ape (about $1,000)</li><li>Search for Tree Effigies</li><li>Help Kirk Find Mr. Mangrove: Kirk texts a few days later, and you can only do it at night</li></ul></div>
+      <div class="card"><span class="pill check">Guides differ</span><h3>The final choice</h3><p>There's a choice at the end. Guides disagree on which option pays (figures run from $5,000 to $10,000) and whether you keep the <strong>tranquilizer rifle</strong> either way. Save before you choose.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="guide" id="more">
+  <div class="wrap">
+    <div class="sec-head"><h2>More side strands <span>worth doing</span></h2><span class="tag">Marked on the map, often skipped</span></div>
+    <div class="grid">
+      <div class="card"><span class="pill ok">$5,000</span><h3>Dodos Rising (Lucia)</h3><p>Four missions with an animal-rights group. Sign up with the protesters outside the Vice City Oceanarium or near the airport. The last two missions are Lucia-only, and the money arrives by text a while after the finale.</p></div>
+      <div class="card"><span class="pill ok">$12,000</span><h3>Pilot Pete (Jason)</h3><p>Help Pete get his plane back. It starts in Chapter 4, counts toward the Strangers &amp; Freaks trophy, and can't be missed.</p></div>
+      <div class="card"><span class="pill miss">Missable</span><h3>Shirley (Chapter 1 only)</h3><p>"Get Shirley's Rum" and "Steal the Scooter" disappear once Chapter 1 ends. They don't count toward the trophy, but they're quick.</p></div>
+      <div class="card"><span class="pill check">Check</span><h3>Strangers &amp; Freaks trophy</h3><p>You need eight stranger strands for the trophy. Guides list anywhere from 26 to 39 side missions in total, so use an up-to-date checklist.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="guide" id="order">
+  <div class="wrap">
+    <div class="sec-head"><h2>Best order <span>if you're behind</span></h2><span class="tag">Late to Vice pick</span></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>When</th><th>Do this</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Chapter 1</td><td>Shirley's two missions</td><td>Gone after Chapter 1</td></tr>
+        <tr><td>Chapter 1</td><td>Read Kirk's flyer, start the Skunk Ape</td><td>Cash early, plus the tranquilizer rifle</td></tr>
+        <tr><td>Once you reach Vice City</td><td>The Final Flush</td><td>Permanent stamina helps every mission after it</td></tr>
+        <tr><td>Chapter 2</td><td>Gellhorn's Missing Tourists</td><td>Best story beat outside the main plot</td></tr>
+        <tr><td>Any time as Lucia</td><td>Dodos Rising</td><td>$5,000</td></tr>
+        <tr><td>Chapter 4</td><td>Pilot Pete</td><td>$12,000</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+</main>
+
+<footer id="sources">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Sources · checked 4 Dec 2026</div>
+      <ul>
+        <li><a href="https://www.gamesradar.com/games/grand-theft-auto/gta-6-final-flush-increase-maximum-stamina/">GamesRadar: The Final Flush</a></li>
+        <li><a href="https://www.windowscentral.com/gaming/how-to-start-and-complete-the-final-flush-hidden-side-mission-in-gta-6-and-get-a-permanent-stamina-increase">Windows Central: The Final Flush</a></li>
+        <li><a href="https://www.videogameschronicle.com/guide/gta-6-the-final-flush-guide/">VGC: The Final Flush</a></li>
+        <li><a href="https://gamerant.com/gta-6-the-final-flush-quest-dr-merle-increase-stamina/">Game Rant: The Final Flush</a></li>
+        <li><a href="https://game8.co/games/GTA-6/archives/640209">Game8: The Final Flush walkthrough</a></li>
+        <li><a href="https://www.windowscentral.com/gaming/how-to-start-and-complete-the-creepy-photos-missing-persons-side-mission-in-gta-6-chapter-2">Windows Central: Creepy Photos / Missing Persons</a></li>
+        <li><a href="https://www.gtabase.com/gta-6/strangers/gellhorns-missing-tourists">GTABase: Gellhorn's Missing Tourists</a></li>
+        <li><a href="https://www.pushsquare.com/guides/gta-6-gellhorn-missing-tourists-locations">Push Square: Missing Tourists locations</a></li>
+        <li><a href="https://insider-gaming.com/gellhorns-missing-tourists-gta-6/">Insider Gaming: Missing Tourists</a></li>
+        <li><a href="https://www.gtaboom.com/gta-6-serial-killer-missing-tourists-walkthrough-42f9">GTABoom: Missing Tourists walkthrough</a></li>
+        <li><a href="https://www.gamesradar.com/games/grand-theft-auto/gta-6-bigfoot-skunk-ape-mr-mangrove/">GamesRadar: Skunk Ape</a></li>
+        <li><a href="https://metaforge.app/gta-6/gta-6-skunk-ape-bigfoot-mr-mangrove">MetaForge: Skunk Ape, all endings</a></li>
+        <li><a href="https://www.dexerto.com/wikis/gta-6/easter-eggs/skunk-ape-easter-egg/">Dexerto: Skunk Ape</a></li>
+        <li><a href="https://www.pushsquare.com/guides/gta-6-help-kirk-find-mr-mangrove-kirk-advanced-skunk-apeonomics-walkthrough">Push Square: Help Kirk Find Mr. Mangrove</a></li>
+        <li><a href="https://www.gtabase.com/gta-6/strangers/dodo-rise">GTABase: Dodo, Rise!</a></li>
+        <li><a href="https://powerpyx.com/gta-6-all-strangers-freaks-side-missions">PowerPyx: all Strangers &amp; Freaks</a></li>
+        <li><a href="https://www.bgr.com/2327465/gta-6-missable-side-quests-explained/">BGR: side quests you probably missed</a></li>
+        <li><a href="https://www.videogameschronicle.com/guide/all-paranormal-and-creepy-missions-in-gta-6/">VGC: paranormal and creepy missions</a></li>
+      </ul>
+      <p style="margin-top:1rem">Late to Vice · @LateToVice · Unofficial fan material, not affiliated with Rockstar Games or Take-Two.</p>
+    </div>
+    <img src="assets/sticker-h.png" alt="Late to Vice badge">
+  </div>
+</footer>

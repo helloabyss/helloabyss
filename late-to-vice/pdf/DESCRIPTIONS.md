@@ -122,5 +122,34 @@ the Chapter 4 vault unlock, the Chapter 5 savings check, and why there's no Chap
 
 ---
 
+## 9. Late to Vice Hidden Side Quests
+`late-to-vice-hidden-side-quests.pdf`
+
+**One line:** GTA 6 side quests the map never shows: how to start each one, what it pays, and the best order to do them in.
+
+**Full:**
+Part 4 of the Late to Vice field guide covers side quests the game never marks for you. The Final
+Flush starts from a QR poster in a public restroom and gives a permanent stamina boost. Gellhorn's
+Missing Tourists is a Chapter 2 mystery that begins with a motel poster. The Skunk Ape hunt starts
+from a bar flyer in Chapter 1. Each quest gets step-by-step setup, the chapter it opens, the reward
+and where guides disagree, with no endings spoiled. Also covers Dodos Rising ($5,000), Pilot Pete
+($12,000), Shirley's Chapter 1 missables, and a best-order table for players who are behind.
+Unofficial fan guide.
+
+---
+
+## 10. TikTok 5 Storyboard: "Side quests the map never shows"
+`late-to-vice-tiktok-5-side-quests.pdf`
+
+**One line:** Storyboard, voiceover and caption for the Late to Vice TikTok "Side quests the map never shows."
+
+**Full:**
+The production sheet for a 50-second TikTok on three hidden GTA 6 side quests. Includes the cover,
+scene stills with timings, the voiceover, caption, a pinned-comment idea, and a table showing how
+solid each claim is. Each scene has a slot for your own gameplay footage. See `clips/README.md` for
+what to capture.
+
+---
+
 *All guides are unofficial fan material, not affiliated with Rockstar Games or Take-Two. Payouts
 and locations come from launch-week community guides and may change with patches.*
