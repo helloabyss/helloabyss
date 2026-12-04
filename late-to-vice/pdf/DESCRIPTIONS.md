@@ -123,7 +123,7 @@ the Chapter 4 vault unlock, the Chapter 5 savings check, and why there's no Chap
 ---
 
 ## 9. Late to Vice Hidden Side Quests
-`late-to-vice-hidden-side-quests.pdf`
+`late-to-vice-hidden-side-quests.pdf` · 4 pages
 
 **One line:** GTA 6 side quests the map never shows: how to start each one, what it pays, and the best order to do them in.
 
@@ -139,7 +139,7 @@ Unofficial fan guide.
 ---
 
 ## 10. TikTok 5 Storyboard: "Side quests the map never shows"
-`late-to-vice-tiktok-5-side-quests.pdf`
+`late-to-vice-tiktok-5-side-quests.pdf` · 3 pages
 
 **One line:** Storyboard, voiceover and caption for the Late to Vice TikTok "Side quests the map never shows."
 
