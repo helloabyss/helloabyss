@@ -92,5 +92,35 @@ hard isn't worth it.
 
 ---
 
+## 7. Late to Vice Endgame: Chapters 4–5 + After the Credits
+`late-to-vice-endgame-ch4-5-after-credits.pdf` · 5 pages
+
+**One line:** Hidden GTA 6 tricks, the Chapter 4 pickups people miss, the Chapter 5 money check and what to do after the credits.
+
+**Full:**
+Part 3 of the Late to Vice field guide. It opens with tricks few people are talking about: the
+door slam, radio on foot, a patch change Rockstar didn't list, a secret radio station and a hidden
+tower cutscene. The Chapter 4 section walks through the missables in order (the tarmac LMG-6,
+Felipe's job, the vault unlock and moving money before your account freezes). Chapter 5 explains
+the savings check that guides tie to the ending. The last section covers life after the credits,
+since there's no Chapter 6: save right away, banks and vaults, unfinished questlines, cheats and a
+100% checklist. Spoiler-light, with disputed points marked and every source linked. Unofficial fan
+guide.
+
+---
+
+## 8. TikTok 4 Storyboard: "5 tricks nobody's talking about"
+`late-to-vice-tiktok-4-hidden-tips.pdf` · 3 pages
+
+**One line:** Storyboard, voiceover and caption for the Late to Vice TikTok "5 tricks nobody's talking about."
+
+**Full:**
+The production sheet for a 44-second TikTok with five lesser-known GTA 6 tricks and a bonus fact.
+Includes the cover, scene stills with timings, the voiceover, caption, a pinned-comment idea, and a
+table showing how solid each claim is. Covers the door slam, headphones, the hidden patch change,
+the Chapter 4 vault unlock, the Chapter 5 savings check, and why there's no Chapter 6.
+
+---
+
 *All guides are unofficial fan material, not affiliated with Rockstar Games or Take-Two. Payouts
 and locations come from launch-week community guides and may change with patches.*
