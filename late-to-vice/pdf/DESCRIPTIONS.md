@@ -152,7 +152,7 @@ what to capture.
 ---
 
 ## 11. Late to Vice Car Trackers
-`late-to-vice-car-trackers.pdf`
+`late-to-vice-car-trackers.pdf` · 3 pages
 
 **One line:** How GTA 6 car trackers work, how to register a stolen supercar so it's yours, and what carries over after the credits.
 
@@ -167,7 +167,7 @@ details are marked and every source is linked. Unofficial fan guide.
 ---
 
 ## 12. TikTok 6 Storyboard: "Keep the supercar. Lose the tracker."
-`late-to-vice-tiktok-6-trackers.pdf`
+`late-to-vice-tiktok-6-trackers.pdf` · 3 pages
 
 **One line:** Storyboard, voiceover and captions for the Late to Vice tracker tutorial (TikTok and YouTube Shorts).
 
