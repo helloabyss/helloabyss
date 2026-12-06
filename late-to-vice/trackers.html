@@ -1,0 +1,226 @@
+<title>Late to Vice Trackers</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,800;1,800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: sticker-led hero, sticky chapter nav, then stacked guide sections of cards. Single dark look by choice, matched to the Late to Vice stickers. */
+:root {
+  --night: #150a2e;      /* sticker ground */
+  --panel: #21123f;
+  --line: #3a2763;
+  --pink: #ff3fbf;
+  --sun: #ffb347;
+  --cyan: #1fd6ff;
+  --text: #f6f1ff;
+  --muted: #b7a9d6;
+  --warn: #ffd166;
+  --display: "Poppins", "Segoe UI", system-ui, sans-serif;
+  --body: "Poppins", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--night); color: var(--text); font-family: var(--body);
+  font-size: 15px; line-height: 1.6;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--night); }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 800; font-style: italic; }
+h3 { font-size: 1.05rem; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--cyan); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+/* Hero */
+.hero { padding-block: 2.5rem 2rem; }
+.hero .wrap { display: grid; grid-template-columns: 180px 1fr; gap: 2rem; align-items: center; }
+.hero img { width: 180px; max-width: 100%; height: auto; transform: rotate(-6deg); filter: drop-shadow(0 10px 24px rgba(255,63,191,.25)); }
+.eyebrow { font-family: var(--mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--cyan); }
+.hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 800; font-style: italic; margin-block: .35rem .75rem;
+  background: linear-gradient(180deg, var(--sun), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p.lede { color: var(--muted); max-width: 58ch; }
+.notice { margin-top: 1rem; display: inline-block; font-size: .8rem; color: var(--warn); border: 1px solid #5a4a1c; background: #2a2210; padding: .45rem .7rem; border-radius: 8px; }
+
+/* Nav */
+nav.chap { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--night); border-bottom: 1px solid var(--line); }
+nav.chap .wrap { display: flex; gap: .5rem; overflow-x: auto; padding-block: .6rem; }
+nav.chap a { flex: none; text-decoration: none; color: var(--text); font-weight: 600; font-size: .85rem; padding: .4rem .9rem; border-radius: 999px; border: 1px solid var(--line); }
+nav.chap a:hover { border-color: var(--pink); color: var(--pink); }
+
+section.guide { padding-block: 3rem 1rem; scroll-margin-top: 60px; }
+.sec-head { display: flex; align-items: end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.sec-head .tag { font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.sec-head h2 span { color: var(--cyan); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem; display: flex; flex-direction: column; gap: .6rem; min-width: 0; }
+.card p, .card li { color: var(--muted); font-size: .9rem; }
+.card ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .3rem; }
+.card strong { color: var(--text); font-weight: 600; }
+
+/* Mini image tiles: original icons + slot for the creator's own capture */
+.shot { aspect-ratio: 16 / 9; max-width: 100%; border-radius: 10px; border: 1.5px dashed var(--line);
+  background: radial-gradient(120% 120% at 80% 0%, #3b1450 0%, var(--night) 60%);
+  display: grid; place-items: center; position: relative; overflow: hidden; }
+.shot svg { width: 46%; height: auto; }
+.shot .cap { position: absolute; left: 8px; bottom: 6px; right: 8px; font-family: var(--mono); font-size: .62rem; color: var(--muted); letter-spacing: .04em; }
+
+.pill { align-self: flex-start; font-family: var(--mono); font-size: .68rem; padding: .15rem .55rem; border-radius: 999px; letter-spacing: .05em; text-transform: uppercase; }
+.pill.ok { color: #0d2b1c; background: #6be3a4; }
+.pill.check { color: #2a2210; background: var(--warn); }
+.pill.miss { color: #fff; background: #d6336c; }
+
+/* Settings table */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; min-width: 520px; }
+th, td { text-align: left; padding: .7rem .9rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); background: var(--panel); }
+td.val { font-family: var(--mono); color: var(--sun); white-space: nowrap; font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: 0; }
+
+/* Mission flow */
+ol.flow { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; counter-reset: m; }
+ol.flow li { counter-increment: m; display: grid; grid-template-columns: 2.2rem 1fr; gap: .75rem; align-items: start; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: .75rem .9rem; }
+ol.flow li::before { content: counter(m, decimal-leading-zero); font-family: var(--mono); color: var(--pink); font-size: .85rem; padding-top: .1rem; }
+ol.flow li p { color: var(--muted); font-size: .88rem; }
+ol.flow li.lock { border-color: #d6336c; }
+
+.callout { margin-top: 1.25rem; border-left: 3px solid var(--pink); background: #2a1040; padding: 1rem 1.1rem; border-radius: 0 12px 12px 0; }
+.callout h3 { color: var(--pink); margin-bottom: .35rem; }
+.callout p, .callout li { color: var(--text); font-size: .9rem; }
+.callout ul { margin: .3rem 0 0; padding-left: 1.1rem; }
+
+.subhead { margin-block: 2rem 1rem; font-size: 1.2rem; font-weight: 800; font-style: italic; color: var(--sun); }
+
+footer { padding-block: 3rem; color: var(--muted); font-size: .8rem; border-top: 1px solid var(--line); margin-top: 3rem; }
+footer .wrap { display: grid; grid-template-columns: 1fr 140px; gap: 1.5rem; align-items: start; }
+footer ul { padding-left: 1rem; margin: .5rem 0 0; display: grid; gap: .2rem; }
+footer img { width: 140px; max-width: 100%; height: auto; }
+
+@media (max-width: 620px) {
+  .hero .wrap { grid-template-columns: 1fr; gap: 1rem; }
+  .hero img { width: 120px; }
+  footer .wrap { grid-template-columns: 1fr; }
+  footer img { width: 110px; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style><style>
+.cover-logo { width: 220px; max-width: 100%; height: auto; }
+.hero .stack { display: flex; flex-direction: column; gap: .75rem; align-items: center; }
+code.pad { font-family: var(--mono); color: var(--sun); font-size: .85rem; }
+.spoiler-note { color: var(--muted); font-size: .85rem; margin-top: .75rem; }
+.yt li { color: var(--muted); }
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div class="stack">
+      <img class="cover-logo" src="assets/gta6-logo-cutout.png" alt="GTA VI logo">
+      <img src="assets/sticker-e.png" alt="Late to Vice sticker" width="736" height="791" style="width:120px">
+    </div>
+    <div>
+      <div class="eyebrow">Field guide, part 5 · car trackers · post-game</div>
+      <h1>Keep the supercar.<br>Lose the tracker.</h1>
+      <p class="lede">How car trackers work in GTA 6, how to register a stolen high-end car so it's yours, how to unlock advanced tracker removal, and what carries over after the credits.</p>
+      <p class="notice">Unofficial fan guide, checked 6 Dec 2026. Guides disagree on when advanced removal unlocks (Chapter 3 or 4) and on whether standard trackers ever call the police. Those points are marked "check".</p>
+    </div>
+  </div>
+</header>
+<nav class="chap" aria-label="Guide sections">
+  <div class="wrap">
+    <a href="#types">Tracker types</a>
+    <a href="#standard">Standard</a>
+    <a href="#advanced">Advanced</a>
+    <a href="#unlock">Unlock removal</a>
+    <a href="#after">After the credits</a>
+    <a href="#sources">Sources</a>
+  </div>
+</nav>
+
+<main>
+<section class="guide" id="types">
+  <div class="wrap">
+    <div class="sec-head"><h2>Three kinds of <span>car</span></h2><span class="tag">Scan before you steal</span></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Tracker</th><th>Usual cars</th><th>What it does</th><th>How to deal with it</th></tr></thead>
+      <tbody>
+        <tr><td>None</td><td>Cheap cars</td><td>Nothing</td><td>Drive away</td></tr>
+        <tr><td style="color:#ffd166">Standard (yellow)</td><td>Mid-range</td><td>Blocks mods until registered. <span class="pill check">Check</span> Some guides say it pings police if you stop near a cop car.</td><td>Register at any Pay 'n' Spray</td></tr>
+        <tr><td style="color:#ff4d6d">Advanced (red)</td><td>Supercars, rich areas</td><td>Reports your location if you drive slowly for about 5 seconds. Beeps first.</td><td>Keep moving; register after Randy unlocks it</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout"><h3>Scan first</h3><ul><li>Point the <strong>WAiNK</strong> app at a car to see its tracker, alarm and keyless security before you touch it.</li><li>High-end cars cluster in wealthy areas such as Capri, Vice City Beach and Leaf Links.</li></ul></div>
+  </div>
+</section>
+
+<section class="guide" id="standard">
+  <div class="wrap">
+    <div class="sec-head"><h2>Standard tracker: <span>make it yours</span></h2><span class="tag">Yellow</span></div>
+    <ol class="flow">
+      <li><div><h3>Call Moses about selling cars</h3><p>Guides say this opens car selling and registering at Pay 'n' Spray.</p></div></li>
+      <li><div><h3>Drive into any Pay 'n' Spray</h3><p>Go in alone: one guide says to park outside, tell your partner to regroup, then drive in yourself.</p></div></li>
+      <li><div><h3>Choose Register</h3><p>The tracker is removed and the car is yours to keep and mod. Nicer cars cost more to register.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="guide" id="advanced">
+  <div class="wrap">
+    <div class="sec-head"><h2>Advanced tracker: <span>survive the drive</span></h2><span class="tag">Red</span></div>
+    <div class="grid">
+      <div class="card"><span class="pill miss">Rule 1</span><h3>Don't slow down</h3><p>About five seconds of slow driving or stopping sends your location to the police. It beeps or flashes first, so speed up when it does.</p></div>
+      <div class="card"><span class="pill check">Guides say</span><h3>Let your partner drive</h3><p>Unlock the car, get out, and let your partner take the wheel. One guide says the tracker doesn't bring the police while they drive.</p></div>
+      <div class="card"><span class="pill miss">Doesn't work</span><h3>Cloning keys or respraying</h3><p>A cloned key gets you in but doesn't turn the tracker off. A respray doesn't stop it either.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="guide" id="unlock">
+  <div class="wrap">
+    <div class="sec-head"><h2>Unlock advanced <span>removal</span></h2><span class="tag">Randy's questline</span></div>
+    <ol class="flow">
+      <li><div><h3>Start Randy's car list</h3><p>It opens in Chapter 3. <span class="pill check">Check</span> Guides count 19 or 20 cars, and one says 18 delivered is enough.</p></div></li>
+      <li><div><h3>Do "Shoot a Promo", then the Mamba GT delivery</h3><p>Most guides place this in Chapter 4.</p></div></li>
+      <li><div><h3>Wait for Randy's call</h3><p>About 24 in-game hours later, Randy says Pay 'n' Spray can now handle advanced trackers. From then on you can register or sell red-tracker cars.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="guide" id="after">
+  <div class="wrap">
+    <div class="sec-head"><h2>"Chapter 6": <span>after the credits</span></h2><span class="tag">There is no Chapter 6</span></div>
+    <div class="grid">
+      <div class="card"><span class="pill ok">Carries over</span><h3>Your stuff stays</h3><p>Money, registered cars, weapons, collectibles and finished activities all carry into post-game free roam. Register the cars you want to keep before the finale.</p></div>
+      <div class="card"><span class="pill miss">Do this</span><h3>Back up the save</h3><p>Keep a copy of your finished save in a separate slot. You're sent back to before the finale, and cheats turn off saving.</p></div>
+      <div class="card"><span class="pill ok">Big money</span><h3>Vaults and bank jobs</h3><p>All eight vaults stay open after the story, up to about $205,000 each. There are 22 bank jobs too.</p></div>
+      <div class="card"><span class="pill ok">Track it</span><h3>See what's left</h3><p>Progress &gt; Stats &gt; 100% Completion shows what you haven't done. Races and 42 drone time trials are still open.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="sources">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Sources · checked 6 Dec 2026</div>
+      <ul>
+        <li><a href="https://www.gamespot.com/articles/how-to-steal-cars-and-remove-trackers-in-gta-6/">GameSpot: steal cars and remove trackers</a></li>
+        <li><a href="https://www.gamespot.com/articles/gta-6-advanced-trackers-steal-register-cars/">GameSpot: advanced trackers</a></li>
+        <li><a href="https://www.thegamer.com/gta-6-advanced-trackers-how-to-remove-randys-car-list-guide/">TheGamer: remove advanced trackers</a></li>
+        <li><a href="https://beebom.com/gta-6-vehicle-trackers/">Beebom: how vehicle trackers work</a></li>
+        <li><a href="https://gta6.house/guides/gta-6-remove-advanced-trackers-cars">gta6.house: remove advanced trackers</a></li>
+        <li><a href="https://gta6.house/library/items/standard-tracker">gta6.house: standard tracker</a></li>
+        <li><a href="https://metaforge.app/gta-6/gta-6-how-to-sell-register-cars-trackers">MetaForge: sell and register cars</a></li>
+        <li><a href="https://www.vice.com/en/article/gta-6-advanced-tracker-removal/">VICE: advanced tracker removal</a></li>
+        <li><a href="https://vulkk.com/2026/11/26/carjacking-in-gta-6-everything-you-need-to-know/">VULKK: carjacking guide</a></li>
+        <li><a href="https://gta6bible.com/gta-6-car-trackers-standard-advanced/">GTA6 Bible: standard vs advanced</a></li>
+        <li><a href="https://www.gtabase.com/gta-6/map/?feature=vehicle-spawn">GTABase: vehicle spawn map</a></li>
+        <li><a href="https://metaforge.app/gta-6/gta-6-what-to-do-after-beating-the-story">MetaForge: after the story</a></li>
+        <li><a href="https://www.redbull.com/gb-en/gta-6-things-to-do-after-main-story">Red Bull: after the main story</a></li>
+      </ul>
+      <p style="margin-top:1rem">Late to Vice · @LateToVice · Unofficial fan material, not affiliated with Rockstar Games or Take-Two.</p>
+    </div>
+    <img src="assets/sticker-e.png" alt="Late to Vice sticker">
+  </div>
+</footer>

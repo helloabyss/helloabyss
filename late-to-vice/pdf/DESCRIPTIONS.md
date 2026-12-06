@@ -151,5 +151,33 @@ what to capture.
 
 ---
 
+## 11. Late to Vice Car Trackers
+`late-to-vice-car-trackers.pdf`
+
+**One line:** How GTA 6 car trackers work, how to register a stolen supercar so it's yours, and what carries over after the credits.
+
+**Full:**
+Part 5 of the Late to Vice field guide. It explains the three tracker types and how to check a car
+with the WAiNK app before you steal it. Then it covers registering standard-tracker cars at Pay 'n'
+Spray, surviving the drive with an advanced tracker (and what doesn't work), and unlocking advanced
+removal through Randy's car list. The last section covers post-game, since there's no Chapter 6:
+what carries over, backing up your save, the vaults, and how to see what's left for 100%. Disputed
+details are marked and every source is linked. Unofficial fan guide.
+
+---
+
+## 12. TikTok 6 Storyboard: "Keep the supercar. Lose the tracker."
+`late-to-vice-tiktok-6-trackers.pdf`
+
+**One line:** Storyboard, voiceover and captions for the Late to Vice tracker tutorial (TikTok and YouTube Shorts).
+
+**Full:**
+The production sheet for a 48-second tutorial on GTA 6 car trackers. Includes the cover, scene
+stills with timings, the voiceover, a TikTok caption, a YouTube Shorts title and description, a
+pinned-comment idea, and a table showing how solid each claim is. Each scene has a slot for your own
+gameplay footage.
+
+---
+
 *All guides are unofficial fan material, not affiliated with Rockstar Games or Take-Two. Payouts
 and locations come from launch-week community guides and may change with patches.*
