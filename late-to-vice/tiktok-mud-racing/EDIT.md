@@ -1,6 +1,7 @@
 # TikTok / YouTube Short: mud race crash edit (30.4s, 1080x1920, game audio)
 
 Source: "Mud racing gta 6 .mp4" from the latetovice Google Drive (61s, 1920x1080 60fps). Not committed (60 MB).
+Thumbnail: `thumbnail.jpg` (from `thumbnail.html` over `thumb-bg.jpg`, source frame at 17.0s). `late-to-vice-mud-racing-cover-frame.mp4` is the same edit with the thumbnail as frame 1, so it can be picked in any cover-frame picker.
 Rebuild: `python3 cut.py <source.mp4> base.mp4` then `node render.js base.mp4 <frames-dir> late-to-vice-mud-racing.mp4`.
 `cut.py` holds the segment list (source times, speed, zoom); `overlay.html` holds the captions and their timings.
 
