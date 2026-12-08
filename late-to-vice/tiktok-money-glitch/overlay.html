@@ -1,0 +1,171 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,600;0,800;1,800;1,900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Vox-style explainer layer. ?bg=1 renders the static background (under the game feed);
+   default renders the transparent annotation layer (over it). Driven by render(t).
+   Game feed occupies x 0-1080, y 560-1320. Feed coords: canvas = ((srcX-386)*0.704, 560+srcY*0.704). */
+:root { --pink:#ff3fbf; --sun:#ffb347; --cyan:#1fd6ff; --red:#ff4d6d; --night:#150a2e; --panel:#22123f; --ink:#efe9ff; --mute:#a99cc9; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html,body { width:1080px; height:1920px; overflow:hidden; background:transparent; font-family:"Poppins",sans-serif; color:var(--ink); }
+body.bg { background:radial-gradient(ellipse 120% 70% at 50% 18%, #3b1f70 0%, #261449 45%, #1c0f3a 100%); }
+body.bg::before { content:""; position:absolute; inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:54px 54px; }
+body.bg #frame { position:absolute; left:0; top:552px; width:1080px; height:776px; background:#000; border-top:4px solid var(--pink); border-bottom:4px solid var(--pink); }
+body.bg .layer { display:none; } body:not(.bg) #frame, body:not(.bg) #bgOnly { display:none; }
+
+/* Top block: kicker, headline, step pips */
+#top { position:absolute; left:70px; top:215px; width:720px; }
+.kick { font-family:"JetBrains Mono",monospace; font-weight:700; font-size:26px; letter-spacing:.16em; color:var(--cyan); text-transform:uppercase; }
+.kick b { color:var(--pink); font-weight:700; }
+h1 { margin-top:12px; font-size:70px; font-weight:900; font-style:italic; line-height:1.04; color:#fff; letter-spacing:-.01em; }
+.hl { padding:0 10px; margin-left:-4px; color:var(--night);
+  background:linear-gradient(var(--sun),var(--sun)) no-repeat 0 60% / 0% 78%; }
+#pips { margin-top:22px; display:flex; align-items:center; gap:10px; font-family:"JetBrains Mono",monospace; font-size:24px; color:var(--mute); font-weight:700; letter-spacing:.08em; }
+#pips i { display:block; width:46px; height:8px; border-radius:4px; background:rgba(255,255,255,.14); }
+#pips i.on { background:var(--pink); } #pips i.done { background:var(--sun); }
+#pips span { margin-left:10px; }
+#sticker { position:absolute; left:806px; top:208px; width:128px; transform:rotate(7deg); filter:drop-shadow(0 8px 14px rgba(0,0,0,.5)); }
+#src { position:absolute; left:24px; top:1286px; font-family:"JetBrains Mono",monospace; font-size:20px; color:rgba(255,255,255,.75); background:rgba(21,10,46,.7); padding:4px 10px; border-radius:6px; }
+
+/* Bottom step card */
+.card { position:absolute; left:70px; width:860px; top:1356px; display:flex; gap:26px; align-items:flex-start; opacity:0; }
+.num { flex:none; width:92px; height:92px; border-radius:50%; background:var(--pink); color:#fff; display:flex; align-items:center; justify-content:center;
+  font-weight:900; font-style:italic; font-size:52px; }
+.num.alt { background:transparent; border:4px solid var(--sun); color:var(--sun); font-size:40px; }
+.num.cy { background:transparent; border:4px solid var(--cyan); color:var(--cyan); font-size:40px; }
+.txt { padding-top:2px; }
+.lab { font-family:"JetBrains Mono",monospace; font-weight:700; font-size:22px; letter-spacing:.16em; color:var(--mute); }
+.t { margin-top:4px; font-size:46px; font-weight:800; line-height:1.12; color:#fff; }
+.t .r { color:var(--red); } .t .s { color:var(--sun); } .t .c { color:var(--cyan); }
+.t .mark { color:var(--night); padding:0 8px; background:linear-gradient(var(--sun),var(--sun)) no-repeat 0 60% / 0% 80%; }
+.sub { margin-top:8px; font-family:"JetBrains Mono",monospace; font-size:26px; color:var(--mute); font-weight:500; }
+.rule { position:absolute; left:70px; top:1340px; height:3px; width:0; background:var(--pink); }
+
+/* Annotations over the game feed */
+svg.ann { position:absolute; left:0; top:0; width:1080px; height:1920px; overflow:visible; }
+svg.ann * { fill:none; stroke-linecap:round; stroke-linejoin:round; }
+.tag { position:absolute; font-family:"JetBrains Mono",monospace; font-weight:700; font-size:28px; padding:8px 14px; border-radius:8px;
+  background:var(--night); color:var(--sun); border:3px solid var(--sun); white-space:nowrap; opacity:0; }
+.tag.p { color:#fff; border-color:var(--pink); background:var(--pink); }
+.tag.c { color:var(--cyan); border-color:var(--cyan); }
+.sticks { position:absolute; left:40px; top:1100px; display:flex; gap:18px; opacity:0; }
+.stick { width:190px; padding:14px 0 12px; border-radius:14px; background:rgba(21,10,46,.88); text-align:center; font-family:"JetBrains Mono",monospace; font-weight:700; font-size:24px; }
+.stick .o { width:70px; height:70px; margin:0 auto 8px; border-radius:50%; border:5px solid currentColor; position:relative; }
+.stick .o::after { content:""; position:absolute; left:50%; top:50%; width:26px; height:26px; margin:-13px; border-radius:50%; background:currentColor; }
+.stick.no { color:var(--red); } .stick.yes { color:var(--cyan); }
+.stick.no .o::before { content:""; position:absolute; left:-10px; right:-10px; top:50%; height:6px; margin-top:-3px; background:var(--red); transform:rotate(-45deg); }
+.x2 { position:absolute; left:500px; top:1150px; font-weight:900; font-style:italic; font-size:64px; color:var(--night); background:var(--sun); padding:0 18px; border-radius:10px; transform:rotate(-6deg); opacity:0; }
+.speed { position:absolute; left:40px; top:600px; font-family:"JetBrains Mono",monospace; font-weight:700; font-size:24px; color:var(--night); background:var(--cyan); padding:6px 12px; border-radius:6px; opacity:0; }
+#endsticker { position:absolute; left:770px; top:1352px; width:170px; transform:rotate(8deg); opacity:0; }
+</style></head><body>
+<div id="frame"></div>
+
+<div class="layer">
+  <div id="top">
+    <div class="kick">Glitch file <b>/</b> GTA 6</div>
+    <h1>The stash bag<br><span class="hl" id="h1hl">money glitch</span></h1>
+    <div id="pips"><i></i><i></i><i></i><i></i><i></i><i></i><span id="pipl">6 STEPS</span></div>
+  </div>
+  <img id="sticker" src="../assets/sticker-e.png" alt="">
+  <div id="src" data-a="0" data-b="99">gameplay: Late to Vice</div>
+
+  <!-- ===== annotations (SVG draws on) ===== -->
+  <svg class="ann" viewBox="0 0 1080 1920">
+    <!-- HUD money, world view (hook, step 6, repeat) -->
+    <ellipse class="draw" data-a="1.55" data-b="4.7" cx="1004" cy="592" rx="78" ry="30" stroke="#ffb347" stroke-width="6"/>
+    <ellipse class="draw" data-a="22.2" data-b="23.0" cx="1004" cy="592" rx="78" ry="30" stroke="#ffb347" stroke-width="6"/>
+    <ellipse class="draw" data-a="27.75" data-b="28.5" cx="1004" cy="592" rx="78" ry="30" stroke="#ffb347" stroke-width="6"/>
+    <!-- Items tab underline -->
+    <path class="draw" data-a="9.85" data-b="13.2" d="M412 656 L496 656" stroke="#ff3fbf" stroke-width="7"/>
+    <!-- Stash bag icon -->
+    <ellipse class="draw" data-a="11.7" data-b="15.3" cx="403" cy="1121" rx="88" ry="60" stroke="#ff3fbf" stroke-width="6"/>
+    <!-- Capacity panel -->
+    <rect class="draw" data-a="12.9" data-b="15.3" x="748" y="1092" width="312" height="180" rx="8" stroke="#ffb347" stroke-width="6"/>
+    <rect class="draw" data-a="23.6" data-b="25.5" x="748" y="1092" width="312" height="180" rx="8" stroke="#ffb347" stroke-width="6"/>
+    <!-- DROP button -->
+    <ellipse class="draw" data-a="15.35" data-b="17.4" cx="1004" cy="1287" rx="66" ry="28" stroke="#ff4d6d" stroke-width="6"/>
+    <!-- bag on the ground: pick it up -->
+    <ellipse class="draw" data-a="21.2" data-b="22.4" cx="420" cy="1196" rx="130" ry="48" stroke="#1fd6ff" stroke-width="6"/>
+  </svg>
+
+  <!-- tags -->
+  <div class="tag" data-a="1.95" data-b="4.7" style="left:690px;top:640px">$150 → $2,550</div>
+  <div class="tag" data-a="22.4" data-b="23.0" style="left:690px;top:640px">$150 → $1,350</div>
+  <div class="tag" data-a="28.0" data-b="28.5" style="left:690px;top:640px">→ $2,550</div>
+  <div class="tag p" data-a="10.0" data-b="13.2" style="left:384px;top:676px">ITEMS</div>
+  <div class="tag" data-a="13.0" data-b="15.3" style="left:640px;top:1030px">$600 narcotics</div>
+  <div class="tag" data-a="23.9" data-b="25.5" style="left:640px;top:1030px">$1,200 narcotics</div>
+  <div class="x2" data-a="24.2" data-b="25.5">×2</div>
+  <div class="tag c" data-a="21.3" data-b="22.4" style="left:300px;top:1110px">pick up</div>
+  <div class="speed" data-a="25.5" data-b="28.5">2.7× SPEED</div>
+  <div class="speed" data-a="21.2" data-b="23.0">1.3× SPEED</div>
+  <div class="sticks" data-a="18.2" data-b="21.2">
+    <div class="stick no"><div class="o"></div>LEFT: NO</div>
+    <div class="stick yes"><div class="o"></div>RIGHT: TURN</div>
+  </div>
+
+  <!-- ===== step cards ===== -->
+  <div class="rule" data-a="0" data-b="99"></div>
+  <div class="card" data-a="0.0" data-b="2.7"><div class="num alt">$</div><div class="txt"><div class="lab">WATCH TOP RIGHT</div><div class="t">One bag. <span class="mark">Value doubles.</span></div></div></div>
+  <div class="card" data-a="2.7" data-b="4.8"><div class="num alt">6</div><div class="txt"><div class="lab">THE METHOD</div><div class="t">Six steps. PS5 + Xbox.</div><div class="sub">credit: Paul Yorke</div></div></div>
+  <div class="card" data-a="4.8" data-b="6.85" data-step="1"><div class="num">1</div><div class="txt"><div class="lab">STEP 1</div><div class="t">Grab a stash bag, then <span class="s">crouch</span></div></div></div>
+  <div class="card" data-a="6.85" data-b="10.75" data-step="2"><div class="num">2</div><div class="txt"><div class="lab">STEP 2</div><div class="t">Hold <span class="s">L1</span> for the weapon wheel</div><div class="sub">Xbox: hold LB</div></div></div>
+  <div class="card" data-a="10.75" data-b="15.3" data-step="3"><div class="num">3</div><div class="txt"><div class="lab">STEP 3</div><div class="t">Items → select the <span class="s">stash bag</span></div></div></div>
+  <div class="card" data-a="15.3" data-b="17.4" data-step="4"><div class="num">4</div><div class="txt"><div class="lab">STEP 4</div><div class="t"><span class="r">Drop</span> it</div><div class="sub">PS5: ◯ · Xbox: B</div></div></div>
+  <div class="card" data-a="17.4" data-b="21.2" data-step="5"><div class="num">5</div><div class="txt"><div class="lab">STEP 5 · THE KEY PART</div><div class="t"><span class="r">Don't</span> touch the left stick</div><div class="sub">turn the camera with the right stick</div></div></div>
+  <div class="card" data-a="21.2" data-b="23.0" data-step="6"><div class="num">6</div><div class="txt"><div class="lab">STEP 6</div><div class="t">Pick the bag <span class="c">back up</span></div></div></div>
+  <div class="card" data-a="23.0" data-b="25.5" data-step="7"><div class="num alt">✓</div><div class="txt"><div class="lab">CHECK THE BAG</div><div class="t">$600 → <span class="mark">$1,200</span></div></div></div>
+  <div class="card" data-a="25.5" data-b="28.5" data-step="7"><div class="num cy">↻</div><div class="txt"><div class="lab">REPEAT</div><div class="t">Drop · turn · pick up</div><div class="sub">it doubles every loop</div></div></div>
+  <div class="card" data-a="28.5" data-b="32.8" data-step="7"><div class="num alt">!</div><div class="txt"><div class="lab">WORKS AS OF DEC 2026</div><div class="t">Glitches get <span class="r">patched</span></div><div class="sub">use it while it lasts</div></div></div>
+  <div class="card" data-a="32.8" data-b="34.7" data-step="7"><div class="num alt">✦</div><div class="txt"><div class="lab">FOUND BY</div><div class="t">Paul Yorke</div><div class="sub">@oimatrixioYT on X</div></div></div>
+  <div class="card" data-a="34.7" data-b="99" data-step="7"><div class="num">?</div><div class="txt"><div class="lab">YOUR TURN</div><div class="t">Biggest stack <span class="mark">you've hit?</span></div><div class="sub">tell me in the comments ↓</div></div></div>
+</div>
+
+<script>
+const DURATION = 38.6;
+window.DURATION = DURATION;
+if (new URLSearchParams(location.search).get('bg')) document.body.classList.add('bg');
+const clamp = x => Math.min(Math.max(x, 0), 1);
+const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+const evs = [...document.querySelectorAll('[data-a]')];
+const draws = [...document.querySelectorAll('.draw')];
+draws.forEach(el => { const L = el.getTotalLength(); el.dataset.len = L; el.style.strokeDasharray = L; });
+const pips = [...document.querySelectorAll('#pips i')];
+const pipl = document.getElementById('pipl');
+const h1hl = document.getElementById('h1hl');
+
+window.render = function (t) {
+  // headline highlighter sweeps in once
+  h1hl.style.backgroundSize = `${ease((t - 0.25) / 0.6) * 100}% 78%`;
+  let step = 0;
+  for (const el of evs) {
+    const a = +el.dataset.a, b = +el.dataset.b;
+    const on = t >= a && t < b;
+    const p = t - a;
+    let op = on ? Math.min(ease(p / 0.18), b >= 99 ? 1 : clamp((b - t) / 0.12)) : 0;
+    if (el.classList.contains('draw')) {
+      const L = +el.dataset.len;
+      el.style.strokeDashoffset = on ? L * (1 - ease(p / 0.4)) : L;
+      el.style.opacity = on ? clamp((b - t) / 0.12) : 0;
+      continue;
+    }
+    el.style.opacity = op;
+    if (el.classList.contains('card')) {
+      el.style.transform = `translateX(${(1 - ease(p / 0.25)) * -30}px)`;
+      const mk = el.querySelector('.mark');
+      if (mk) mk.style.backgroundSize = `${ease((p - 0.25) / 0.45) * 100}% 80%`;
+      if (on && el.dataset.step) step = +el.dataset.step;
+    }
+    if (el.classList.contains('rule')) el.style.width = `${ease(t / 0.6) * 860}px`;
+    if (el.classList.contains('x2')) el.style.transform = `rotate(-6deg) scale(${1 + (1 - ease(p / 0.2)) * 0.6})`;
+    if (el.classList.contains('tag')) el.style.transform = `translateY(${(1 - ease(p / 0.2)) * 12}px)`;
+  }
+  pips.forEach((pi, i) => { pi.className = i + 1 < step ? 'done' : (i + 1 === step ? 'on' : ''); if (step === 7) pi.className = 'done'; });
+  pipl.textContent = step >= 1 && step <= 6 ? `STEP ${step} / 6` : (step === 7 ? 'DONE · REPEAT' : '6 STEPS');
+  return Promise.resolve();
+};
+window.render(0);
+</script>
+</body></html>

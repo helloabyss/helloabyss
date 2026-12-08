@@ -1,0 +1,99 @@
+{
+  "slug": "getaway",
+  "kicker": "Chapter 3 <b>/</b> GTA 6",
+  "headline": "Brian &amp; Lucia’s<br><span class=\"hl\">narrow escape</span>",
+  "subhead": "COPS ON THE TAIL · BRIAN DRIVING",
+  "crop": {
+    "x": 240,
+    "w": 1440
+  },
+  "segments": [
+    [
+      0.0,
+      4.6,
+      1.0
+    ],
+    [
+      5.0,
+      12.0,
+      1.0
+    ],
+    [
+      21.5,
+      25.0,
+      1.0
+    ],
+    [
+      30.5,
+      35.0,
+      1.0
+    ],
+    [
+      46.8,
+      50.5,
+      1.0
+    ],
+    [
+      54.6,
+      59.55,
+      1.0
+    ]
+  ],
+  "cards": [
+    {
+      "a": 0,
+      "b": 4.6,
+      "num": "!",
+      "style": "alt",
+      "lab": "THE GETAWAY",
+      "t": "Brian’s driving. <span class=\"mark\">Hang on.</span>"
+    },
+    {
+      "a": 4.6,
+      "b": 8.6,
+      "num": "L",
+      "style": "cy",
+      "lab": "LUCIA, FROM THE BACK",
+      "t": "“A little more <span class=\"s\">heads up</span>, maybe?”"
+    },
+    {
+      "a": 8.6,
+      "b": 11.6,
+      "num": "B",
+      "style": "alt",
+      "lab": "BRIAN, UNBOTHERED",
+      "t": "“You gotta turn like that?” <span class=\"s\">“Yeah, I do!”</span>"
+    },
+    {
+      "a": 11.6,
+      "b": 15.1,
+      "num": "1",
+      "lab": "HOLD ’EM OFF",
+      "t": "Cops closing in. Lucia on <span class=\"c\">rear guard</span>."
+    },
+    {
+      "a": 15.1,
+      "b": 19.6,
+      "num": "2",
+      "lab": "STILL COMING",
+      "t": "“They’re getting <span class=\"r\">too damn close</span>!”"
+    },
+    {
+      "a": 19.6,
+      "b": 23.3,
+      "num": "3",
+      "lab": "INTO TOWN",
+      "t": "“Banking left!” <span class=\"s\">No brakes.</span>"
+    },
+    {
+      "a": 23.3,
+      "num": "?",
+      "lab": "YOUR CALL",
+      "t": "Worse driver: <span class=\"s\">Brian</span> or <span class=\"c\">Jason</span>?",
+      "sub": "Jason can’t land. Brian can’t brake. ↓"
+    }
+  ],
+  "chips": [],
+  "shapes": [],
+  "tags": []
+}
