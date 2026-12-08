@@ -1,0 +1,273 @@
+<title>Clip Spotter</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,700;1,800;1,900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool for a gaming channel, played with a controller in one hand
+   IDEA a spotter's card clipped beside the TV: tap what happened, tick five checks, back to the game
+   PICTURE the live logger with its five-segment score meter and verdict, then the "worth clipping" deck
+   COLOUR lilac ground / night purple, brand pink leads, sun for the score, cyan accent
+   TYPE Poppins 900 italic display + Poppins text, JetBrains Mono for timestamps
+   LAYOUT laptop: logger left, clip log right, rubric deck below in 3 columns; phone: header, logger, log, deck */
+:root{color-scheme:light dark;--bg:light-dark(#f4effc,#251349);--panel:light-dark(#ffffff,#35205f);--line:light-dark(#ddd0f3,#523889);--ink:light-dark(#1c0f3a,#f7f1ff);--soft:light-dark(#5d4c82,#cbbaf0);--pink:#ff3fbf;--sun:#ffb347;--cyan:#1fd6ff;--pinkink:light-dark(#b8137f,#ff86d8);--chip:light-dark(#f1eafc,#2b175a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(26px,4vw,52px));background:radial-gradient(ellipse 120% 90% at 30% 0%,#4a2590 0%,#2c1660 55%,#1f1046 100%);color:#fff}
+.hd{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between}
+h1{font:italic 900 clamp(38px,6vw,56px)/1.02 Poppins,sans-serif;letter-spacing:-.02em;margin:0}
+h1 span{background:linear-gradient(transparent 58%,var(--pink) 58%,var(--pink) 90%,transparent 90%)}
+.sub{margin:10px 0 0;color:#e2d6ff;max-width:34em}
+.tally{display:flex;gap:28px}
+.tally b{display:block;font:italic 900 40px/1 Poppins,sans-serif;color:var(--sun)}
+.tally small{color:#d9ccf7;font-size:13px}
+.work{display:grid;gap:24px}
+@media(min-width:900px){.work{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}.log{position:sticky;top:16px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,26px)}
+h2{font:italic 800 24px/1.15 Poppins,sans-serif;letter-spacing:-.01em;margin:0 0 4px}
+h3{font:700 15px/1.3 Poppins,sans-serif;margin:20px 0 10px}
+.hint{color:var(--soft);font-size:14px;margin:0}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:560px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cat{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:64px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--chip);color:var(--ink);font:700 14px/1.25 Poppins,sans-serif;text-align:left;cursor:pointer}
+.cat i{width:12px;height:12px;border-radius:50%;background:var(--c);margin-bottom:4px}
+.cat small{font-weight:500;color:var(--soft);font-size:13px}
+.cat:hover{border-color:var(--c)}
+.cat[aria-pressed=true]{border-color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+input,select{font:16px Poppins,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+#at{font-family:"JetBrains Mono",monospace;flex:1 1 150px}
+#note{width:100%}
+.btn{font:700 15px Poppins,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--pink)}
+.go{background:var(--pink);border-color:var(--pink);color:#1c0f3a;width:100%;font-size:17px;min-height:52px;margin-top:16px}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.checks{display:grid;gap:6px}
+.chk{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);cursor:pointer;font-size:15px;min-height:46px}
+.chk input{appearance:none;width:22px;height:22px;min-height:0;padding:0;border-radius:6px;border:2px solid var(--soft);flex:none;display:grid;place-items:center;background:transparent}
+.chk input:checked{background:var(--sun);border-color:var(--sun)}
+.chk input:checked::after{content:"";width:6px;height:11px;border:solid #1c0f3a;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.chk:has(input:checked){border-color:var(--sun)}
+.meter{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:14px}
+.meter i{height:12px;border-radius:4px;background:var(--line);transition:background .2s}
+.meter i.on{background:var(--sun)}
+.verdict{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;gap:12px}
+.verdict b{font:italic 900 22px/1.1 Poppins,sans-serif}
+.verdict span{font:700 14px "JetBrains Mono",monospace;color:var(--soft);white-space:nowrap}
+.loghd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.mode{font-size:13px;color:var(--soft)}
+.tabs{display:flex;gap:6px;margin:12px 0}
+.tabs button{font:600 14px Poppins,sans-serif;padding:6px 12px;min-height:36px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+ul.clips{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:min(70vh,640px);overflow:auto}
+.clip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:12px;border-radius:12px;background:var(--chip);border-left:5px solid var(--c)}
+.sc{grid-row:span 2;font:italic 900 26px/1 Poppins,sans-serif;color:var(--ink);width:40px;text-align:center;padding-top:2px}
+.sc small{display:block;font:500 11px Poppins,sans-serif;color:var(--soft);font-style:normal}
+.ct{font-weight:700;font-size:15px;overflow-wrap:anywhere}
+.meta{font:500 13px "JetBrains Mono",monospace;color:var(--soft)}
+.acts{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.pill{font:600 13px Poppins,sans-serif;padding:4px 10px;min-height:32px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.pill.st{border-color:var(--c)}
+.pill.del{color:var(--pinkink)}
+.empty{padding:28px 12px;text-align:center;color:var(--soft);border:2px dashed var(--line);border-radius:14px}
+.empty b{display:block;font:italic 800 20px Poppins,sans-serif;color:var(--ink);margin-bottom:4px}
+.deck{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.rub{background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:16px;padding:18px 18px 16px}
+.rub h3{margin:0 0 8px;font:italic 800 20px/1.2 Poppins,sans-serif}
+.rub ul{margin:0 0 12px;padding-left:18px;font-size:15px}
+.rub li{margin-bottom:4px}
+.rub p{margin:0;font-size:14px;color:var(--soft)}
+.rub p b{color:var(--ink)}
+.ladder{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));margin-top:14px}
+.step{padding:14px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.step b{font:italic 900 30px/1 Poppins,sans-serif;color:var(--sun)}
+.step strong{display:block;font-size:16px;margin-top:6px}
+.step span{font-size:14px;color:var(--soft)}
+.habits{display:grid;gap:12px 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin:14px 0 0;padding:0;list-style:none}
+.habits li{padding-left:16px;border-left:3px solid var(--pink);font-size:15px}
+.habits b{display:block}
+.secthd{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:700;padding:10px 18px;border-radius:999px;font-size:15px}
+footer{color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+
+<header class="band"><div class="wrap hd">
+  <div><h1>Clip <span>Spotter</span></h1>
+  <p class="sub">Saw something good? Tap what happened, tick the checks, save. Ten seconds, then back to the game.</p></div>
+  <div class="tally"><div><b id="tTotal">0</b><small>clips logged</small></div><div><b id="tReady">0</b><small>ready to send</small></div></div>
+</div></header>
+
+<main>
+<section class="band"><div class="wrap work">
+  <form class="card" id="f" autocomplete="off">
+    <h2>Log a clip</h2>
+    <p class="hint">First, save it on your console. Then log it here so you can find it later.</p>
+    <h3>What happened?</h3>
+    <div class="cats" id="cats"></div>
+    <h3>When?</h3>
+    <div class="row">
+      <input id="at" placeholder="Stream time, e.g. 1:24:10" aria-label="Stream or VOD timestamp">
+      <button type="button" class="btn" id="now">Now</button>
+      <select id="ch" aria-label="Chapter">
+        <option value="">Chapter</option><option>Ch 1</option><option>Ch 2</option><option>Ch 3</option><option>Ch 4</option><option>Ch 5</option><option>Post-game</option><option>Free roam</option>
+      </select>
+    </div>
+    <h3>One line so you remember it</h3>
+    <input id="note" maxlength="140" placeholder="e.g. Plane lands on the motel roof">
+    <h3>Score it</h3>
+    <div class="checks" id="checks"></div>
+    <div class="meter" id="meter"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="verdict"><b id="vText">Pick what happened</b><span id="vScore">0 / 5</span></div>
+    <button class="btn go" id="save" type="submit" disabled>Save clip</button>
+  </form>
+
+  <section class="card log" aria-label="Clip log">
+    <div class="loghd"><h2>Your clip log</h2><span class="mode" id="mode">Connecting…</span></div>
+    <div class="tabs" id="tabs">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="todo" aria-pressed="false">To send</button>
+      <button type="button" data-f="used" aria-pressed="false">Used</button>
+    </div>
+    <ul class="clips" id="list"></ul>
+  </section>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="secthd"><h2>What's worth clipping</h2><p class="hint">Six kinds of moment. Each one has a video it's for.</p></div>
+  <div class="deck" id="deck" style="margin-top:14px"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>How the score works</h2>
+  <p class="hint">One point for each check. The score tells you what to do with the clip.</p>
+  <div class="ladder">
+    <div class="step"><b>5</b><strong>Send it today</strong><span>Upload it to Drive tonight. It's a Short on its own.</span></div>
+    <div class="step"><b>4</b><strong>Short material</strong><span>Good enough for a Short with a hook card or voiceover.</span></div>
+    <div class="step"><b>3</b><strong>Bank it</strong><span>Keep it for a Fails comp or a long-form chapter.</span></div>
+    <div class="step"><b>0–2</b><strong>Skip it</strong><span>Unless it's a missable or a tip. Those always go to the walkthrough.</span></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Capture habits</h2>
+  <ul class="habits">
+    <li><b>Save it the moment it happens</b>PS5: press Create, then "Save recent gameplay". Xbox: press the Xbox button, then Capture, then "Record what happened". Set the saved length in your console's capture settings.</li>
+    <li><b>Streaming? Type "clip" in chat</b>Then log the stream time here. I can find it in the VOD.</li>
+    <li><b>Record clean</b>HUD on, game audio only. Turn the radio off or switch to talk radio, because licensed songs get claimed.</li>
+    <li><b>Keep a little run-up</b>Leave 5 seconds before and after the moment so there's room to cut a hook.</li>
+    <li><b>Sending to Drive</b>Export at 1080p, or split long recordings into 15-minute parts. Share as "Anyone with the link", then set it back to Restricted once it's downloaded.</li>
+    <li><b>Spoilers are fine to log</b>Walkthroughs show the story. Shorts and How-Tos stay spoiler-free, so add "spoiler" to the note.</li>
+  </ul>
+</div></section>
+
+<footer class="band" style="padding-top:0"><div class="wrap">Say "check my clip log" in chat and Claude can read every clip saved here.</div></footer>
+</main>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const CATS=[
+ {k:'money',n:'Money & glitches',c:'#ffb347',to:'How-To · Glitch Files',when:['A big payout in under a minute','Anything that feels like a loophole or exploit','A stash, safe or cash spot you can show again']},
+ {k:'fail',n:'Fails & crashes',c:'#ff3fbf',to:'Fails & Chaos · Shorts',when:['Physics goes wrong: flips, ragdolls, bad landings','Losing a race or mission in a dumb way','Cops or traffic wreck a perfect plan']},
+ {k:'escape',n:'Close calls',c:'#1fd6ff',to:'Shorts · Fails & Chaos',when:['Getting away at the last second','A chase with a clear start and finish','A near miss worth replaying in slow-mo']},
+ {k:'tip',n:'Tips & hidden stuff',c:'#9a76ff',to:'Walkthrough · How-To',when:['Missables, collectibles, free guns or gear','A mechanic most players won\'t know','A shortcut, setting or trick that saves time']},
+ {k:'line',n:'Character moments',c:'#ff7a59',to:'Shorts',when:['A line that works as a hook on its own','Jason, Lucia or Brian banter that lands','A reaction that\'s funny with no context']},
+ {k:'scenic',n:'Scenic',c:'#3fcf8e',to:'Vice City Drives · quiz Shorts',when:['Sunset, storm or neon at night','A view people would ask "where is this?" about','A smooth drive or boat ride, radio off']},
+];
+const CHECKS=[['hook','Something happens in the first 2 seconds'],['mute','Makes sense with the sound off'],['clean','No menus, pause screens or loading'],['safe','No gore or NPC sprees, no licensed song playing'],['friend','You\'d send it to a friend']];
+const VERDICT=['Skip it','Skip it','Skip it','Bank it for a comp','Short material','Send it today'];
+const STATUS=[['spotted','Spotted'],['saved','Saved on console'],['drive','In Drive'],['used','Used']];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const catOf=k=>CATS.find(c=>c.k===k)||CATS[0];
+let pick=null,clips=[],mode='loading',db=null,filter='all',armed=null;
+
+$('cats').innerHTML=CATS.map(c=>`<button type="button" class="cat" style="--c:${c.c}" data-k="${c.k}" aria-pressed="false"><i></i>${c.n}<small>${c.to}</small></button>`).join('');
+$('checks').innerHTML=CHECKS.map(([k,t])=>`<label class="chk"><input type="checkbox" id="c_${k}" data-k="${k}">${t}</label>`).join('');
+$('deck').innerHTML=CATS.map(c=>`<article class="rub" style="--c:${c.c}"><h3>${c.n}</h3><p style="margin-bottom:6px">Clip it when there's:</p><ul>${c.when.map(w=>`<li>${w}</li>`).join('')}</ul><p>Becomes: <b>${c.to}</b></p></article>`).join('');
+
+function score(){return CHECKS.filter(([k])=>$('c_'+k).checked).length}
+function updateScore(){
+  const s=score();
+  [...$('meter').children].forEach((el,i)=>el.classList.toggle('on',i<s));
+  $('vScore').textContent=s+' / 5';
+  $('vText').textContent=pick?VERDICT[s]:'Pick what happened';
+  $('save').disabled=!pick;
+}
+$('cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;pick=b.dataset.k;[...$('cats').children].forEach(x=>x.setAttribute('aria-pressed',x===b));updateScore()});
+$('checks').addEventListener('change',updateScore);
+$('now').addEventListener('click',()=>{const d=new Date();$('at').value='Today '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')});
+
+function toast(t){const el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2200)}
+const LS='clipspotter.v1';
+function lsLoad(){try{return JSON.parse(localStorage.getItem(LS)||'[]')}catch(e){return[]}}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify(clips))}catch(e){}}
+function setMode(m){
+  if(mode==='db'&&m==='local')return;
+  mode=m;
+  if(m==='local'){clips=lsLoad();$('mode').textContent='Saved on this device only';}
+  if(m==='db')$('mode').textContent='Synced · Claude can read this';
+  render();
+}
+
+async function addClip(o){
+  if(mode==='db'){try{await db.collection('clips').add(o);toast('Clip logged')}catch(e){toast('Couldn\'t save. Try again.')}}
+  else{o.id='l'+Date.now();clips.push(o);lsSave();render();toast('Clip logged on this device')}
+}
+async function patch(id,p){
+  if(mode==='db'){try{await db.doc('clips/'+id).update(p)}catch(e){toast('Couldn\'t update')}}
+  else{const c=clips.find(x=>x.id===id);if(c){Object.assign(c,p);lsSave();render()}}
+}
+async function remove(id){
+  if(mode==='db'){try{await db.doc('clips/'+id).delete();toast('Deleted')}catch(e){toast('Couldn\'t delete')}}
+  else{clips=clips.filter(x=>x.id!==id);lsSave();render();toast('Deleted')}
+}
+
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();if(!pick)return;
+  const checks=CHECKS.filter(([k])=>$('c_'+k).checked).map(([k])=>k);
+  addClip({cat:pick,at:$('at').value.trim(),chapter:$('ch').value,note:$('note').value.trim(),checks,score:checks.length,status:'spotted',created:Date.now()});
+  pick=null;$('f').reset();[...$('cats').children].forEach(x=>x.setAttribute('aria-pressed','false'));updateScore();
+});
+
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;[...$('tabs').children].forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+$('list').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const id=b.dataset.id;const c=clips.find(x=>x.id===id);if(!c)return;
+  if(b.dataset.a==='st'){const i=STATUS.findIndex(s=>s[0]===c.status);patch(id,{status:STATUS[(i+1)%STATUS.length][0]})}
+  if(b.dataset.a==='del'){if(armed===id){armed=null;remove(id)}else{armed=id;render()}}
+});
+
+function render(){
+  const ready=clips.filter(c=>c.score>=4&&c.status!=='used').length;
+  $('tTotal').textContent=clips.length;$('tReady').textContent=ready;
+  if(mode==='loading'){$('list').innerHTML='<li class="empty">Loading your clips…</li>';return}
+  let rows=[...clips].sort((a,b)=>(b.created||0)-(a.created||0));
+  if(filter==='todo')rows=rows.filter(c=>c.status!=='used'&&c.score>=3);
+  if(filter==='used')rows=rows.filter(c=>c.status==='used');
+  if(!rows.length){$('list').innerHTML=`<li class="empty"><b>${clips.length?'Nothing here yet':'No clips yet'}</b>${clips.length?'Try another tab.':'Your next good moment goes here. Save it on your console, then log it.'}</li>`;return}
+  $('list').innerHTML=rows.map(c=>{
+    const k=catOf(c.cat);const st=(STATUS.find(s=>s[0]===c.status)||STATUS[0])[1];
+    const meta=[c.at,c.chapter].filter(Boolean).map(esc).join(' · ')||'No time logged';
+    return `<li class="clip" style="--c:${k.c}"><div class="sc">${Number(c.score)||0}<small>/5</small></div>
+    <div class="ct">${esc(c.note)||esc(k.n)}</div>
+    <div class="meta">${esc(k.n)} · ${meta}</div>
+    <div class="acts"><button class="pill st" data-a="st" data-id="${esc(c.id)}">${esc(st)} →</button>
+    <button class="pill del" data-a="del" data-id="${esc(c.id)}">${armed===c.id?'Tap again to delete':'Delete'}</button></div></li>`}).join('');
+}
+
+render();
+(async()=>{
+  const timer=setTimeout(()=>setMode('local'),10000);
+  try{
+    if(!window.claude?.use){clearTimeout(timer);setMode('local');return}
+    db=await window.claude.use('db');
+    if(!db){clearTimeout(timer);setMode('local');return}
+    db.collection('clips').onSnapshot(s=>{clearTimeout(timer);clips=s.docs.map(d=>({...d.data(),id:d.id}));mode='db';setMode('db')},()=>{clearTimeout(timer);setMode('local')});
+  }catch(e){clearTimeout(timer);setMode('local')}
+})();
+}
+</script>

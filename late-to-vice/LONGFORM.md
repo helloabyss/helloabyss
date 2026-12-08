@@ -87,6 +87,7 @@ money to the label (check by uploading unlisted first). For drives, use talk rad
 | C | Fails & Chaos | Each of the top 3 fails |
 | D | Vice City Drive | 2 cinematic 10-second shots + a "where is this?" quiz |
 
+Clip hunting: use the Clip Spotter page (`clip-spotter.html`, published at https://claude.ai/artifact/2VBkfceirW3Ckenx9s3Rtq). It covers six kinds of moment, a five-check score (hook, works on mute, clean, safe, would send to a friend) and a clip log Claude can read back.
 Recording: on stream days, flag good moments in chat ("clip"). Record raw with the HUD on, game audio
 only. For walkthroughs, play the chapter off-stream so the run is clean.
 Time per week: about 2 hrs recording, 1 hr picking clips. I handle cutting, cards, voiceover,
