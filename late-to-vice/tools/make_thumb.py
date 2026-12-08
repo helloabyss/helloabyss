@@ -1,7 +1,7 @@
 """Build an on-brand 1080x1920 cover from a graded 16:9 still.
 Usage: python3 late-to-vice/tools/make_thumb.py <video-folder>   (reads <folder>/thumb.json, needs <folder>/thumb-bg.jpg)
 thumb.json: optional "stamp" (big rotated red word) + "stampy"; {"pos": 0-100 (horizontal crop %), "kicker", "line1", "line2", "tag", "ring": [cx, cy, r], "tagxy": [x, y], "foot"}
-Text stays inside the 3:4 centre band (y 240-1680). Writes thumbnail.html + thumbnail.jpg.
+Full-image cover like the mud race (owner, Dec 2026): light neutral shading, no purple band. Text stays inside the 3:4 centre band (y 240-1680). Writes thumbnail.html + thumbnail.jpg.
 """
 import json, os, subprocess, sys
 
@@ -11,11 +11,11 @@ HTML = """<!doctype html><html><head><meta charset="utf-8">
 * {{ margin:0; padding:0; box-sizing:border-box; }}
 body {{ width:1080px; height:1920px; overflow:hidden; position:relative; font-family:"Poppins",sans-serif; background:#150a2e; }}
 #bg {{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:{pos}% 50%; }}
-#shade {{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(28,15,58,.92) 0%, rgba(28,15,58,.55) 26%, rgba(28,15,58,0) 42%, rgba(28,15,58,0) 66%, rgba(28,15,58,.88) 86%); }}
+#shade {{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,.18) 26%, rgba(0,0,0,0) 40%, rgba(0,0,0,0) 68%, rgba(0,0,0,.55) 90%); }}
 #top {{ position:absolute; left:70px; right:70px; top:262px; }}
 .kick {{ font-family:"JetBrains Mono",monospace; font-size:34px; letter-spacing:.14em; color:#1fd6ff; text-transform:uppercase; }}
-h1 {{ margin-top:14px; font-size:112px; font-weight:900; font-style:italic; line-height:1.16; color:#fff; text-shadow:0 10px 30px rgba(0,0,0,.55); }}
-h1 span {{ color:#150a2e; background:#ffb347; padding:0 16px; margin-left:-6px; text-shadow:none; box-decoration-break:clone; -webkit-box-decoration-break:clone; }}
+h1 {{ margin-top:14px; font-size:112px; font-weight:900; font-style:italic; line-height:1.16; color:#fff; paint-order:stroke fill; -webkit-text-stroke:14px #150a2e; text-shadow:0 10px 30px rgba(0,0,0,.55); }}
+h1 span {{ color:#150a2e; -webkit-text-stroke:0; background:#ffb347; padding:0 16px; margin-left:-6px; text-shadow:none; box-decoration-break:clone; -webkit-box-decoration-break:clone; }}
 #ring {{ position:absolute; border:12px solid #ffb347; border-radius:50%; box-shadow:0 0 0 6px rgba(21,10,46,.8), 0 0 50px rgba(255,179,71,.45); }}
 #tag {{ position:absolute; font-family:"JetBrains Mono",monospace; font-size:44px; color:#150a2e; background:#ffb347; padding:10px 22px; border-radius:12px; border:5px solid #150a2e; }}
 #foot {{ position:absolute; left:70px; top:1510px; width:720px; font-family:"Poppins",sans-serif; font-weight:800; font-size:48px; line-height:1.15; color:#fff; }}

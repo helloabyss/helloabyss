@@ -70,13 +70,14 @@ description, YouTube tags, pinned comment). The chat copy is what the owner past
 
 - Brand: night `#150a2e`, pink `#ff3fbf`, sun `#ffb347`, cyan `#1fd6ff`; Poppins 900 italic + JetBrains Mono.
 - Default sticker: `assets/sticker-e.png` (see `assets/README.md`).
-- **No jumbo captions** (owner, Dec 2026). Use the editorial "explainer" look: small kicker + headline
-  with a sun highlighter, the game feed in a pink-ruled frame, lower-third step cards, drawn rings/boxes
-  and mono tags as annotations. `tools/clipkit.py` + a `spec.json` builds this for any gameplay clip
-  (see `tiktok-jason-landing/`); `tools/make_thumb.py` + `thumb.json` builds the matching cover.
+- **Mud-race look, no purple banner** (owner, Dec 2026; replaces the earlier "explainer" look). Gameplay fills
+  the frame: a 4:5 crop at y 285-1635 over a blurred, bright copy of itself, captions on the footage with a night
+  stroke, the sticker top right, a progress bar and an end card. No purple header banner, purple background or
+  framed panels. Reference: `tiktok-mud-racing/`. `tools/clipkit.py` builds it by default (`"layout": "full"` in
+  `spec.json`; the old explainer layout only if the owner asks). `tools/make_thumb.py` builds a full-image cover
+  with light neutral shading.
 - **Nothing too dark** (owner, Dec 2026). Grade gameplay up (`clipkit.DEFAULT_GRADE`, gamma ~1.55 for
-  night footage) and use the lifted palette: `--night:#251349`, `--panel:#35205f`, purple radial
-  backgrounds instead of flat near-black.
+  night footage) and keep the blurred fill bright.
 - Keep text out of TikTok's UI: padding 200px top / 150px right / 330px bottom.
 - Hook in the first second, a comment prompt at the end, and an end that loops back into the start.
 - Guide videos: no story spoilers; mark disputed facts "check"; there is no Chapter 6 (five chapters, then post-game).
