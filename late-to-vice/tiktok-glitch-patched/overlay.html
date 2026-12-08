@@ -1,0 +1,123 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,600;0,800;1,800;1,900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Glitch File 001: patched. ?bg=1 = background; default = transparent layer. Frame: y 560-1320. */
+:root { --pink:#ff3fbf; --sun:#ffb347; --cyan:#1fd6ff; --red:#ff4d6d; --night:#150a2e; --panel:#2b1752; --ink:#efe9ff; --mute:#b4a8d4; --green:#6be3a4; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html,body { width:1080px; height:1920px; overflow:hidden; background:transparent; font-family:"Poppins",sans-serif; color:var(--ink); }
+body.bg { background:radial-gradient(ellipse 120% 70% at 50% 18%, #3b1f70 0%, #261449 45%, #1c0f3a 100%); }
+body.bg::before { content:""; position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px); background-size:54px 54px; }
+body.bg #frame { position:absolute; left:0; top:552px; width:1080px; height:776px; background:#000; border-top:4px solid var(--pink); border-bottom:4px solid var(--pink); }
+body.bg .layer { display:none; } body:not(.bg) #frame { display:none; }
+#top { position:absolute; left:70px; top:215px; width:720px; }
+.kick { font-family:"JetBrains Mono",monospace; font-weight:700; font-size:26px; letter-spacing:.16em; color:var(--cyan); text-transform:uppercase; }
+.kick b { color:var(--pink); }
+h1 { margin-top:12px; font-size:70px; font-weight:900; font-style:italic; line-height:1.04; color:#fff; }
+.hl { padding:0 10px; margin-left:-4px; color:#fff; background:linear-gradient(var(--red),var(--red)) no-repeat 0 60% / 0% 78%; }
+.subhead { margin-top:18px; font-family:"JetBrains Mono",monospace; font-size:24px; font-weight:700; letter-spacing:.08em; color:var(--mute); }
+#sticker { position:absolute; left:806px; top:208px; width:128px; transform:rotate(7deg); filter:drop-shadow(0 8px 14px rgba(0,0,0,.5)); }
+
+/* PATCHED stamp + update card over the footage */
+#stamp { position:absolute; left:540px; top:900px; transform:translate(-50%,-50%) rotate(-8deg); opacity:0;
+  font-weight:900; font-style:italic; font-size:120px; letter-spacing:.02em; color:var(--red); padding:4px 34px; border:10px solid var(--red); border-radius:18px;
+  background:rgba(21,10,46,.72); box-shadow:0 0 0 6px rgba(21,10,46,.6); }
+#dim { position:absolute; left:0; top:560px; width:1080px; height:760px; background:rgba(21,10,46,.45); opacity:0; }
+#upd { position:absolute; left:120px; top:1080px; width:840px; padding:22px 28px; border-radius:16px; background:rgba(21,10,46,.92); border:3px solid var(--sun); opacity:0; font-family:"JetBrains Mono",monospace; }
+#upd .h { font-weight:700; font-size:26px; color:var(--sun); letter-spacing:.08em; }
+#upd .row { display:flex; justify-content:space-between; margin-top:10px; font-size:26px; color:var(--ink); }
+#upd .row b { color:var(--green); font-weight:700; } #upd .row i { font-style:normal; color:var(--red); font-weight:700; }
+svg.ann { position:absolute; left:0; top:0; width:1080px; height:1920px; overflow:visible; }
+svg.ann * { fill:none; stroke-linecap:round; }
+
+/* Money board fills the frame */
+#board { position:absolute; left:0; top:560px; width:1080px; height:760px; background:var(--panel); opacity:0; padding:34px 44px 0; }
+#board .bh { display:flex; justify-content:space-between; align-items:baseline; font-family:"JetBrains Mono",monospace; font-weight:700; }
+#board .bh .t1 { font-size:30px; color:#fff; letter-spacing:.1em; } #board .bh .t2 { font-size:22px; color:var(--mute); }
+#board .cols { display:grid; grid-template-columns:110px 1fr 250px; gap:18px; margin-top:22px; padding-bottom:10px; border-bottom:2px solid rgba(255,255,255,.15);
+  font-family:"JetBrains Mono",monospace; font-size:20px; color:var(--mute); letter-spacing:.14em; }
+.r { display:grid; grid-template-columns:110px 1fr 250px; gap:18px; align-items:center; padding:20px 0; border-bottom:2px solid rgba(255,255,255,.08); opacity:0; }
+.r .ch { font-family:"JetBrains Mono",monospace; font-weight:700; font-size:26px; color:var(--night); background:var(--cyan); border-radius:8px; text-align:center; padding:6px 0; }
+.r .ch.all { background:var(--sun); }
+.r .m { font-size:36px; font-weight:800; color:#fff; line-height:1.1; } .r .m small { display:block; font-family:"JetBrains Mono",monospace; font-weight:500; font-size:22px; color:var(--mute); margin-top:4px; }
+.r .p { font-family:"JetBrains Mono",monospace; font-weight:700; font-size:32px; color:var(--green); text-align:right; }
+.r .p small { display:block; font-size:20px; color:var(--mute); font-weight:500; }
+.r.on { background:linear-gradient(90deg, rgba(255,179,71,.16), transparent 80%); }
+#foot { position:absolute; left:44px; bottom:18px; font-family:"JetBrains Mono",monospace; font-size:19px; color:var(--mute); }
+
+.card { position:absolute; left:70px; width:880px; top:1356px; display:flex; gap:26px; align-items:flex-start; opacity:0; }
+.num { flex:none; width:92px; height:92px; border-radius:50%; background:var(--pink); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:900; font-style:italic; font-size:48px; }
+.num.alt { background:transparent; border:4px solid var(--sun); color:var(--sun); font-size:40px; }
+.num.red { background:transparent; border:4px solid var(--red); color:var(--red); font-size:40px; }
+.num.cy { background:transparent; border:4px solid var(--cyan); color:var(--cyan); font-size:40px; }
+.lab { font-family:"JetBrains Mono",monospace; font-weight:700; font-size:22px; letter-spacing:.16em; color:var(--mute); }
+.t { margin-top:4px; font-size:46px; font-weight:800; line-height:1.12; color:#fff; }
+.t .rd { color:var(--red); } .t .s { color:var(--sun); } .t .c { color:var(--cyan); }
+.t .mark { color:var(--night); padding:0 8px; background:linear-gradient(var(--sun),var(--sun)) no-repeat 0 60% / 0% 80%; }
+.sub { margin-top:8px; font-family:"JetBrains Mono",monospace; font-size:26px; color:var(--mute); font-weight:500; }
+.rule { position:absolute; left:70px; top:1340px; height:3px; width:0; background:var(--pink); }
+</style></head><body>
+<div id="frame"></div>
+<div class="layer">
+  <div id="top"><div class="kick">Glitch file 001 <b>/</b> update</div><h1>The money glitch<br><span class="hl">is patched</span></h1><div class="subhead">DEC 8 UPDATE · HERE'S WHAT STILL PAYS</div></div>
+  <img id="sticker" src="../assets/sticker-e.png" alt="">
+
+  <svg class="ann" viewBox="0 0 1080 1920"><ellipse class="draw" data-a="0.6" data-b="2.7" cx="1004" cy="592" rx="78" ry="30" stroke="#ffb347" stroke-width="6"/></svg>
+  <div id="dim" data-a="1.0" data-b="8.2"></div>
+  <div id="stamp" data-a="1.0" data-b="8.2">PATCHED</div>
+  <div id="upd" data-a="3.2" data-b="8.2">
+    <div class="h">UPDATE 1.003.001 · 8 DEC 2026</div>
+    <div class="row"><span>mission + autosave fixes</span><b>listed</b></div>
+    <div class="row"><span>stash bag money glitch</span><i>fixed, not listed</i></div>
+  </div>
+
+  <div id="board" data-a="8.2" data-b="999">
+    <div class="bh"><span class="t1">WHAT STILL PAYS</span><span class="t2">checked 8 Dec 2026</span></div>
+    <div class="cols"><span>CH</span><span>METHOD</span><span style="text-align:right">PAY</span></div>
+    <div class="r" data-a="12.2"><span class="ch">1</span><span class="m">Illegal Operations<small>clear gang hideouts, loot the safes</small></span><span class="p">$1–2k<small>per site</small></span></div>
+    <div class="r" data-a="17.6"><span class="ch">1</span><span class="m">Kenton's treasure dives<small>after Island Dreams · nobody shoots</small></span><span class="p">~$1.4k<small>first wreck</small></span></div>
+    <div class="r" data-a="23.6"><span class="ch">2</span><span class="m">Sell cars to Moses<small>untracked only · no daily limit</small></span><span class="p">~$1k<small>per car</small></span></div>
+    <div class="r" data-a="29.1"><span class="ch">3</span><span class="m">Jewelry stores<small>guards + alarms · bring armor</small></span><span class="p">$10–25k<small>per hit</small></span></div>
+    <div class="r" data-a="33.6"><span class="ch all">ALL</span><span class="m">Bank it<small>pocket cash is lost on death</small></span><span class="p">keep it<small>BuckMe acct</small></span></div>
+    <div id="foot">Payouts are community-reported. Check them in your game.</div>
+  </div>
+
+  <div class="rule" data-a="0" data-b="999"></div>
+  <div class="card" data-a="0" data-b="2.72"><div class="num red">✕</div><div><div class="lab">YOU SAID IT IN THE COMMENTS</div><div class="t">It's patched. <span class="mark">You were right.</span></div></div></div>
+  <div class="card" data-a="2.72" data-b="8.2"><div class="num alt">!</div><div><div class="lab">DEC 8 UPDATE</div><div class="t">Fixed quietly. <span class="rd">Not in the patch notes.</span></div></div></div>
+  <div class="card" data-a="8.2" data-b="12.2"><div class="num alt">$</div><div><div class="lab">SO INSTEAD</div><div class="t">What still pays, <span class="s">chapter by chapter</span></div><div class="sub">no glitches · no spoilers</div></div></div>
+  <div class="card" data-a="12.2" data-b="17.6"><div class="num">1</div><div><div class="lab">CHAPTER 1</div><div class="t">Clear gang hideouts: <span class="s">$1–2k each</span></div></div></div>
+  <div class="card" data-a="17.6" data-b="23.6"><div class="num">1</div><div><div class="lab">CHAPTER 1 · LOW RISK</div><div class="t">Kenton's dives. <span class="c">Nobody shoots at you.</span></div></div></div>
+  <div class="card" data-a="23.6" data-b="29.1"><div class="num">2</div><div><div class="lab">CHAPTER 2</div><div class="t">Moses buys <span class="s">untracked cars</span></div><div class="sub">no daily limit</div></div></div>
+  <div class="card" data-a="29.1" data-b="33.6"><div class="num">3</div><div><div class="lab">CHAPTER 3</div><div class="t">Jewelry stores: <span class="mark">$10–25k</span></div></div></div>
+  <div class="card" data-a="33.6" data-b="37.0"><div class="num cy">✓</div><div><div class="lab">EVERY CHAPTER</div><div class="t">Bank your cash. <span class="rd">Death takes your pocket money.</span></div></div></div>
+  <div class="card" data-a="37.0" data-b="999"><div class="num">?</div><div><div class="lab">GLITCH FILE 002</div><div class="t">Found a new one? <span class="mark">Comments ↓</span></div><div class="sub">I'll test it on camera</div></div></div>
+</div>
+<script>
+const DURATION = 41.6; window.DURATION = DURATION;
+if (new URLSearchParams(location.search).get('bg')) document.body.classList.add('bg');
+const clamp = x => Math.min(Math.max(x, 0), 1), ease = x => 1 - Math.pow(1 - clamp(x), 3);
+const evs = [...document.querySelectorAll('[data-a]')];
+document.querySelectorAll('.draw').forEach(el => { const L = el.getTotalLength(); el.dataset.len = L; el.style.strokeDasharray = L; });
+const hl = document.querySelector('h1 .hl'), rows = [...document.querySelectorAll('.r')];
+window.render = function (t) {
+  hl.style.backgroundSize = `${ease((t - 0.3) / 0.6) * 100}% 78%`;
+  for (const el of evs) {
+    const a = +el.dataset.a, b = +(el.dataset.b || 999), on = t >= a && t < b, p = t - a;
+    if (el.classList.contains('draw')) { const L = +el.dataset.len; el.style.strokeDashoffset = on ? L * (1 - ease(p / 0.4)) : L; el.style.opacity = on ? clamp((b - t) / 0.12) : 0; continue; }
+    let op = on ? Math.min(ease(p / 0.18), b >= 999 ? 1 : clamp((b - t) / 0.12)) : 0;
+    if (el.classList.contains('r')) { el.style.opacity = on ? ease(p / 0.25) : 0; el.style.transform = `translateX(${(1 - ease(p / 0.3)) * 40}px)`; continue; }
+    el.style.opacity = op;
+    if (el.id === 'stamp') el.style.transform = `translate(-50%,-50%) rotate(-8deg) scale(${1 + (1 - ease(p / 0.18)) * 0.8})`;
+    if (el.id === 'board') el.style.clipPath = `inset(0 ${(1 - ease(p / 0.35)) * 100}% 0 0)`;
+    if (el.classList.contains('card')) { el.style.transform = `translateX(${(1 - ease(p / 0.25)) * -30}px)`; const mk = el.querySelector('.mark'); if (mk) mk.style.backgroundSize = `${ease((p - 0.25) / 0.45) * 100}% 80%`; }
+    if (el.classList.contains('rule')) el.style.width = `${ease(t / 0.6) * 880}px`;
+  }
+  // highlight the row being talked about
+  let cur = -1; rows.forEach((r, i) => { if (t >= +r.dataset.a) cur = i; });
+  rows.forEach((r, i) => r.classList.toggle('on', i === cur && t < 37));
+  return Promise.resolve();
+};
+window.render(0);
+</script>
+</body></html>
