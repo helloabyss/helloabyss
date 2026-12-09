@@ -5,10 +5,10 @@ a stellar hook, emotional depth, a like/subscribe CTA, SEO titles built in. Buil
 
 | File | Channel | Story | Runtime | Primary SEO title |
 |---|---|---|---|---|
-| PX-A-move-37.md | PARADOCS10X | AlphaGo's Move 37 vs Lee Sedol's Move 78 | ~7.9 min | AlphaGo Move 37: The Move No Human Would Play (Lee Sedol vs AI) |
-| PX-B-euv-machine.md | PARADOCS10X | ASML's EUV machine, the chokepoint under every AI chip | ~6.9 min | The ASML EUV Machine: How Every AI Chip Is Made (50,000 Tin Drops a Second) |
-| TMI-A-janitor-millionaire.md | TMI | Ronald Read and Grace Groner, secret millionaires | ~6.8 min | The Janitor Millionaire: How Ronald Read Secretly Built $8 Million |
-| TMI-B-lottery-winners.md | TMI | Jack Whittaker, the "70%" myth, the real research | ~6.6 min | Why Lottery Winners Go Broke: The 70% Myth and the Real Data (Documentary) |
+| PX-A-move-37.md | PARADOCS10X | AlphaGo's Move 37 vs Lee Sedol's Move 78 | ~8.9 min | AlphaGo Move 37: The Move No Human Would Play (Lee Sedol vs AI) |
+| PX-B-euv-machine.md | PARADOCS10X | ASML's EUV machine, the chokepoint under every AI chip | ~8.7 min | The ASML EUV Machine: How Every AI Chip Is Made (50,000 Tin Drops a Second) |
+| TMI-A-janitor-millionaire.md | TMI | Ronald Read and Grace Groner, secret millionaires | ~8.7 min | The Janitor Millionaire: How Ronald Read Secretly Built $8 Million |
+| TMI-B-lottery-winners.md | TMI | Jack Whittaker, the "70%" myth, the real research | ~8.8 min | Why Lottery Winners Go Broke: The 70% Myth and the Real Data (Documentary) |
 
 Runtime is measured from the narration word count at the PX voice's ~166 wpm. Chapters are timed from each
 chapter's word position, so they should land within a few seconds. Re-time them from the real VO before upload.
@@ -29,8 +29,10 @@ chapter's word position, so they should land within a few seconds. Re-time them 
   never redrawn: poses from `engine/zulsheet/poses/`.
 - **Faceless:** real people appear only in genuine archival footage (e.g. the 2016 match), never as presenters.
   TMI-B: no images of Brandi Bragg; no cause of death.
-- **Mid-roll ads need 8:00+.** PX-A is at the threshold. The other three run ~6.6–6.9 min. If monetisation matters
-  more than tightness, each has an obvious place to add ~60–90s:
-  - PX-B: a "how a chip is printed, layer by layer" walk-through.
-  - TMI-A: a third secret-millionaire case, verified first.
-  - TMI-B: a second winner's story, verified first.
+- **All four clear 8:00 (mid-roll eligible), extended 2026-12-09.** Measured at 166 wpm they run 8.7–8.9 min; at a
+  brisk 175 wpm the shortest is 8.3 min. Re-time chapters from the real VO and keep the master over 8:00. Additions,
+  each fact-checked:
+  - PX-A: Go in sixty seconds (the rules).
+  - PX-B: "not every layer, and the next machine" (EUV on critical layers only, High-NA 0.55).
+  - TMI-A: a third case, Sylvia Bloom, plus a $100/month line and a fifth rule (automate).
+  - TMI-B: a second case, Abraham Shakespeare, plus a seventh playbook rule.

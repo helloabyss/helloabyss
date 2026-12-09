@@ -1,4 +1,4 @@
-# PX-B · "The Machine Behind Every AI Chip" — PARADOCS10X long-form documentary (16:9, ~6.9 min, ~1,141 words)
+# PX-B · "The Machine Behind Every AI Chip" — PARADOCS10X long-form documentary (16:9, ~8.7 min, ~1,447 words)
 
 Evergreen. It names ASML but quotes **no share price, ticker or valuation**, so it carries **no financial
 disclaimer**. Sourcing strip: `ASML · ZEISS · COMPANY FILINGS · SOURCES BELOW`. Narrator: PX voice.
@@ -41,10 +41,11 @@ most complex machine, extreme ultraviolet, moore's law
 1:40 The light that air swallows
 2:22 The flattest mirrors ever made
 2:55 A bet that took decades
-3:39 Rivals who paid for it together
-4:30 One company, one chokepoint
-5:13 The honest case against
-5:53 What this machine teaches us
+3:57 Rivals who paid for it together
+4:48 Not every layer, and the next machine
+6:05 One company, one chokepoint
+6:48 The honest case against
+7:29 What this machine teaches us
 ```
 
 **Thumbnail A:** a single glowing droplet hit by a red laser line, extreme macro, near-black ground.
@@ -66,10 +67,11 @@ whole digital world, or is that the price of a miracle?
 | 0:49–2:22 | Escalating "impossible" ladder: light → air → glass → mirrors. Each step raises the bar |
 | 2:22 | Awe peak: Germany-scale mirror (`0.1 MM`) |
 | 2:55 | Human stakes: decades, delays, billions |
-| 3:39 | Surprise: rivals co-fund it. **Mid CTA** follows |
-| 4:30 | Geopolitics: chokepoint, export ban |
-| 5:13 | Mandatory counter |
-| 5:53 | Value close: three lessons, the debate question, the end CTA |
+| 3:57 | Surprise: rivals co-fund it. **Mid CTA** follows |
+| 4:48 | Myth-bust: EUV prints only a few critical layers; the next machine (High-NA) and TSMC's cost bet |
+| 6:05 | Geopolitics: chokepoint, export ban |
+| 6:48 | Mandatory counter |
+| 7:29 | Value close: four lessons, the debate question, the end CTA |
 
 ---
 
@@ -165,6 +167,10 @@ Serious work on EUV began around nineteen ninety-seven. The plan was to have it 
 thousands. That didn't happen. The source wasn't bright enough. The mirrors weren't good enough. Year after
 year, the machine stayed in the lab.
 
+Every part had to be invented. A light source bright enough to print a wafer in seconds, not hours. Mirrors smooth
+enough to keep the light alive. And a vacuum so clean that a single stray speck of dust, landing in the wrong place,
+could ruin a pattern finer than a virus.
+
 [VISUAL: timeline playhead crawls. Counter: `$6.3 BILLION+ · 17 YEARS`.]
 
 By one count, ASML spent more than six point three billion dollars on research over about seventeen years
@@ -173,7 +179,7 @@ before EUV came to market.
 Picture working on a machine for most of your career, knowing it might never ship. That's what a generation of
 engineers in the Netherlands, Germany and the United States did.
 
-### 3:39 · RIVALS WHO PAID FOR IT TOGETHER
+### 3:57 · RIVALS WHO PAID FOR IT TOGETHER
 [VISUAL: dateline `2012`. Three plain text name-tags slide in: `INTEL · TSMC · SAMSUNG`.]
 
 By twenty twelve, the cost was too big for one company to carry. So something unusual happened.
@@ -192,7 +198,31 @@ air swallows was finally inside the phone in your hand.
 [CTA, MID.] If you'd never heard of this machine before today, you're not alone, and that's exactly why I make
 these. Tap like so more people see how their world really works, and subscribe for the next one.
 
-### 4:30 · ONE COMPANY, ONE CHOKEPOINT
+### 4:48 · NOT EVERY LAYER, AND THE NEXT MACHINE
+[VISUAL: a cross-section of a chip, layers stacking upward like floors of a building. A few thin layers near the bottom glow red: `EUV`. The rest stay grey: `DUV`.]
+
+Here's something most explainers get wrong. EUV doesn't print the whole chip.
+
+A modern chip is built like a skyscraper: dozens of layers, each one printed with light, developed like a
+photograph, etched into the material, then coated and printed again. Most of those layers are still printed with
+the older deep-ultraviolet machines. They're cheaper, faster, and good enough.
+
+EUV is saved for the handful of layers where the patterns are smallest: the foundations, where the transistors
+themselves are made. On one of today's most advanced three-nanometre processes, that's reported to be only a few
+critical layers. But without those few, the chip can't exist.
+
+[VISUAL: two cones of light side by side, one wider. Labels `0.33` and `0.55`. Then `≈13 NM → ≈8 NM`.]
+
+And ASML has already built the next machine. It's called High-NA. The number that matters is how wide a cone of
+light the optics can gather. Standard EUV gathers zero point three three. High-NA gathers zero point five five.
+That lets it print features down to about eight nanometres, against about thirteen today. The mirrors are much
+larger, and so is the price.
+
+Here's the twist: not everyone is buying it yet. TSMC has reportedly planned to skip High-NA for its next
+generations, and to keep using today's EUV machines with extra passes instead. Even at the cutting edge, every
+step forward is a bet on cost.
+
+### 6:05 · ONE COMPANY, ONE CHOKEPOINT
 [VISUAL: a world map in near-black. Thin red lines from the Netherlands to chip fabs. One line stops short.]
 
 Today an EUV machine is estimated to cost around one hundred and eighty to two hundred million euros. ASML doesn't
@@ -209,7 +239,7 @@ machine to China's leading chipmaker. ASML has never sold an EUV machine there.
 
 A drop of tin, a German mirror and a Dutch export licence now sit underneath the race for artificial intelligence.
 
-### 5:13 · THE HONEST CASE AGAINST
+### 6:48 · THE HONEST CASE AGAINST
 [VISUAL: slow, low-key footage. One card builds at a time.]
 
 Now the other side, because a miracle can also be a risk.
@@ -225,7 +255,7 @@ as they can go, with multi-pass tricks that are slower and costlier but real.
 
 Monopolies don't last forever. This one exists because the problem was so hard. That's both the achievement and the danger.
 
-### 5:53 · WHAT THIS MACHINE TEACHES US
+### 7:29 · WHAT THIS MACHINE TEACHES US
 [VISUAL: a wafer catching the light, rotating. Cards build.]
 
 So what do you take from a machine you'll never touch?
@@ -239,6 +269,9 @@ pot, because they understood what they shared.
 Three. Every time you hear that AI chips are scarce, or that one country is cutting off another, picture this:
 a drop of tin, fifty thousand times a second, in one company in one town. That's how fragile, and how
 astonishing, the modern world is.
+
+Four. Look underneath. Every product you love sits on top of a stack of companies you've never heard of. The next
+time a technology seems to appear overnight, ask what machine had to exist first, and how long somebody waited for it.
 
 [VISUAL: the droplet again, falling in slow motion. Hold.]
 
@@ -271,6 +304,10 @@ documentary is already in the works.
 | 15 | 2019: Dutch government withheld an EUV licence for SMIC under US pressure; ASML has never sold EUV in China | HIGH | Fortune 2021; Yahoo/Bloomberg; Tom's Hardware; AEI |
 | 16 | EUV tools use ≥10× the energy of immersion tools | MED | Photonics.com, citing one measurement, "by one measure" |
 | 17 | China pushing DUV multipatterning | HIGH | Tom's Hardware |
+| 18 | EUV is used on only a handful of critical layers of a 3nm chip; DUV immersion still the backbone | MED | Tom's Hardware ASML roadmap overview. Said as "reported" |
+| 19 | High-NA: numerical aperture 0.55 vs 0.33; resolution ~8nm vs ~13nm; larger optics | HIGH (NA), MED (nm) | ZEISS High-NA page; SPIE/ZEISS paper; Tom's Hardware |
+| 20 | TSMC plans to skip High-NA for A16/A14, using low-NA EUV with multipatterning | MED | Tom's Hardware. Said as "reportedly"; ⚠️ re-check at build, plans change |
+| 21 | Chips are built in dozens of layers: print, develop, etch, repeat | MED | General process description (not re-fetched) |
 
 **Not used:** "the most complex machine ever built" as a fact (title B uses it as the common description;
 the VO doesn't assert it); "EUV was called impossible" (no source); the "leaky shed" founding story

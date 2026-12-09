@@ -1,4 +1,4 @@
-# TMI-B · "Why Lottery Winners Go Broke" — The Meticulous Investor long-form documentary (16:9, ~6.6 min, ~1,093 words)
+# TMI-B · "Why Lottery Winners Go Broke" — The Meticulous Investor long-form documentary (16:9, ~8.8 min, ~1,461 words)
 
 **Money channel: full compliance.** The card `Educational only. Not financial advice.` sits on screen for the
 first 4 seconds. `DISCLAIMER.md` goes verbatim in the description, with the named-person line above it.
@@ -33,19 +33,20 @@ because that term is rising. Title B targets the two fastest-rising long-tails.
 > Here's what happened to the biggest jackpot winner of his time, what the real studies found, and the playbook for any windfall.
 
 **Tags:** lottery winners, lottery winners go broke, why lottery winners go broke, lottery winners who lost it
-all, lottery winners documentary, lottery winner stories, jack whittaker, powerball winner, what to do if you
+all, lottery winners documentary, lottery winner stories, jack whittaker, abraham shakespeare, powerball winner, what to do if you
 win the lottery, windfall, inheritance what to do, sudden wealth, personal finance, money mistakes, financial planning
 
 **Chapters:**
 ```
-0:00 Christmas 2002, West Virginia
+0:00 December 2002, West Virginia
 1:01 The man who was already rich
 1:39 Everything that came next
-2:19 The "70%" statistic nobody can find
-2:48 What the research actually says
-3:52 Money didn't ruin him. Exposure did
-4:40 The windfall playbook
-5:50 What money can and can't do
+2:19 The adviser who wasn't
+3:23 The "70%" statistic nobody can find
+3:52 What the research actually says
+5:13 Money didn't ruin him. Exposure did
+6:00 The windfall playbook
+7:44 What money can and can't do
 ```
 
 **Thumbnail A:** a lottery ticket burning at one corner in near-black, embers red. Type: `$315M` (white lead),
@@ -61,13 +62,14 @@ win the lottery, windfall, inheritance what to do, sudden wealth, personal finan
 | Time | Device |
 |---|---|
 | 0:00 | Cold open on the ticket and the jackpot. A number on screen by 0:03 |
-| 0:41 | Promise: the tragedy, the myth, the playbook. The open loop "it wasn't the money" pays off at 3:52 |
+| 0:41 | Promise: the tragedy, the myth, the playbook. The open loop "it wasn't the money" pays off at 5:13 |
 | 1:01 | First reversal: he was already rich, so the story isn't what you assume |
-| 2:19 | Second reversal: the famous statistic has no source |
-| 2:48 | Receipts: two real studies, one surprising |
-| 3:52 | Payoff + thesis. **Mid CTA** follows |
-| 4:40 | Practical value: six rules for any windfall (inheritance, bonus, settlement) |
-| 5:50 | Emotional close, the debate question, the end CTA |
+| 2:19 | Second tragedy (Abraham Shakespeare): the "adviser". Sets up playbook rule four |
+| 3:23 | Second reversal: the famous statistic has no source |
+| 3:52 | Receipts: two real studies, one surprising |
+| 5:13 | Payoff + thesis. **Mid CTA** follows |
+| 6:00 | Practical value: seven rules for any windfall (inheritance, bonus, settlement) |
+| 7:44 | Emotional close, the debate question, the end CTA |
 
 ---
 
@@ -140,7 +142,34 @@ Jack Whittaker died in twenty twenty, at seventy-two.
 
 It's a devastating story. And it's exactly why the seventy percent statistic feels true. So let's check it.
 
-### 2:19 · THE "70%" STATISTIC NOBODY CAN FIND
+### 2:19 · THE ADVISER WHO WASN'T
+[VISUAL: dateline `LAKELAND, FLORIDA · 2006`. A modest street at noon, heat shimmer. Counter: `$30,000,000 → $17,000,000 LUMP SUM`.]
+
+Jack Whittaker's story isn't the only one like it. A few years later, in Florida, a man named Abraham Shakespeare won
+a thirty million dollar lottery prize. He took the lump sum, reported at about seventeen million dollars.
+
+[VISUAL: dateline `2009`. An empty doorway. The score drops to a low pulse.]
+
+In twenty-oh-nine, a woman named Dorice "Dee Dee" Moore came into his life. She told people she was helping
+him manage his money. That April, Abraham Shakespeare disappeared. For months, the only person who claimed to be in
+contact with him was Moore.
+
+[VISUAL: dateline `JANUARY 2010`. Police tape, out of focus, at dusk. No body, no faces.]
+
+In January twenty ten, investigators found his body buried beneath a concrete slab in her backyard, in Plant City,
+Florida.
+
+In December twenty twelve, a jury convicted Dee Dee Moore of first-degree murder. She was sentenced to life in
+prison without parole. She has always said she was framed. Her appeals have failed.
+
+[VISUAL: hold on black, two seconds.]
+
+Abraham Shakespeare didn't lose his fortune to bad investments. He lost everything to the person who called
+herself his adviser.
+
+Remember that when we get to the playbook. Who you trust with sudden money matters more than what you buy with it.
+
+### 3:23 · THE "70%" STATISTIC NOBODY CAN FIND
 [VISUAL: `70%` stamped huge, in white. Then a red question mark drawn beside it.]
 
 You've seen it in articles, videos, even textbooks: seventy percent of lottery winners go broke within a few years.
@@ -158,7 +187,7 @@ Nobody has found a real study behind it. It's a statistic that spread because it
 
 So what do we actually know?
 
-### 2:48 · WHAT THE RESEARCH ACTUALLY SAYS
+### 3:52 · WHAT THE RESEARCH ACTUALLY SAYS
 [VISUAL: dateline `FLORIDA · STUDY PUBLISHED 2011`. Two bars on one scale: `SMALL WINNERS` and `$50K–$150K WINNERS`, drawn over time.]
 
 In twenty eleven, three economists published a study of Florida lottery winners. They compared people who won
@@ -173,6 +202,10 @@ didn't prevent bankruptcy. It postponed it.
 
 That's a real and important finding. A one-time pile of money doesn't fix the habits, debts or pressures underneath it.
 
+And it isn't only lottery winners. Anyone who has watched a tax refund or a bonus disappear within a few weeks has
+felt the same pull. Money that arrives all at once tends to leave the same way, unless you give it a job before it
+lands.
+
 [VISUAL: dateline `SWEDEN · STUDY PUBLISHED 2020`. A second chart: life satisfaction rising and staying up, `5–22 YEARS LATER`.]
 
 Now the twist. In twenty twenty, researchers studied Swedish lottery players who won large prizes, and followed
@@ -185,7 +218,7 @@ there more than a decade later, with no sign of fading. Most of that came from f
 
 So money doesn't ruin most people. For most winners, it made life better and kept making it better.
 
-### 3:52 · MONEY DIDN'T RUIN HIM. EXPOSURE DID.
+### 5:13 · MONEY DIDN'T RUIN HIM. EXPOSURE DID.
 [VISUAL: back to West Virginia, the empty stage. Three words build: `CASH · FAME · ACCESS`.]
 
 So what happened to Jack Whittaker?
@@ -201,8 +234,8 @@ It's what money does to privacy, pressure, and the people closest to you.
 [CTA, MID.] If you just learned something that's not in any of the "dumbest lottery winners" videos, tap like. It
 helps the real story outrank the myth. And subscribe for honest money stories, told properly.
 
-### 4:40 · THE WINDFALL PLAYBOOK
-[VISUAL: six cards build, one at a time, on a dark ground. Zul points at each.]
+### 6:00 · THE WINDFALL PLAYBOOK
+[VISUAL: seven cards build, one at a time, on a dark ground. Zul points at each.]
 
 You'll probably never win a jackpot. But most people, at some point, get a windfall: an inheritance, a bonus, a
 house sale, a settlement. Here's the playbook.
@@ -211,20 +244,27 @@ One. Pause. Put it somewhere safe and boring, and make no big decisions for mont
 isn't the first day. It's the years after.
 
 Two. Taxes first. In the US, lottery agencies withhold twenty-four percent federally on large prizes, but your real
-rate can be higher, up to thirty-seven percent. People get caught owing more than they kept aside. Know the real number before you spend.
+rate can be higher, up to thirty-seven percent. People get caught owing more than they kept aside. Know the real number before you spend,
+and set the gap aside the same week, in a separate account you don't touch.
 
 Three. Protect your privacy. Tell as few people as possible. Where your state allows it, look into claiming
-through a trust or anonymously.
+through a trust or anonymously. Stay off social media about it. The fewer people who know, the fewer people you'll
+ever have to say no to.
 
 Four. Hire a fee-only fiduciary adviser: someone legally required to act in your interest, and paid by you, not by
-commissions on what they sell you.
+commissions on what they sell you. Check their registration yourself. Abraham Shakespeare trusted someone who only claimed
+to be advising him.
 
 Five. Fix the leak before you fill the bucket. Pay off high-interest debt first. The Florida study is the warning:
 the money delayed bankruptcy, it didn't cure it.
 
 Six. Decide your giving rules before anyone asks. A policy makes "no" easier to say, to anyone, including family.
 
-### 5:50 · WHAT MONEY CAN AND CAN'T DO
+Seven. Keep your life recognisable for a year. Same home, same friends, same routines, while you learn who you are with
+money. Remember what the Swedish study found: the lasting gain came mostly from feeling secure about money, not
+from spending it.
+
+### 7:44 · WHAT MONEY CAN AND CAN'T DO
 [VISUAL: a quiet porch at dusk, a single chair. The score thins.]
 
 Here's what the data and Jack Whittaker's life teach together.
@@ -237,7 +277,11 @@ and pressures it lands on, unless you change them too.
 [VISUAL: Zul, still, then a small nod.]
 
 Jack Whittaker had seventeen million dollars before he won. What he needed wasn't more money. It was a wall
-between the money and everyone around him.
+between the money and everyone around him. Abraham Shakespeare needed the same wall, and one honest person standing
+inside it with him.
+
+Most of us will never hold a winning ticket. But almost all of us, someday, will hold money we didn't expect. When that
+day comes, the question isn't how to spend it. It's who gets to know.
 
 So, if you won tomorrow, would you tell anyone? Tell me in the comments. I read them.
 
@@ -267,7 +311,11 @@ tell everyone.
 | 13 | Lindqvist, Östling & Cesarini, *RES* 2020, Sweden: large-prize winners had sustained higher life satisfaction 5–22 years later, no fading; smaller effects on happiness/mental health; financial satisfaction the mediator | HIGH | NBER w24667; IFN; RePEc |
 | 14 | Federal withholding 24% on prizes over $5,000; top rate up to 37% | HIGH | NerdWallet; TurboTax; H&R Block. ⚠️ Re-check at build: brackets can change |
 | 15 | Some states allow trusts or anonymity | MED | Phrased conditionally ("where your state allows it"). Not state-by-state verified |
+| 16 | Abraham Shakespeare won a $30M Florida Lottery prize in 2006; lump sum reported ~$17M | HIGH | Wikipedia; Fox News; ABC7 |
+| 17 | Vanished April 2009; after that, only Dorice "Dee Dee" Moore, who claimed to be advising him financially, was in contact | HIGH | Wikipedia; Fox News; Oxygen |
+| 18 | Body found January 2010 under a concrete slab in Moore's backyard, Plant City FL | HIGH | Wikipedia; UPI |
+| 19 | Moore convicted of first-degree murder Dec 10 2012, life without parole; maintains she was framed; appeals and a new trial denied | HIGH | UPI; Fox News; ABC7; GMA |
 
-**Not used:** "Brandi Bragg said she wished he'd torn up the ticket" (not found); a cause of death; the "1978
+**Not used:** "Shakespeare had no business" or "everyone knew his name" (unverified); "Brandi Bragg said she wished he'd torn up the ticket" (not found); a cause of death; the "1978
 Michigan study" origin of the 70% claim (sources conflict); "a third of winners declare bankruptcy" (mis-sourced
 across outlets).

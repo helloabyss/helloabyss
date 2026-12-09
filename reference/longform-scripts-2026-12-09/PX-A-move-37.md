@@ -1,4 +1,4 @@
-# PX-A · "Move 37" — PARADOCS10X long-form documentary (16:9, ~7.9 min, ~1,310 words)
+# PX-A · "Move 37" — PARADOCS10X long-form documentary (16:9, ~8.9 min, ~1,477 words)
 
 Evergreen. No ticker, no valuation, so **no financial disclaimer**; on-frame sourcing strip instead
 (`DEEPMIND · NATURE · PNAS · SOURCES BELOW`). Narrator: PX voice (ElevenLabs eleven_v3,
@@ -37,13 +37,13 @@ god's touch move 78, reinforcement learning explained, how ai learns
 ```
 0:00 Seoul, March 10, 2016
 1:03 The game computers could not play
-1:51 How AlphaGo learned
-2:52 Move 37
-4:01 Game 4: the human move
-5:03 AlphaGo Zero: 100 to 0
-5:33 The man who stopped playing
-5:53 The twist: humans got better
-6:54 What Move 37 means for you
+2:35 How AlphaGo learned
+3:37 Move 37
+4:45 Game 4: the human move
+5:47 AlphaGo Zero: 100 to 0
+6:17 The man who stopped playing
+6:37 The twist: humans got better
+7:55 What Move 37 means for you
 ```
 
 **Thumbnail A:** a top-down Go board in near-black, one white stone isolated in red light, everything else
@@ -60,13 +60,13 @@ Both open a loop ("what move?", "who played 78?") and both are paid off in the v
 | Time | Device |
 |---|---|
 | 0:00–0:08 | Cold open in the moment: date, place, one stone. A number on screen by 0:05 (`1 IN 10,000`) |
-| 0:29 | **Three-part promise** (the move, the human comeback, "the twist nobody expected"), an open loop held to 5:53 |
+| 0:29 | **Three-part promise** (the move, the human comeback, "the twist nobody expected"), an open loop held to 6:37 |
 | 1:03 | Stakes: 2×10^170 positions against 10^80 atoms. Awe early |
-| 2:52 | The title moment, re-explained so the viewer finally *understands* it |
-| 4:01 | Emotional peak (Game 4), then a **mid CTA** while the feeling is high |
-| 5:03 | Reversal (100–0), then grief (the retirement) |
-| 5:53 | **Payoff of the 0:29 loop**: the twist (humans got better) |
-| 6:54 | Value close: three things to take away, the debate question, the end CTA |
+| 3:37 | The title moment, re-explained so the viewer finally *understands* it |
+| 4:45 | Emotional peak (Game 4), then a **mid CTA** while the feeling is high |
+| 5:47 | Reversal (100–0), then grief (the retirement) |
+| 6:37 | **Payoff of the 0:29 loop**: the twist (humans got better) |
+| 7:55 | Value close: three things to take away, the debate question, the end CTA |
 
 ---
 
@@ -108,7 +108,20 @@ To feel what happened in Seoul, you need to know why Go was the last wall.
 In nineteen ninety-seven, IBM's Deep Blue beat the world chess champion. Chess fell to raw calculation:
 look far enough ahead, fast enough, and you win.
 
-Go doesn't work that way. The board is nineteen by nineteen. There are about two times ten to the power of
+Go doesn't work that way. And if you've never played it, here's the whole game in sixty seconds.
+
+[VISUAL: an empty board. Stones appear as the narrator names each rule: black, white, a capture, territory shading in.]
+
+Two players, black and white, take turns placing stones where the lines cross. Once a stone is placed, it never
+moves. Surround your opponent's stones completely, and you capture them. Surround empty points, and they become
+your territory. When both players pass, whoever controls more of the board wins.
+
+That's it. The rules fit on a napkin. A child can learn them in an afternoon.
+
+But every stone changes the meaning of every other stone on the board. A move that looks harmless in one corner
+can decide a fight on the far side fifty moves later. That's why Go is easy to learn and almost impossible to master.
+
+The board is nineteen by nineteen. There are about two times ten to the power of
 one hundred and seventy legal positions.
 
 [VISUAL: counter running to `10^170`, set beside `10^80 · ATOMS IN THE OBSERVABLE UNIVERSE`.]
@@ -119,7 +132,7 @@ by a margin that doesn't fit in a sentence. You can't search your way through it
 So for thousands of years, the best players talked about Go the way artists talk about painting: shape,
 balance, feel. Intuition. That was supposedly the one thing a computer could never have.
 
-### 1:51 · HOW ALPHAGO LEARNED
+### 2:35 · HOW ALPHAGO LEARNED
 [VISUAL: dark ground. Live diagram: a board feeding into two glowing networks labelled `WHERE TO LOOK` and `WHO IS WINNING`.]
 
 DeepMind, a London lab owned by Google, built AlphaGo in two stages.
@@ -141,7 +154,7 @@ Go. Many experts had thought that was at least a decade away.
 
 Then DeepMind challenged the best in the world.
 
-### 2:52 · MOVE 37
+### 3:37 · MOVE 37
 [VISUAL: back to Game 2. The board graphic re-traces to move 36, then freezes. Slow push.]
 
 Now look at Move 37 again, because you finally have what you need to understand it.
@@ -165,7 +178,7 @@ Lee Sedol left the room. When he came back, he spent well over ten minutes on hi
 AlphaGo won Game 2. Then it won Game 3. Three games to none. The match was over, and so, people said, was an
 idea about what makes us special.
 
-### 4:01 · GAME 4: THE HUMAN MOVE
+### 4:45 · GAME 4: THE HUMAN MOVE
 [VISUAL: dateline `SEOUL · MARCH 13, 2016`. Score dims. Music drops to a single low note.]
 
 Lee Sedol came back for Game 4 anyway. Nothing was riding on it except the thing that had always ridden on it.
@@ -193,7 +206,7 @@ If that moment hit you the way it hit me, tap like. It tells YouTube that storie
 be seen. And if you want more of the moments where technology changed what it means to be human, subscribe.
 That's what this channel is for.
 
-### 5:03 · ALPHAGO ZERO: 100 TO 0
+### 5:47 · ALPHAGO ZERO: 100 TO 0
 [VISUAL: ground darkens. New graphic: a blank board labelled `0 HUMAN GAMES`.]
 
 The final score was four games to one. But the story didn't stop.
@@ -209,7 +222,7 @@ It won all hundred.
 
 Everything humans had learned about Go in thousands of years, the machine had not needed. It went past it.
 
-### 5:33 · THE MAN WHO STOPPED PLAYING
+### 6:17 · THE MAN WHO STOPPED PLAYING
 [VISUAL: a quiet, empty board. Slow drift. No score.]
 
 In November twenty nineteen, Lee Sedol retired from professional Go. He was thirty-six.
@@ -219,7 +232,7 @@ defeated.
 
 Sit with that for a second. He spent his life climbing a mountain, and then a machine moved the summit.
 
-### 5:53 · THE TWIST: HUMANS GOT BETTER
+### 6:37 · THE TWIST: HUMANS GOT BETTER
 [VISUAL: dateline `PNAS · 2023`. Live chart: a line of human decision quality, flat for decades, then rising after a vertical marker labelled `SUPERHUMAN AI`.]
 
 This is where the story turns, and it's the part I promised you at the start.
@@ -237,11 +250,15 @@ And not only because players copied the machine. Moves no one had played before 
 and those new moves were linked to better play. The machine hadn't ended human creativity. It broke a ceiling
 we didn't know we'd built.
 
+Think about what that means. For generations, Go teachers passed down lists of moves you should never play.
+After the machines arrived, players started finding moves those lists would have forbidden, and winning with them.
+The ceiling had never been the game. It had been us.
+
 Now the honest part. This is one game, with perfect information and clear rules. Real life is messier. Some of
 that improvement surely comes from players memorising AI lines. And for some people, Lee Sedol among them, the
 cost was real: the meaning they'd built a life around changed overnight. Both things are true.
 
-### 6:54 · WHAT MOVE 37 MEANS FOR YOU
+### 7:55 · WHAT MOVE 37 MEANS FOR YOU
 [VISUAL: three cards build one at a time, over slow footage of the board.]
 
 So here's what Move 37 means for you, whatever you do for a living.
@@ -284,6 +301,7 @@ So did AlphaGo take something from us, or give something back? Tell me in the co
 | 13 | PNAS 2023 (Shin, Kim, van Opheusden, Griffiths): 5.8M moves, 1950–2021; decisions significantly better after superhuman AI; novel moves more frequent and linked to higher quality | HIGH | PNAS 120 e2214840120; arXiv 2303.07462 |
 | 14 | ~2×10^170 legal positions; ~10^80 atoms in the observable universe | MED | Tromp–Farnebäck count (standard figure); not re-fetched here |
 | 15 | Deep Blue beat Kasparov in 1997 | MED | General record; not re-fetched here |
+| 16 | Go rules: alternate black/white stones on intersections; stones never move; surrounded stones are captured; surrounded empty points are territory; most territory wins | HIGH | Standard rules (any rules reference); no figures involved |
 
 **Not used:** the claim that Lee "cried" (unverified); any exact minutes for his reply; "experts said Go
 would take 10 years" (only "at least a decade away", attributed to experts in reporting on Fan Hui, used as such).

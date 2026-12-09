@@ -1,4 +1,4 @@
-# TMI-A · "The Janitor Millionaire" — The Meticulous Investor long-form documentary (16:9, ~6.8 min, ~1,134 words)
+# TMI-A · "The Janitor Millionaire" — The Meticulous Investor long-form documentary (16:9, ~8.7 min, ~1,446 words)
 
 **Money channel: full compliance, no judgement call.**
 - On-screen card in the first 4 seconds: `Educational only. Not financial advice.`
@@ -36,7 +36,7 @@ script by 0:45.
 > Ronald Read pumped gas and cleaned floors, and died with almost $8 million. Grace Groner bought 3 shares for
 > $180 in 1935, and they became $7 million. Here's exactly how compound interest did it, and what they got wrong.
 
-**Tags:** janitor millionaire, ronald read, grace groner, secret millionaire, how to become a millionaire,
+**Tags:** janitor millionaire, ronald read, grace groner, sylvia bloom, secret millionaire, how to become a millionaire,
 compound interest, compound interest explained, dividend investing, buy and hold investing, wealth building,
 frugal millionaire, millionaire next door, investing for beginners, index funds, financial freedom
 
@@ -45,17 +45,18 @@ frugal millionaire, millionaire next door, investing for beginners, index funds,
 0:00 The will nobody expected
 0:52 The man at the gas station
 1:53 The secretary and the $180
-2:40 How $180 became $7 million
-3:19 The math, for you
-4:19 What they got wrong
-5:07 What was the money for?
-5:52 The Read rules, updated for today
+2:40 The legal secretary
+4:01 How $180 became $7 million
+4:40 The math, for you
+5:57 What they got wrong
+6:45 What was the money for?
+7:30 The Read rules, updated for today
 ```
 
 **Thumbnail A:** Zul, shocked, beside an old mop bucket in dramatic light. Type: `$8,000,000` (white lead),
 `JANITOR` (red, small, above).
 **Thumbnail B:** an old stock certificate, dark. Type: `$180` struck through in red, `$7M` in white below.
-Both open a loop, and the video answers it by 2:40.
+Both open a loop, and the video answers it by 4:01.
 
 **Pinned comment / last line of the description:** Would you live like Ronald Read to die with $8 million?
 
@@ -66,13 +67,14 @@ Both open a loop, and the video answers it by 2:40.
 | Time | Device |
 |---|---|
 | 0:00 | Cold open on the will being read: concrete, emotional, a number by 0:04 |
-| 0:34 | Promise: "how, exactly", "the math for you", "what they got wrong", an open loop to 4:19 |
+| 0:34 | Promise: "how, exactly", "the math for you", "what they got wrong", an open loop to 5:57 |
 | 1:53 | Second case: doubles the evidence, and the "it's not a fluke" turn |
-| 2:40 | The mechanism made visible: shares split and multiply on screen |
-| 3:19 | Personal stakes: the viewer's own number (the cost of waiting 10 years). **Mid CTA** |
-| 4:19 | Mandatory counter: survivorship bias, concentration, luck |
-| 5:07 | Emotional depth: what money is *for* |
-| 5:52 | Value close: four rules, the debate question, the end CTA |
+| 2:40 | Third case (Sylvia Bloom): turns two stories into a pattern |
+| 4:01 | The mechanism made visible: shares split and multiply on screen |
+| 4:40 | Personal stakes: the viewer's own number (the cost of waiting 10 years). **Mid CTA** |
+| 5:57 | Mandatory counter: survivorship bias, concentration, luck |
+| 6:45 | Emotional depth: what money is *for* |
+| 7:30 | Value close: five rules, the debate question, the end CTA |
 
 ---
 
@@ -149,7 +151,38 @@ She died in January twenty ten, at a hundred years old.
 Her three shares had become more than a hundred thousand shares, worth over seven million dollars. She left nearly
 all of it to her old college, to fund opportunities for students.
 
-### 2:40 · HOW $180 BECAME $7 MILLION
+### 2:40 · THE LEGAL SECRETARY
+[VISUAL: dateline `NEW YORK · 1947–2016`. A Manhattan office at night, rows of desks, one lamp on. A paper order ticket, then a second, smaller one.]
+
+And if two stories still sound like luck, here's a third.
+
+Sylvia Bloom grew up in Brooklyn. She went to work as a secretary at a Manhattan law firm, and she stayed there for
+sixty-seven years.
+
+Part of her job was placing stock orders for the lawyers she worked for. According to her niece, whenever her boss
+bought a stock, Sylvia would place his order, and then buy the same stock for herself. Fewer shares, because she
+was on a secretary's salary. But the same companies, every time.
+
+[VISUAL: two order tickets side by side, `BOSS: 100 SHARES` / `SYLVIA: 10 SHARES` (illustrative). Then counters climb.]
+
+She never told anyone.
+
+When she died in twenty sixteen, her executor found more than nine million dollars, spread across three brokerage
+houses and eleven banks.
+
+She left six point two four million dollars to the Henry Street Settlement, a social-services organisation on New
+York's Lower East Side, to pay for scholarships. Much of the rest went to scholarships at Hunter College. In total,
+her gifts came to eight point two million dollars, paying for students she would never meet.
+
+[VISUAL: Zul, hand on chin, slowly nodding.]
+
+Three people. A gas station attendant and two secretaries. Different states, different decades. Not one of them
+earned a big salary. And all three did the same three things: they owned real businesses, they let the dividends
+buy more, and they waited, for decades, without telling a soul.
+
+So what exactly was working for them?
+
+### 4:01 · HOW $180 BECAME $7 MILLION
 [VISUAL: three share icons on a dark ground. Live mechanism: they SPLIT, 3 to 6, 6 to 12, and keep doubling. Small coins (dividends) drop in and turn into new shares.]
 
 So how does a hundred and eighty dollars become seven million? Three forces working together, for seventy-five years.
@@ -164,7 +197,7 @@ too, which bought more shares. Money earning money, earning money.
 
 That's compound interest. Not a trick. Just time, doing what time does, for someone who doesn't interrupt it.
 
-### 3:19 · THE MATH, FOR YOU
+### 4:40 · THE MATH, FOR YOU
 [VISUAL: two lines draw on one chart, one scale, labelled. Clear caption: `ILLUSTRATION · ASSUMES 7% A YEAR · NOT A PROMISE`.]
 
 Now let's make it about you, with honest assumptions.
@@ -188,12 +221,18 @@ Waiting ten years costs you more than four hundred thousand dollars, even though
 thousand less. That's what Ronald Read and Grace Groner understood. The most valuable thing they had wasn't
 money. It was time.
 
+[VISUAL: a third, thinner line: `$100 A MONTH · 40 YEARS → ≈ $262,000`.]
+
+And if three hundred a month sounds impossible right now, start with what you can. A hundred dollars a month, on
+the same assumptions, for forty years, is about two hundred and sixty-two thousand dollars. You can always add more
+later. You can never get the early years back.
+
 [VISUAL: Zul points at the camera.]
 
 [CTA, MID.] If this is the first time someone's shown you this math, do me a favour: tap like, so it reaches the
 next person who needs it. And subscribe, because this channel is about building wealth the slow, real way.
 
-### 4:19 · WHAT THEY GOT WRONG
+### 5:57 · WHAT THEY GOT WRONG
 [VISUAL: tone shifts. A graveyard of old company names on dark tickertape, blurred and unreadable. Zul, skeptical.]
 
 Now the honest part, the part most of these stories skip.
@@ -210,7 +249,7 @@ her life. They had the money. They didn't spend much of it.
 
 Which raises the question this whole story is really about.
 
-### 5:07 · WHAT WAS THE MONEY FOR?
+### 6:45 · WHAT WAS THE MONEY FOR?
 [VISUAL: slow, quiet. The library at night, one window lit. Then a hospital corridor, empty, warm light. No music hit; the score thins to a single sustained note.]
 
 Neither of them died with a yacht. Ronald Read's money paid for a library where kids will read for generations,
@@ -225,8 +264,8 @@ end, the chance to say yes to something bigger than themselves.
 You don't have to choose between living and building. The goal isn't to die rich. The goal is to never be afraid,
 and to decide, on purpose, what your money is for.
 
-### 5:52 · THE READ RULES, UPDATED FOR TODAY
-[VISUAL: four cards build one at a time.]
+### 7:30 · THE READ RULES, UPDATED FOR TODAY
+[VISUAL: five cards build one at a time.]
 
 So here are the Ronald Read rules, updated for today.
 
@@ -240,9 +279,12 @@ automatically.
 
 Four. Don't interrupt it. The hardest part of compound interest is doing nothing while markets scream at you.
 
+Five. Automate it. Ronald Read had to remember to buy, every month, for decades. You can set a transfer that moves
+money the day you're paid, so the decision gets made once, not every month.
+
 [VISUAL: the library, the hospital, three shares glowing. Hold.]
 
-A gas station attendant and a secretary. Neither ever had a big salary. Both changed their towns forever.
+A gas station attendant and two secretaries. None of them ever had a big salary. All three changed lives they would never see.
 
 So, would you live like Ronald Read to die with eight million dollars? Tell me honestly in the comments.
 
@@ -270,6 +312,8 @@ when the money comes all at once.
 | 11 | $180 in 1935 ≈ $4,200 today | MED (computed) | CPI-U 1935 ≈13.7; 2025 ≈321. Computed, rounded, said as "roughly" |
 | 12 | $300/mo at 7% a year: 40y ≈ $787k ($144k in); 30y ≈ $366k ($108k in); gap ≈ $421k | Computed | Monthly compounding, nominal, no fees/taxes. **Labelled on screen as an illustration** |
 | 13 | Groner "lived simply" | MED | Foundation story / coverage; said as "reportedly" |
+| 14 | Sylvia Bloom: Brooklyn legal secretary, 67 years at one law firm (Cleary Gottlieb), mirrored her boss's stock purchases in smaller amounts (per her niece), died 2016 | HIGH (67 yrs reported widely; "nearly 70" in some), MED (mirroring, a family account) | Forward; SBS; CBS NY; NBC NY; Fox 5 |
+| 15 | Over $9M across 3 brokerage houses and 11 banks; $6.24M to Henry Street Settlement for scholarships; total gifts $8.2M, rest to Hunter College + a scholarship fund | HIGH | Forward; SBS; Henry Street; CBS NY |
 
-**Not used:** "Read lost money on Lehman Brothers" (could not verify); "over 95 stocks" from blogs (the HIGH
+**Not used:** Sylvia Bloom "rode the subway into her nineties" (not corroborated here); "Read lost money on Lehman Brothers" (could not verify); "over 95 stocks" from blogs (the HIGH
 sources say "at least 95"); any claim about Read's family; any statement that Abbott is a good buy today.
