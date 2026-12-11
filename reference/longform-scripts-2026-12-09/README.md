@@ -9,6 +9,9 @@ a stellar hook, emotional depth, a like/subscribe CTA, SEO titles built in. Buil
 | PX-B-euv-machine.md | PARADOCS10X | ASML's EUV machine, the chokepoint under every AI chip | ~8.7 min | The ASML EUV Machine: How Every AI Chip Is Made (50,000 Tin Drops a Second) |
 | TMI-A-janitor-millionaire.md | TMI | Ronald Read and Grace Groner, secret millionaires | ~8.7 min | The Janitor Millionaire: How Ronald Read Secretly Built $8 Million |
 | TMI-B-lottery-winners.md | TMI | Jack Whittaker, the "70%" myth, the real research | ~8.8 min | Why Lottery Winners Go Broke: The 70% Myth and the Real Data (Documentary) |
+| TMI-C-index-fund-40-percent.md | TMI | Enron's 401(k)s, and the S&P 500's top 10 at ~40% | ~8.6 min | Your Index Fund Is 40% Just 10 Stocks. Here's What That Means for Your 401(k) |
+| TMI-D-saylor-bitcoin-mstr.md | TMI | Saylor's 2000 cliff, the bitcoin machine, the Dec 2026 crash | ~8.6 min | Michael Saylor Bet Everything on Bitcoin. Then It Fell Below His Price. |
+| TMI-E-300k-this-market.md | TMI | The real math to $300K with rates rising | ~8.6 min | How to Get to $300,000 in This Market (The Real Math) |
 
 Runtime is measured from the narration word count at the PX voice's ~166 wpm. Chapters are timed from each
 chapter's word position, so they should land within a few seconds. Re-time them from the real VO before upload.
@@ -36,3 +39,11 @@ chapter's word position, so they should land within a few seconds. Re-time them 
   - PX-B: "not every layer, and the next machine" (EUV on critical layers only, High-NA 0.55).
   - TMI-A: a third case, Sylvia Bloom, plus a $100/month line and a fifth rule (automate).
   - TMI-B: a second case, Abraham Shakespeare, plus a seventh playbook rule.
+
+## Added 2026-12-11: TMI set (C, D, E)
+- Owner: "another long form that's trending" + "a bitcoin and MSTR story too" + "how to get to 300k in this market".
+  The three link to each other: C (what's inside your fund) → D (concentration taken all the way) → E (the plan).
+- **TMI-D is price-sensitive.** Prices and holdings are as of 4–10 Dec 2026 and labelled on screen. Re-check bitcoin,
+  Strategy's latest 8-K and the MSTR close before posting. Re-record 0:00 and the December section if bitcoin has moved >15%.
+- TMI-D carries the crypto line from DISCLAIMER.md above the verbatim disclaimer. No buy/sell/hold call anywhere.
+- Tools: `build_page.py` rebuilds scripts.json for the binder; `retime.py <dir>` re-times chapters from word positions.
