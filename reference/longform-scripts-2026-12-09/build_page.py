@@ -6,7 +6,7 @@ META = [('px-a', 'PX-A-move-37.md', 'PARADOCS10X', 'Move 37'),
         ('tmi-b', 'TMI-B-lottery-winners.md', 'The Meticulous Investor', 'Lottery winners'),
         ('tmi-c', 'TMI-C-index-fund-40-percent.md', 'The Meticulous Investor', '40% in ten stocks'),
         ('tmi-d', 'TMI-D-saylor-bitcoin-mstr.md', 'The Meticulous Investor', 'Saylor, bitcoin, MSTR'),
-        ('tmi-e', 'TMI-E-300k-this-market.md', 'The Meticulous Investor', '$300K in this market')]
+        ('tmi-e', 'TMI-E-300k-this-market.md', 'The Meticulous Investor', '$300K in 5 years')]
 def ts(s): m, x = s.split(':'); return int(m) * 60 + int(x)
 out = []
 for key, fn, chan, short in META:

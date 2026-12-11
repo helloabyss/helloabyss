@@ -11,7 +11,7 @@ a stellar hook, emotional depth, a like/subscribe CTA, SEO titles built in. Buil
 | TMI-B-lottery-winners.md | TMI | Jack Whittaker, the "70%" myth, the real research | ~8.8 min | Why Lottery Winners Go Broke: The 70% Myth and the Real Data (Documentary) |
 | TMI-C-index-fund-40-percent.md | TMI | Enron's 401(k)s, and the S&P 500's top 10 at ~40% | ~8.6 min | Your Index Fund Is 40% Just 10 Stocks. Here's What That Means for Your 401(k) |
 | TMI-D-saylor-bitcoin-mstr.md | TMI | Saylor's 2000 cliff, the bitcoin machine, the Dec 2026 crash | ~8.6 min | Michael Saylor Bet Everything on Bitcoin. Then It Fell Below His Price. |
-| TMI-E-300k-this-market.md | TMI | The real math to $300K with rates rising | ~8.6 min | How to Get to $300,000 in This Market (The Real Math) |
+| TMI-E-300k-this-market.md | TMI | $300K in 5 years: the honest math (the market does ~16%) | ~8.6 min | How to Get to $300,000 in 5 Years (The Honest Math) |
 
 Runtime is measured from the narration word count at the PX voice's ~166 wpm. Chapters are timed from each
 chapter's word position, so they should land within a few seconds. Re-time them from the real VO before upload.
