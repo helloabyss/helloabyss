@@ -2,11 +2,15 @@ import json, re, sys, os, markdown
 D = os.path.dirname(os.path.abspath(__file__))
 META = [('px-a', 'PX-A-move-37.md', 'PARADOCS10X', 'Move 37'),
         ('px-b', 'PX-B-euv-machine.md', 'PARADOCS10X', 'The EUV machine'),
+        ('px-c', 'PX-C-xz-backdoor.md', 'PARADOCS10X', 'The xz backdoor'),
+        ('px-d', 'PX-D-attention-paper.md', 'PARADOCS10X', 'The paper behind ChatGPT'),
         ('tmi-a', 'TMI-A-janitor-millionaire.md', 'The Meticulous Investor', 'The janitor millionaire'),
         ('tmi-b', 'TMI-B-lottery-winners.md', 'The Meticulous Investor', 'Lottery winners'),
         ('tmi-c', 'TMI-C-index-fund-40-percent.md', 'The Meticulous Investor', '40% in ten stocks'),
         ('tmi-d', 'TMI-D-saylor-bitcoin-mstr.md', 'The Meticulous Investor', 'Saylor, bitcoin, MSTR'),
-        ('tmi-e', 'TMI-E-300k-this-market.md', 'The Meticulous Investor', '$300K in 5 years')]
+        ('tmi-e', 'TMI-E-300k-this-market.md', 'The Meticulous Investor', '$300K in 5 years'),
+        ('tmi-f', 'TMI-F-minimum-payment-trap.md', 'The Meticulous Investor', 'The minimum payment trap'),
+        ('tmi-g', 'TMI-G-social-security.md', 'The Meticulous Investor', 'Is Social Security running out?')]
 def ts(s): m, x = s.split(':'); return int(m) * 60 + int(x)
 out = []
 for key, fn, chan, short in META:

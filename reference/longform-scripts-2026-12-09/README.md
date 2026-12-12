@@ -47,3 +47,15 @@ chapter's word position, so they should land within a few seconds. Re-time them 
   Strategy's latest 8-K and the MSTR close before posting. Re-record 0:00 and the December section if bitcoin has moved >15%.
 - TMI-D carries the crypto line from DISCLAIMER.md above the verbatim disclaimer. No buy/sell/hold call anywhere.
 - Tools: `build_page.py` rebuilds scripts.json for the binder; `retime.py <dir>` re-times chapters from word positions.
+
+## Added 2026-12-12: four more (PX-C, PX-D, TMI-F, TMI-G)
+| File | Channel | Story | Runtime | Primary SEO title |
+|---|---|---|---|---|
+| PX-C-xz-backdoor.md | PARADOCS10X | The xz backdoor, caught by half a second | ~8.5 min | The xz Backdoor: How One Engineer and Half a Second Saved the Internet |
+| PX-D-attention-paper.md | PARADOCS10X | "Attention Is All You Need": the T in ChatGPT, and all 8 authors leaving Google | ~8.5 min | The Paper That Created ChatGPT: "Attention Is All You Need", Explained |
+| TMI-F-minimum-payment-trap.md | TMI | $5,000 at 22.36%: 19 years and $8,241 on minimums; the CARD Act box; the way out | ~8.5 min | The Minimum Payment Trap: How $5,000 Becomes 19 Years of Debt |
+| TMI-G-social-security.md | TMI | Ida May Fuller's $22.54; 2032 means 78%, not zero; the claiming ladder 62/67/70 | ~8.5 min | Is Social Security Running Out? What Actually Happens in 2032 |
+
+- vidIQ credits were exhausted (1 left, resets 2027-01-03), so the keyword volumes for these four are marked "not
+  measured" where they weren't already measured this week. Measure after the reset and re-rank the A/B/C titles.
+- TMI-F rate (22.36%) and TMI-G Trustees figures are dated: refresh the APR at build; the Trustees update each year (~June).
