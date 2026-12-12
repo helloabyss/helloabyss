@@ -1,0 +1,10 @@
+{"variants": [
+ {"name": "thumb-A", "style": "mission", "bg": "plates/TOKENS.webm", "bg_t": 2.0, "bright": 1.0, "top": 420,
+  "lines": [{"t": "AI SAYS", "size": 90, "color": "white"},
+            {"t": "2 R's", "size": 360, "color": "gold", "gap": 10},
+            {"t": "IN STRAWBERRY", "size": 120, "color": "mred"}]},
+ {"name": "thumb-B", "style": "mission", "bg": "plates/BERRY.webm", "bg_t": 2.0, "bright": 0.55, "top": 400,
+  "lines": [{"t": "STRAW", "size": 300, "color": "gold", "gap": 0},
+            {"t": "BERRY", "size": 300, "color": "white", "gap": 30},
+            {"t": "3 R's?", "size": 220, "color": "mred"}]}
+]}

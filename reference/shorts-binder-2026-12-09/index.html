@@ -1,0 +1,173 @@
+<meta charset="utf-8">
+<title>Shorts Binder</title>
+<meta name="claude:search" content="A binder of twelve YouTube Shorts scripts that accompany four long-form documentaries, three per film, laid out as a release calendar of teaser, launch-day and follow-up slots. Selecting a Short shows its beat timeline drawn to the second, the voiceover, the SEO title, description, tags and pinned comment, with buttons to copy each. Black, white and one red accent, like a production binder.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: the companion to the long-form script binder, handed to a build team
+   IDEA a release board on a production office wall: films as rows, posting slots as columns, cards pinned in
+   PICTURE the release calendar (4 films x 3 slots) as the first screen; below, the chosen Short's beat strip drawn to true seconds
+   COLOUR paper white, near-black ink, one red accent (channel palette, same as the long-form binder)
+   TYPE Libre Franklin 800 display + Source Serif 4 for voiceover text
+   LAYOUT laptop: board full width, detail beneath in two columns (script left, packaging right); phone: board stacks per film, detail single column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#151515,#ececec);--mute:light-dark(#5f5f5f,#a5a5a5);--rule:light-dark(#dcdcdc,#2e2e2e);--red:light-dark(#c8281e,#ff5a4c);--panel:light-dark(#f4f4f4,#1b1b1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Libre Franklin",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px}
+.lede{color:var(--mute);margin:0;max-width:72ch}
+.lede a{color:var(--ink)}
+.board{margin-top:22px;border-top:3px solid var(--ink)}
+.bhead,.brow{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));border-bottom:1px solid var(--rule)}
+.bhead div{padding:10px 12px;font-size:13px;color:var(--mute);font-weight:600}
+.film{padding:12px;border-right:1px solid var(--rule)}
+.film .c{display:block;font-size:13px;color:var(--mute)}
+.film .t{display:block;font-weight:800;line-height:1.25;margin-top:2px}
+.card{appearance:none;border:0;border-right:1px solid var(--rule);background:transparent;color:var(--ink);text-align:left;padding:12px;cursor:pointer;font:inherit;min-height:44px;display:flex;flex-direction:column;gap:6px}
+.card:last-child{border-right:0}
+.card .cv{font-weight:800;font-size:22px;line-height:1.05;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .tt{font-size:14px;line-height:1.3}
+.card .m{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.card[aria-pressed=true]{background:var(--panel);box-shadow:inset 0 4px 0 var(--red)}
+.card:hover .cv{color:var(--red)}
+.card:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.slotlab{display:none;font-size:12px;color:var(--mute)}
+.detail{margin-top:30px;border-top:3px solid var(--ink);padding-top:14px}
+.dh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.id{font-size:13px;color:var(--mute)}
+.ttl{font-weight:800;font-size:clamp(24px,3vw,34px);line-height:1.1;letter-spacing:-.02em;margin:4px 0 8px}
+.figs{display:flex;flex-wrap:wrap;gap:22px;color:var(--mute);font-size:14px}
+.figs b{display:block;color:var(--ink);font-size:22px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.btn{appearance:none;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 14px "Libre Franklin",sans-serif;padding:10px 14px;min-height:44px;cursor:pointer;white-space:nowrap}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--red)}
+.btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.status{font-size:13px;color:var(--red);min-height:1.4em;text-align:right;margin-top:6px}
+.strip{margin-top:20px}
+.track{display:flex;border:1.5px solid var(--ink);min-height:84px}
+.beat{border-right:1px solid var(--rule);padding:6px 8px;font-size:13px;line-height:1.25;overflow:hidden}
+.beat:last-child{border-right:0}
+.beat:nth-child(odd){background:var(--panel)}
+.beat .tm{font-weight:800;font-variant-numeric:tabular-nums}
+.beat .tx{display:block;font-weight:600;margin-top:2px;overflow-wrap:anywhere}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:6px;font-variant-numeric:tabular-nums}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;margin-top:26px}
+h3{font-weight:800;font-size:17px;margin:0 0 8px}
+h3.red{color:var(--red)}
+.hook{font-family:"Source Serif 4",Georgia,serif;font-size:20px;line-height:1.4;border-left:3px solid var(--red);padding-left:14px;margin:0 0 20px}
+.vo{font-family:"Source Serif 4",Georgia,serif;font-size:17px;line-height:1.7;margin:0 0 22px;max-width:70ch}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.4}
+th,td{border-bottom:1px solid var(--rule);padding:7px 8px;text-align:left;vertical-align:top}
+th{border-bottom:1.5px solid var(--ink);font-weight:800}
+td.n{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pk{border-top:1.5px solid var(--ink)}
+.pk dt{font-size:13px;color:var(--mute);margin-top:12px}
+.pk dd{margin:2px 0 0;font-weight:600}
+pre{background:var(--panel);padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,Menlo,monospace;margin:4px 0 0;max-height:320px;overflow-y:auto}
+.note{color:var(--mute);font-size:13px;margin-top:10px}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.dh{grid-template-columns:minmax(0,1fr)}.acts{justify-content:flex-start}.status{text-align:left}}
+@media(max-width:700px){.bhead{display:none}.brow{grid-template-columns:minmax(0,1fr);border-bottom:3px solid var(--ink)}.film{border-right:0;border-bottom:1px solid var(--rule)}.card{border-right:0;border-bottom:1px solid var(--rule)}.card:last-child{border-bottom:0}.slotlab{display:block}.track{flex-direction:column}.beat{border-right:0;border-bottom:1px solid var(--rule)}.beat .tx{display:inline;margin-left:8px}}
+</style>
+
+<div class="band"><div class="wrap">
+  <h1>Shorts binder</h1>
+  <p class="lede">Twelve Shorts, three per documentary: a teaser two days before the film, one on launch day, and a follow-up three days after. Each one cuts a single verified moment from its film and closes on it as the Related video. The full scripts are in the <a href="https://claude.ai/artifact/BfidAtHprq7RNE373vACvu">long-form script binder</a>.</p>
+  <div class="board" id="board"><p class="note">Loading Shorts…</p></div>
+  <section class="detail" id="detail" aria-live="polite"></section>
+</div></div>
+
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const SLOTS = ['Teaser · 2 days before', 'Launch day', 'Follow-up · 3 days after'];
+  let FILMS = [], SH = [], cur = 0;
+  const board = document.getElementById('board'), detail = document.getElementById('detail');
+
+  function renderBoard() {
+    let h = '<div class="bhead"><div>Film</div>' + SLOTS.map(s => '<div>' + esc(s) + '</div>').join('') + '</div>';
+    FILMS.forEach(f => {
+      const mine = SH.map((s, i) => [s, i]).filter(([s]) => s.parent === f.key);
+      h += '<div class="brow"><div class="film"><span class="c">' + esc(f.chan) + '</span><span class="t">' + esc(f.film) + '</span></div>' +
+        mine.map(([s, i], k) => '<button class="card" aria-pressed="' + (i === cur) + '" data-i="' + i + '">' +
+          '<span class="slotlab">' + esc(SLOTS[k]) + '</span>' +
+          '<span class="cv">' + esc(s.cover[0]) + '</span><span class="tt">' + esc(s.title) + '</span>' +
+          '<span class="m">' + esc(s.id) + ' · ~' + Math.round(s.secs) + 's</span></button>').join('') + '</div>';
+    });
+    board.innerHTML = h;
+  }
+
+  function strip(s) {
+    const T = s.secs, B = s.beats;
+    const segs = B.map((b, i) => {
+      const a = parseFloat(b.t), z = i + 1 < B.length ? parseFloat(B[i + 1].t) : T;
+      return '<div class="beat" style="flex:' + Math.max(0.6, z - a).toFixed(2) + ' 1 0" title="' + esc(b.visual) + '">' +
+        '<span class="tm">' + a.toFixed(1) + 's</span><span class="tx">' + esc(b.text || '(black)') + '</span></div>';
+    }).join('');
+    return '<div class="strip"><div class="track">' + segs + '</div><div class="axis"><span>0s</span><span>' + Math.round(T / 2) + 's</span><span>~' + Math.round(T) + 's</span></div></div>';
+  }
+
+  function renderDetail() {
+    const s = SH[cur];
+    detail.innerHTML =
+      '<div class="dh"><div><div class="id">' + esc(s.id) + ' · ' + esc(s.role) + ' · ' + esc(s.chan) + '</div>' +
+      '<div class="ttl">' + esc(s.title) + '</div>' +
+      '<div class="figs"><span><b>~' + Math.round(s.secs) + 's</b>runtime</span><span><b>' + s.words + '</b>words</span>' +
+      '<span><b>' + s.beats.length + '</b>beats</span><span><b>' + esc(s.cover.join(' / ')) + '</b>cover text</span></div></div>' +
+      '<div><div class="acts"><button class="btn primary" data-copy="vo">Copy voiceover</button><button class="btn" data-copy="desc">Copy description</button><button class="btn" data-copy="all">Copy full brief</button></div>' +
+      '<div class="status" id="status"></div></div></div>' +
+      strip(s) +
+      '<div class="cols"><div>' +
+        '<h3 class="red">Hook, first 2 seconds</h3><p class="hook">' + esc(s.hook) + '</p>' +
+        '<h3>Voiceover</h3><p class="vo">' + esc(s.vo) + '</p>' +
+        '<h3>Beats</h3><div class="scroll"><table><thead><tr><th>t</th><th>On screen</th><th>Visual</th></tr></thead><tbody>' +
+          s.beats.map(b => '<tr><td class="n">' + esc(b.t) + 's</td><td>' + esc(b.text || '—') + '</td><td>' + esc(b.visual) + '</td></tr>').join('') +
+        '</tbody></table></div>' +
+        '<p class="note"><b>Live mechanism:</b> ' + esc(s.mechanism) + '</p>' +
+      '</div><div><h3>Packaging</h3><dl class="pk">' +
+        '<dt>SEO title</dt><dd>' + esc(s.title) + '</dd>' +
+        '<dt>Related video (set in Studio)</dt><dd>' + esc(s.film) + '</dd>' +
+        '<dt>Tags</dt><dd>' + esc(s.tags.join(', ')) + '</dd>' +
+        '<dt>Pinned comment</dt><dd>' + esc(s.pinned) + '</dd>' +
+        '<dt>Compliance</dt><dd>' + esc(s.compliance) + '</dd>' +
+        '<dt>Facts</dt><dd>' + esc(s.facts) + ', in the parent film\'s fact table</dd>' +
+        '<dt>Description</dt><dd><pre>' + esc(s.desc) + '</pre></dd></dl></div></div>';
+  }
+
+  function brief(s) {
+    return [s.id + ' · ' + s.title, 'Slot: ' + s.role, 'Related video: ' + s.film, 'Cover text: ' + s.cover.join(' / '), 'Compliance: ' + s.compliance, '',
+      'HOOK: ' + s.hook, '', 'VOICEOVER:', s.vo, '', 'BEATS:', ...s.beats.map(b => b.t + 's | ' + (b.text || '—') + ' | ' + b.visual), '',
+      'LIVE MECHANISM: ' + s.mechanism, '', 'TAGS: ' + s.tags.join(', '), 'PINNED: ' + s.pinned, 'FACTS: ' + s.facts, '', 'DESCRIPTION:', s.desc].join('\n');
+  }
+
+  function select(i, push) {
+    cur = Math.max(0, Math.min(SH.length - 1, i));
+    renderBoard(); renderDetail();
+    if (push) { try { history.replaceState(null, '', '#' + SH[cur].id.toLowerCase()); } catch (e) {} }
+  }
+
+  board.addEventListener('click', e => {
+    const c = e.target.closest('.card'); if (!c) return;
+    select(+c.dataset.i, true);
+    detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  detail.addEventListener('click', async e => {
+    const b = e.target.closest('[data-copy]'); if (!b) return;
+    const s = SH[cur], st = document.getElementById('status');
+    const text = b.dataset.copy === 'vo' ? s.vo : b.dataset.copy === 'desc' ? s.desc : brief(s);
+    try { await navigator.clipboard.writeText(text); st.textContent = { vo: 'Voiceover', desc: 'Description', all: 'Full brief' }[b.dataset.copy] + ' copied.'; }
+    catch (err) { st.textContent = 'Copy was blocked here. Select the text on the page instead.'; }
+  });
+  window.addEventListener('hashchange', () => { const i = SH.findIndex(s => '#' + s.id.toLowerCase() === location.hash); if (i >= 0 && i !== cur) select(i, false); });
+
+  fetch('shorts.json').then(r => r.json()).then(j => {
+    FILMS = j.films; SH = j.shorts;
+    const i = SH.findIndex(s => '#' + s.id.toLowerCase() === location.hash);
+    select(i >= 0 ? i : 0, false);
+  }).catch(() => { board.innerHTML = '<p class="note">The Shorts could not be loaded. Reload the page to try again.</p>'; });
+}
+</script>

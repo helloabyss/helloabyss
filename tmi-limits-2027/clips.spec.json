@@ -1,0 +1,5 @@
+[
+ {"name": "IRS-LIMIT", "url": "https://www.irs.gov/node/167581", "focus": "$25,500", "highlight": "$25,500", "move": "push", "dur": 4.5},
+ {"name": "IRS-IRA", "url": "https://www.irs.gov/node/167581", "focus": "$7,500", "highlight": "$7,500", "move": "scroll", "dur": 4.0},
+ {"name": "HAS-14", "url": "https://finance.yahoo.com/markets/options/articles/only-14-workers-max-401-193500188.html", "focus": "14%", "highlight": "14%", "move": "push", "dur": 4.0}
+]

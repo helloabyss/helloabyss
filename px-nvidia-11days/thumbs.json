@@ -1,0 +1,11 @@
+{"variants": [
+ {"name": "thumb-A", "style": "mission", "bg": "plates/MARKET.webm", "bg_t": 3.0, "bright": 0.7, "top": 330,
+  "lines": [{"t": "NVIDIA", "size": 130, "color": "white"},
+            {"t": "−14%", "size": 330, "color": "mred", "gap": 0},
+            {"t": "+31%", "size": 330, "color": "gold", "gap": 10},
+            {"t": "IN 11 DAYS", "size": 110, "color": "white"}]},
+ {"name": "thumb-B", "style": "mission", "bg": "plates/ROOM.webm", "bg_t": 2.0, "bright": 0.75, "top": 360,
+  "lines": [{"t": "NVIDIA CEO", "size": 140, "color": "white"},
+            {"t": "OUT.", "size": 330, "color": "mred", "gap": 0},
+            {"t": "BACK.", "size": 330, "color": "gold"}]}
+]}

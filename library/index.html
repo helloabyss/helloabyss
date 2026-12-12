@@ -1,0 +1,135 @@
+<title>Upload Shelf</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a shelf of finished shorts. Each row = the phone-sized player on the
+   left, everything needed to upload it (title, description, tags, pin) on the right. */
+:root{
+  /* The channels' warm-dark look, chosen by the owner 2026-10-26. One deliberate dark theme. */
+  --bg:#17110f; --panel:#221917; --raise:#2c211e; --line:#3d2e29;
+  --fg:#f3ebe2; --muted:#b5a59a; --amber:#e8a33a; --ok:#8fc58a;
+  --display:'Space Grotesk',system-ui,sans-serif;
+  --body:'Inter',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px}
+h1{font:700 clamp(28px,5vw,40px)/1.05 var(--display);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:6px 0 0;max-width:60ch}
+.count{font:500 12px var(--mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 12px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);
+  background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{color:var(--bg);background:var(--amber);border-color:var(--amber)}
+.chip:focus-visible,.copy:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.video{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;
+  padding-top:28px;border-top:1px solid var(--line)}
+.player{width:100%;max-width:300px;aspect-ratio:9/16;border-radius:14px;overflow:hidden;
+  background:#000;border:1px solid var(--line)}
+.player video{width:100%;height:100%;display:block;object-fit:cover;background:#000}
+.meta{min-width:0;display:flex;flex-direction:column;gap:18px}
+.line1{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{font:600 11px var(--body);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--amber);border:1px solid var(--amber);border-radius:4px;padding:2px 7px}
+.pill{font:500 12px var(--mono);color:var(--muted);background:var(--raise);border-radius:4px;padding:3px 8px;
+  font-variant-numeric:tabular-nums}
+.pill.ok{color:var(--ok)}
+h2{font:700 clamp(20px,3vw,26px)/1.2 var(--display);margin:0;text-wrap:balance}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fhead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.label{font:600 11px var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.copy{font:600 12px var(--body);color:var(--fg);background:var(--raise);border:1px solid var(--line);
+  border-radius:6px;padding:5px 10px;cursor:pointer;white-space:nowrap}
+.copy.done{color:var(--bg);background:var(--ok);border-color:var(--ok)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;
+  font:13px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:0;min-width:0}
+.box.long{max-height:260px;overflow:auto}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap}.thumbs figure{margin:0;display:flex;flex-direction:column;gap:4px;align-items:center}
+.thumbs img{width:96px;aspect-ratio:9/16;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.thumbs figcaption{font:500 11px var(--mono);color:var(--muted)}
+.note{color:var(--muted);font-size:13px;margin:0;max-width:65ch}
+.note b{color:var(--fg);font-weight:600}
+.empty{color:var(--muted);padding:40px 0;border-top:1px solid var(--line)}
+@media (max-width:700px){
+  .video{grid-template-columns:minmax(0,1fr)}
+  .player{max-width:340px;margin:0 auto}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Upload Shelf</h1>
+      <p class="sub">Finished shorts, ready to post. Watch each one with sound first. Every field copies in one tap.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
+      <span class="count" id="count"></span>
+      <div class="filters" id="filters" role="group" aria-label="Filter by channel"></div>
+    </div>
+  </header>
+  <main id="list"></main>
+</div>
+
+<script>
+const VIDEOS = [{"slug": "px-nvidia-11days", "channel": "PARADOCS10X", "tag": "PX", "date": "2026-11-30", "dur": "0:56", "gate": "all pass incl. E1-E3 (V11 waived)", "thumbs": ["A", "B"], "stale": "POST BEFORE Thu 3 Dec, 10:00 ET (the Senate hearing). Documentary format. Finance card on frame + full disclaimer in description.", "title": "Nvidia Lost Its CEO, Then Got Him Back. Thursday He Faces the Senate.", "desc": "November 20: Nvidia falls 14% in a single day and the Nasdaq has its worst week since March 2020.\nThe company powering the AI boom has no CEO.\n\nEight days earlier, Jensen Huang resigned, after reports of an affair with a former executive at a\nchip buyer now under U.S. investigation. Then Reuters reported the SEC was examining Nvidia's\naccounting. The SEC has not announced any findings.\n\nNovember 23: the board reinstated Huang, after President Trump assured it he had not broken national\nsecurity laws. Nvidia rose 31%, its best day since 2003. Even so, the stock is still below its\npre-scandal level.\n\nThursday, December 3, 10 a.m. ET: Huang testifies before the Senate Banking Committee on export\ncontrols and whether Nvidia chips reached China.\n\nSources:\nReuters via Investing.com, Nvidia CEO Jensen Huang resigns (Nov 12): https://ca.investing.com/news/stock-market-news/nvidia-ceo-jensen-huang-resigns-in-big-blow-to-ai-boom-4953725\nNvidia newsroom, CEO transition: https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition\nCNBC, What is Megaspeed? (Nov 9): https://www.cnbc.com/2026/11/09/megaspeed-nvidia-jensen-huang-alice-huang.html\nNBC News, Megaspeed pledges to cooperate with U.S. investigation: https://www.nbcnews.com/tech/tech-news/megaspeed-statement-nvidia-jensen-huang-alice-us-exports-chips-china-rcna608939\nReuters via Korea Times, Nvidia's accounting is focus of SEC investigation: https://www.koreatimes.co.kr/world/20261121/nvidias-accounting-is-focus-of-us-sec-investigation-sources-say\nReuters via Gulf Business, Nasdaq's worst week since 2020: https://gulfbusiness.com/en/2026/news/ai-stock-rout-sends-nasdaq-tumbling-10-in-a-week-nvidia-plunges-23/\nNvidia newsroom, board reinstates Jensen Huang: https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director\nCNBC, Trump and the reinstatement (Nov 23): https://www.cnbc.com/2026/11/23/trump-nvidia-jensen-huang.html\nCNN, Nvidia shares soar more than 30% (Nov 23): https://www.cnn.com/2026/11/23/markets/us-stocks-rebound-intl\nCBC (Reuters), shares still below pre-scandal levels: https://www.cbc.ca/news/business/livestory/nvidia-jensen-huang-reinstated-spy-scandal-9.7432391\nTechCrunch, Huang scheduled to testify in the Senate: https://techcrunch.com/2026/11/23/jensen-huang-scheduled-to-testify-next-week-in-senate-following-reinstatement-as-nvidia-ceo/\n\nAll statements about named people and companies are drawn from the public record, with sources linked above.\n\nDisclaimer: The information provided in this video and on this channel (collectively, the “Content”) is for informational, educational, and entertainment purposes only and does not constitute investment, financial, legal, or tax advice, nor a recommendation to buy, sell, or hold any security or investment strategy. Investing involves risk and you must do your own research. Nothing in the Content should be interpreted as creating a fiduciary relationship, financial advisory relationship, or client relationship of any kind. The host, the channel, and all affiliated entities expressly disclaim any and all liability for any direct or consequential loss or damage arising directly or indirectly from the use of, reliance upon, or interpretation of the Content. By viewing or interacting with the Content, you acknowledge and agree to these terms and release the host and all related parties from any and all claims related to your reliance on the information provided.\n\nDrop a comment.\nIs the AI trade built on a person?", "tags": "#Nvidia #JensenHuang #AIStocks #Nasdaq #Documentary #Shorts", "pin": "Is the AI trade built on a person? The bull case says Nvidia's business never changed, only its CEO's\nstatus did. The bear case says that if one man's return is worth a 31% day, the price is pricing him,\nnot the chips. Thursday's hearing tests the first. Which side are you on?"}, {"slug": "px-tokens-v2", "channel": "PARADOCS10X", "tag": "PX", "date": "2026-11-30", "dur": "0:46", "gate": "all pass incl. E1-E3 (V11 waived)", "thumbs": ["A", "B"], "stale": "Re-cut of px-tokens with score, sound design and live mechanisms. Post ONE of the two. Check the HeyGen music licence before monetising.", "title": "AI Passed the Bar Exam. It Still Can't Count the R's in Strawberry.", "desc": "GPT-4 scored 297 out of 400 on the bar exam. Ask a chatbot how many R's are in \"strawberry,\" though, and\nit has famously answered two. One test in December 2025 caught GPT-5.2 still saying two.\n\nWhy: ChatGPT doesn't read words or letters. It reads tokens, chunks of text. OpenAI's rule of thumb is that\none token is about four characters, and 100 tokens is roughly 75 words. \"Strawberry\" can be just a couple of\nchunks to the model, like \"straw\" + \"berry,\" so it never sees the letters inside them.\n\nWhy build it that way: chunks are fast. Fewer pieces means less compute, and context limits and developer\nbills are counted in tokens. Fast, but blind to spelling.\n\nQuick fix: ask it to spell the word out, letter by letter, then count.\n\nSources:\nOpenAI, What are tokens: https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them\nTechCrunch, Why AI can't spell strawberry (2024): https://techcrunch.com/2024/08/27/why-ai-cant-spell-strawberry/\nDataconomy, GPT-5.2 still counts two R's (Dec 2025): https://dataconomy.com/2025/12/15/gpt-5-2-still-counts-two-rs-in-strawberry\nIllinois Tech, GPT-4 passes the bar exam: https://www.iit.edu/news/gpt-4-passes-bar-exam\n\nDrop a comment.\nFlaw or feature: should AI read letters or tokens?", "tags": "#ChatGPT #AI #shorts", "pin": "Flaw or feature? Tokens make AI fast and cheap, and they're also why it can't spell \"strawberry.\" Would you trade speed for letter-level accuracy? Drop a comment."}, {"slug": "px-tokens", "channel": "PARADOCS10X", "tag": "PX", "date": "2026-11-29", "dur": "0:46", "gate": "26/26 (V11 waived)", "thumbs": ["A", "B"], "stale": "Re-check the strawberry claim against current models before reposting.", "title": "AI Passed the Bar Exam. It Still Can't Count the R's in Strawberry.", "desc": "GPT-4 scored 297 out of 400 on the bar exam. Ask a chatbot how many R's are in \"strawberry,\" though, and\nit has famously answered two. One test in December 2025 caught GPT-5.2 still saying two.\n\nWhy: ChatGPT doesn't read words or letters. It reads tokens, chunks of text. OpenAI's rule of thumb is that\none token is about four characters, and 100 tokens is roughly 75 words. \"Strawberry\" can be just a couple of\nchunks to the model, like \"straw\" + \"berry,\" so it never sees the letters inside them.\n\nWhy build it that way: chunks are fast. Fewer pieces means less compute, and context limits and developer\nbills are counted in tokens. Fast, but blind to spelling.\n\nQuick fix: ask it to spell the word out, letter by letter, then count.\n\nSources:\nOpenAI, What are tokens: https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them\nTechCrunch, Why AI can't spell strawberry (2024): https://techcrunch.com/2024/08/27/why-ai-cant-spell-strawberry/\nDataconomy, GPT-5.2 still counts two R's (Dec 2025): https://dataconomy.com/2025/12/15/gpt-5-2-still-counts-two-rs-in-strawberry\nIllinois Tech, GPT-4 passes the bar exam: https://www.iit.edu/news/gpt-4-passes-bar-exam\n\nDrop a comment.\nFlaw or feature: should AI read letters or tokens?", "tags": "#ChatGPT #AI #shorts", "pin": "Flaw or feature? Tokens make AI fast and cheap, and they're also why it can't spell \"strawberry.\" Would you trade speed for letter-level accuracy? Drop a comment."}, {"slug": "tmi-4pct", "channel": "The Meticulous Investor", "tag": "TMI", "date": "2026-11-29", "dur": "0:33", "gate": "26/26", "thumbs": ["A", "B"], "stale": "Morningstar updates its rate each December: re-check for the 2027 figure.", "title": "The 4% Rule's Inventor Now Says 4.7%. Morningstar Says 3.9%.", "desc": "Bill Bengen, who created the 4% rule, raised his baseline safe withdrawal rate to 4.7% in his\n2025 book \"A Richer Retirement\". On a $1 million portfolio that is about $47,000 in year one.\n\nMorningstar's 2026 research puts the safe starting rate at 3.9%: about $39,000 a year. Same million\ndollars, an $8,000 gap.\n\nWhy they differ: they answer different questions.\n  Bengen 4.7%       worst historical case, diversified portfolio, tax-free account assumed\n  Morningstar 3.9%  90% chance of lasting 30 years, 30-50% in stocks\n\nSo before you pick a withdrawal number, check your own mix and how flexible your spending is.\n\nFigures are corroborated secondary reporting (Advisor Perspectives, Money.com, Bankrate, Morningstar,\nKiplinger).\n\nDrop a comment.\nWhich number would you plan with: 4.7% or 3.9%?\n\nAll statements about named people and companies are drawn from the public record, with sources linked above.\n\nDisclaimer: The information provided in this video and on this channel (collectively, the “Content”) is for informational, educational, and entertainment purposes only and does not constitute investment, financial, legal, or tax advice, nor a recommendation to buy, sell, or hold any security or investment strategy. Investing involves risk and you must do your own research. Nothing in the Content should be interpreted as creating a fiduciary relationship, financial advisory relationship, or client relationship of any kind. The host, the channel, and all affiliated entities expressly disclaim any and all liability for any direct or consequential loss or damage arising directly or indirectly from the use of, reliance upon, or interpretation of the Content. By viewing or interacting with the Content, you acknowledge and agree to these terms and release the host and all related parties from any and all claims related to your reliance on the information provided.", "tags": "#retirement #4percentrule #shorts", "pin": "The strongest objection: \"4.7% is just optimism.\" Bengen calls it a worst case, but it assumes a diversified, tax-free portfolio. In a taxable account the sustainable rate is lower."}, {"slug": "tmi-networth", "channel": "The Meticulous Investor", "tag": "TMI", "date": "2026-11-29", "dur": "0:33", "gate": "26/26", "thumbs": ["A", "B"], "stale": "Valid until the next Survey of Consumer Finances (~late 2029).", "title": "Average Net Worth Is $1.24 Million. The Typical Family Has $215,900.", "desc": "The Federal Reserve's 2025 Survey of Consumer Finances (released October 2026) puts the AVERAGE\nAmerican family's net worth at $1.24 million. The MEDIAN, the family in the middle, is $215,900.\n\nSame survey, same year: the average is about 5.7 times the median, because a small number of very\nwealthy families pull the average up. The median barely moves when they get richer.\n\n  Mean (average) net worth, 2025    $1,240,000  (+7% since 2022, inflation-adjusted)\n  Median net worth, 2025            $215,900    (+2% since 2022)\n  Bottom quarter's median           $3,800 (2022) -> $1,700 (2025)\n\nSo when you compare yourself, use the median, not the average.\n\nFigures are corroborated secondary reporting of the Fed's release (AP, ICBA, MoneyTalksNews). The\nFed's own pages were not reachable at the time of writing.\n\nDrop a comment.\nDid the average surprise you, or the median?\n\nDisclaimer: The information provided in this video and on this channel (collectively, the “Content”) is for informational, educational, and entertainment purposes only and does not constitute investment, financial, legal, or tax advice, nor a recommendation to buy, sell, or hold any security or investment strategy. Investing involves risk and you must do your own research. Nothing in the Content should be interpreted as creating a fiduciary relationship, financial advisory relationship, or client relationship of any kind. The host, the channel, and all affiliated entities expressly disclaim any and all liability for any direct or consequential loss or damage arising directly or indirectly from the use of, reliance upon, or interpretation of the Content. By viewing or interacting with the Content, you acknowledge and agree to these terms and release the host and all related parties from any and all claims related to your reliance on the information provided.", "tags": "#networth #personalfinance #shorts", "pin": "The strongest objection: \"the median rose too, so most families are fine.\" Partly true: the median is up 2% after inflation. The squeeze is at the bottom quarter, whose median fell from $3,800 to $1,700."}, {"slug": "tmi-limits-2027", "channel": "The Meticulous Investor", "tag": "TMI", "date": "2026-11-29", "dur": "0:36", "gate": "26/26", "thumbs": ["A"], "stale": "Valid for the 2027 tax year. Re-check when the 2028 limits land (~12 Nov 2027).", "title": "401(k) Limit Up $1,000 for 2027. The IRA Limit Didn't Move.", "desc": "The 401(k) employee limit rises to $25,500 for 2027, up $1,000. The IRA limit\nstays at $7,500, the same as 2026.\n\nWhy one moved and the other didn't: both limits rise only in $500 steps, rounded\ndown. On a 401(k), one step is about 2% of the limit. On an IRA it's about 6.7%,\nso inflation has to do three times the work before the IRA moves.\n\n  2027 limits (IRS Notice 2026-66, announced 12 Nov 2026)\n  401(k) / 403(b) / most 457 / TSP   $25,500   (2026: $24,500)\n  Catch-up, age 50+                   $8,500    (2026: $8,000)\n  Catch-up, ages 60-63                $11,750   (2026: $11,250)\n  IRA                                 $7,500    (unchanged)\n  IRA catch-up, age 50+               $1,100    (unchanged)\n\nThe catch: Vanguard's How America Saves 2026 found only 14% of participants in\nits plans hit the statutory maximum in 2025. For most savers, the ceiling isn't\nwhat limits them. If your plan has an employer match, that's the number worth\nknowing first.\n\nFigures are corroborated secondary reporting (PSCA, PlanSponsor, Journal of\nAccountancy, 401k Specialist, Ascensus) citing IRS Notice 2026-66. The IRS's own\npages were not reachable at the time of writing, so nothing here is checked\nagainst the primary release. These limits apply to the 2027 tax year.\n\nDrop a comment.\nDid you hit last year's limit, or is the match the number you watch?\n\nDisclaimer: The information provided in this video and on this channel (collectively, the “Content”) is for informational, educational, and entertainment purposes only and does not constitute investment, financial, legal, or tax advice, nor a recommendation to buy, sell, or hold any security or investment strategy. Investing involves risk and you must do your own research. Nothing in the Content should be interpreted as creating a fiduciary relationship, financial advisory relationship, or client relationship of any kind. The host, the channel, and all affiliated entities expressly disclaim any and all liability for any direct or consequential loss or damage arising directly or indirectly from the use of, reliance upon, or interpretation of the Content. By viewing or interacting with the Content, you acknowledge and agree to these terms and release the host and all related parties from any and all claims related to your reliance on the information provided.", "tags": "#401k #retirement #shorts", "pin": "The strongest objection: \"6.7% vs 2% is the wrong way to explain it, because the\nlimits are indexed from a base year, not year on year.\" Fair. The rounding rule is\nthe real mechanism; the percentages just show why a $500 step takes longer to\nreach on a smaller limit."}];
+const list = document.getElementById('list');
+const filters = document.getElementById('filters');
+let current = 'ALL';
+try { current = localStorage.getItem('shelf-filter') || 'ALL'; } catch (e) {}
+
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function field(label, text, id, long){
+  if (!text) return '';
+  return `<div class="field"><div class="fhead"><span class="label">${label}</span>
+    <button class="copy" type="button" data-copy="${id}">Copy</button></div>
+    <pre class="box${long ? ' long' : ''}" id="${id}">${esc(text)}</pre></div>`;
+}
+
+function render(){
+  const tags = [...new Set(VIDEOS.map(v => v.tag))];
+  if (!tags.includes(current) && current !== 'ALL') current = 'ALL';
+  filters.innerHTML = tags.length > 1 ? ['ALL', ...tags].map(t =>
+    `<button class="chip" type="button" data-f="${t}" aria-pressed="${t === current}">${t === 'ALL' ? 'All' : t}</button>`).join('') : '';
+  const shown = VIDEOS.filter(v => current === 'ALL' || v.tag === current);
+  document.getElementById('count').textContent = shown.length + (shown.length === 1 ? ' video' : ' videos');
+  if (!shown.length) { list.innerHTML = '<p class="empty">No videos on the shelf yet.</p>'; return; }
+  list.innerHTML = shown.map(v => `
+    <article class="video" id="${v.slug}">
+      <div class="player"><video controls playsinline preload="metadata"
+        poster="thumbs/${v.slug}.jpg" src="videos/${v.slug}.mp4"></video></div>
+      <div class="meta">
+        <div class="line1"><span class="tag">${esc(v.channel)}</span>
+          <span class="pill">${esc(v.date)}</span><span class="pill">${esc(v.dur)}</span>
+          <span class="pill ok">Gate ${esc(v.gate)}</span></div>
+        <h2>${esc(v.title)}</h2>
+        ${(v.thumbs||[]).length ? `<div class="field"><span class="label">Thumbnails</span><div class="thumbs">${v.thumbs.map(t => `<figure><img src="thumbs/${v.slug}-${t}.jpg" alt="Thumbnail ${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join('')}</div></div>` : ''}
+        ${field('Title', v.title, v.slug + '-t')}
+        ${field('Description', v.desc, v.slug + '-d', true)}
+        ${field('Hashtags', v.tags, v.slug + '-h')}
+        ${field('Pinned comment', v.pin, v.slug + '-p')}
+        <p class="note"><b>Before posting:</b> watch it once with sound. ${esc(v.stale || '')}</p>
+      </div>
+    </article>`).join('');
+}
+
+document.addEventListener('click', async e => {
+  const f = e.target.closest('[data-f]');
+  if (f) { current = f.dataset.f; try { localStorage.setItem('shelf-filter', current); } catch (err) {} render(); return; }
+  const b = e.target.closest('[data-copy]');
+  if (!b) return;
+  const el = document.getElementById(b.dataset.copy);
+  try { await navigator.clipboard.writeText(el.textContent); b.textContent = 'Copied'; }
+  catch (err) { const r = document.createRange(); r.selectNodeContents(el);
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected'; }
+  b.classList.add('done');
+  setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1600);
+});
+render();
+</script>
