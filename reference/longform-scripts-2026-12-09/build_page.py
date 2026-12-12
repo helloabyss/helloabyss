@@ -12,8 +12,14 @@ META = [('px-a', 'PX-A-move-37.md', 'PARADOCS10X', 'Move 37'),
         ('tmi-f', 'TMI-F-minimum-payment-trap.md', 'The Meticulous Investor', 'The minimum payment trap'),
         ('tmi-g', 'TMI-G-social-security.md', 'The Meticulous Investor', 'Is Social Security running out?')]
 def ts(s): m, x = s.split(':'); return int(m) * 60 + int(x)
+# Optional: --only key1,key2 publishes just those scripts (e.g. the batch being sent to the build team).
+ONLY = None
+if '--only' in sys.argv:
+    ONLY = set(sys.argv[sys.argv.index('--only') + 1].split(','))
 out = []
 for key, fn, chan, short in META:
+    if ONLY and key not in ONLY:
+        continue
     md = open(os.path.join(D, fn)).read()
     head, rest = md.split('## SCRIPT', 1)
     body, facts = rest.split('## FACT TABLE', 1)

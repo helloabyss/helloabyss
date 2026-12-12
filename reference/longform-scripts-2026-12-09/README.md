@@ -59,3 +59,9 @@ chapter's word position, so they should land within a few seconds. Re-time them 
 - vidIQ credits were exhausted (1 left, resets 2027-01-03), so the keyword volumes for these four are marked "not
   measured" where they weren't already measured this week. Measure after the reset and re-rank the A/B/C titles.
 - TMI-F rate (22.36%) and TMI-G Trustees figures are dated: refresh the APR at build; the Trustees update each year (~June).
+
+## Published binder = the current build batch only (2026-12-12)
+The binder page now shows only the batch being sent to the build team: PX-C, PX-D, TMI-F, TMI-G. All other
+scripts stay in this folder. To publish a different set:
+`python3 reference/longform-scripts-2026-12-09/build_page.py reference/longform-scripts-2026-12-09/scripts.json --only px-c,px-d`
+(omit `--only` for all eleven), then republish index.html with scripts.json.
