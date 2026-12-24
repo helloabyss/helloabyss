@@ -22,7 +22,7 @@ Jason beside the impounded blue sports car (3:32:00), red stamp "IMPOUNDED", lin
 | 3 | "Moses won't buy vehicles with trackers" | 0:22:40 | High (on screen) |
 | 4 | "Crime reported" pops up when a robbery is witnessed | 0:48:40, 3:09:30, 3:20:00 | High (on screen) |
 | 5 | "Your stashed bags were lost as you didn't successfully escape the cops after the robbery" | 1:15:40, 1:32:00 | High (on screen) |
-| 6 | Map shows an area where "The cops are actively looking for you… Appearance known" | 2:14:00 | Medium: frame not fully legible at our resolution, **check** wording |
+| 6 | Map shows an area where "The cops are actively looking for you in this area. Appearance known" | 2:14:00 | High (on screen) |
 | 7 | "Jason's Sandking XT impounded" | 2:42:00 | High (on screen) |
 | 8 | "Jason's vehicle was recognized by the cops and impounded. Check the map to locate it." | 3:32:00 | High (on screen) |
 | 9 | Pay 'n' Spray: "Garage offering repairs and resprays to lower recognition. They also buy and register vehicles with standard trackers"; sell value $700, registration fee $2,650 | 3:06:00 | High (on screen) |
@@ -61,7 +61,7 @@ So I went back. Same store, daytime, cracked the safe, got the necklace. And los
 After the bank job the chase went everywhere. The truck ended up on its roof, so we left in the sheriff's own SUV. It worked in the moment. But every car you're seen in becomes evidence.
 
 **[3:10]** *Shot: 2:42:00 Sandking impounded, then 3:32:00 recognised and impounded.*
-First the Sandking got impounded while we were hiding. Then, hours later, the cops spotted our sports car parked on a street and took that too. The message says it plainly: recognised by the cops.
+First the Sandking got impounded while we were hiding. Then, later that night, the cops spotted our sports car parked on a street and took that too. The message says it plainly: recognised by the cops.
 
 **[3:40 Part 4: How to clean a car]** *Shot: 0:21:30–0:23:30 Moses's garage, repair and respray menus, colour cycle.*
 The fix is a respray. At Moses's garage the menu literally says it: change the vehicle colour to reduce recognition. For this car, a hundred dollars. Repairs were a hundred and eighty-five.
