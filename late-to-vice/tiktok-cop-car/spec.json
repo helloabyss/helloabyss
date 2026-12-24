@@ -1,0 +1,90 @@
+{
+ "slug": "cop-car",
+ "focus_x": 960,
+ "grade": "null",
+ "segments": [
+  [
+   0.0,
+   4.45,
+   1,
+   1
+  ],
+  [
+   4.5,
+   18.45,
+   1.3,
+   1
+  ],
+  [
+   18.5,
+   21.45,
+   1,
+   1
+  ],
+  [
+   21.5,
+   29.45,
+   1.2,
+   1
+  ],
+  [
+   29.5,
+   37.45,
+   1,
+   1
+  ],
+  [
+   37.5,
+   51.45,
+   1.4,
+   1
+  ]
+ ],
+ "caps": [
+  {
+   "a": 0,
+   "b": 4.45,
+   "pos": "top",
+   "size": "huge",
+   "kick": "GTA 6 \u00b7 Chapter 3",
+   "text": "Escaped in <span class=\"c\">their</span> car",
+   "fx": "slam"
+  },
+  {
+   "a": 4.45,
+   "b": 11,
+   "pos": "top",
+   "kick": "40 seconds earlier",
+   "text": "Bank job. Cops <span class=\"r\">everywhere</span>"
+  },
+  {
+   "a": 11,
+   "b": 18.13,
+   "pos": "top",
+   "text": "Truck: <span class=\"r\">upside down</span>"
+  },
+  {
+   "a": 18.13,
+   "b": 24.76,
+   "pos": "top",
+   "text": "Out of options\u2026"
+  },
+  {
+   "a": 24.76,
+   "b": 32.71,
+   "pos": "top",
+   "text": "\u2026so take the <span class=\"c\">sheriff's</span> SUV"
+  },
+  {
+   "a": 32.71,
+   "b": 41,
+   "pos": "top",
+   "text": "Lights on. <span class=\"g\">Blend right in.</span>"
+  }
+ ],
+ "end": {
+  "a": 41,
+  "h": "Clean escape?<br><span>1 to 10</span>",
+  "k": "Late to Vice"
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "slug": "impounded",
+ "focus_x": 960,
+ "grade": "null",
+ "segments": [
+  [
+   0.0,
+   6.45,
+   1,
+   1
+  ],
+  [
+   6.5,
+   9.95,
+   1,
+   1
+  ],
+  [
+   10.0,
+   17.95,
+   1.6,
+   1
+  ],
+  [
+   18.0,
+   21.45,
+   1,
+   1
+  ],
+  [
+   21.5,
+   29.95,
+   1,
+   1
+  ],
+  [
+   30.0,
+   35.95,
+   1,
+   1
+  ],
+  [
+   36.0,
+   41.45,
+   1,
+   1
+  ]
+ ],
+ "caps": [
+  {
+   "a": 0,
+   "b": 6.45,
+   "pos": "low",
+   "kick": "GTA 6 \u00b7 no spoilers",
+   "text": "The cops <span class=\"r\">remembered</span> my car"
+  },
+  {
+   "a": 6.45,
+   "b": 9.9,
+   "pos": "low",
+   "text": "Impounded. <span class=\"r\">Twice</span> in one night.",
+   "sub": "not crashed. recognised."
+  },
+  {
+   "a": 9.9,
+   "b": 14.87,
+   "pos": "low",
+   "kick": "Fix 1",
+   "text": "Pay 'n' Spray lowers <span class=\"g\">recognition</span>"
+  },
+  {
+   "a": 14.87,
+   "b": 18.32,
+   "pos": "low",
+   "kick": "Fix 1",
+   "text": "Respray = <span class=\"c\">new colour</span>"
+  },
+  {
+   "a": 18.32,
+   "b": 26.77,
+   "pos": "top",
+   "kick": "Fix 1",
+   "text": "<span class=\"g\">$100</span> at Moses's garage",
+   "sub": "pick any colour"
+  },
+  {
+   "a": 26.77,
+   "b": 32.72,
+   "pos": "low",
+   "kick": "Watch out",
+   "text": "Moses won't buy cars <span class=\"r\">with trackers</span>"
+  },
+  {
+   "a": 32.72,
+   "b": 36.5,
+   "pos": "low",
+   "kick": "Fix 2",
+   "text": "Park it at your <span class=\"g\">safehouse</span>",
+   "sub": "saves it for now"
+  }
+ ],
+ "end": {
+  "a": 36.5,
+  "h": "Did you know?<br><span>yes / no</span>",
+  "k": "Late to Vice"
+ }
+}
