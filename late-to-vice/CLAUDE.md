@@ -76,6 +76,8 @@ description, YouTube tags, pinned comment). The chat copy is what the owner past
   framed panels. Reference: `tiktok-mud-racing/`. `tools/clipkit.py` builds it by default (`"layout": "full"` in
   `spec.json`; the old explainer layout only if the owner asks). `tools/make_thumb.py` builds a full-image cover
   with light neutral shading.
+- **Smaller captions** (owner, Dec 2026): caption text 68px, "huge" hooks 104px, kicker 28px, sub-line 36px
+  (set in `tools/clip_template_full.html`). Don't go back up to the old 92/150px.
 - **Nothing too dark** (owner, Dec 2026). Grade gameplay up (`clipkit.DEFAULT_GRADE`, gamma ~1.55 for
   night footage) and keep the blurred fill bright.
 - Keep text out of TikTok's UI: padding 200px top / 150px right / 330px bottom.
