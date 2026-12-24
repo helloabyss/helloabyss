@@ -1,7 +1,7 @@
 # Posting package: GTA 6 Chapter 3, One Night of Crime (no commentary supercut)
 
-**Files:** `late-to-vice-ch3-crime-night.mp4` (1920×1080, delivered by Drive link, too big for the repo) · `thumbnail.jpg` (1280×720)
-**Length:** see chapters · game audio levelled to -16 LUFS · graded brighter for night scenes
+**Files:** `late-to-vice-ch3-crime-night.mp4` (1920×1080, 2.2 GB, too big for the repo) · `thumbnail.jpg` (1280×720)
+**Length:** 54:24 · game audio levelled to -16 LUFS · graded brighter for night scenes
 **Source:** Twitch VOD 2967434555 (3h42m). Cut down by removing the long drives, map and weapon menus, idle time and the bloodiest moments.
 **Spoilers:** contains Chapter 3 open-world robberies and side activities. Label it `[SPOILERS]` per the long-form plan only if you think any of it counts as story; none of the main-mission cutscenes are in it.
 
@@ -15,7 +15,18 @@ GTA 6 Chapter 3: One Night of Crime in Vice City (Robberies, Bank Job, Police Ch
 One night in GTA 6 Chapter 3 with Jason and Lucia: a store robbery, the same jewelry store twice, a bank job, a police chase that ends in the sheriff's SUV, and two impounded cars. Long drives and menus cut out.
 
 Chapters:
-__CHAPTERS__
+0:00 Moses's garage: repair and respray
+2:00 Night robbery and escape
+9:10 Jewelry store, attempt 1
+13:10 Bikers, a fight and a bad bike ride
+20:31 Jewelry store, attempt 2
+25:01 Sticky bombs at the bar
+30:01 Selling at the garage
+31:02 The bank job and the big chase
+45:53 Cashing the stash
+46:53 Street fight
+50:23 Impounded
+51:23 Back to the safehouse
 
 What this night taught me: lose the cops or lose your stashed bags, and the cops remember your car (respray it).
 Late to Vice: late to the game, early to the chaos.
