@@ -1,5 +1,7 @@
 # Stealth bank heist: cheat sheet (Chapter 3)
 
+Picture version (stills for every step): https://claude.ai/artifact/YVM6tdKBbGpr46noDXTyTx · source `index.html`, stills in `shots/`
+
 **Save manually before you start.** There's no mission replay.
 Things marked (check) come from only one guide, or the guides disagree, so confirm them in your game.
 
