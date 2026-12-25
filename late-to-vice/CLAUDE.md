@@ -22,6 +22,12 @@ When delivering: send the MP4, `thumbnail.jpg` and `POST.md` with SendUserFile, 
 paste-ins in the chat reply as copy-ready code blocks** (TikTok caption, YouTube title, YouTube
 description, YouTube tags, pinned comment). The chat copy is what the owner pastes from.
 
+**No exceptions (owner, Dec 2026):** this applies to *every* Short sent, including a fix, a re-render or a
+re-send of one already delivered. The reply always carries the full set for **both** apps, each in its own
+code block, under the headings **TikTok** (caption, pinned comment) and **YouTube Shorts** (title,
+description, tags, pinned comment). Never only the lines that changed, never "see POST.md". Before sending
+the reply, count them: 6 code blocks per Short.
+
 ### POST.md template
 
 ````markdown
