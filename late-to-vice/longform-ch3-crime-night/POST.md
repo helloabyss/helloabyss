@@ -8,11 +8,12 @@
 ## YouTube
 **Title** (under 100 chars):
 ```
-GTA 6 Chapter 3: One Night of Crime in Vice City (Robberies, Bank Job, Police Chase) No Commentary
+GTA 6 No Commentary Free Roam: Jewelry Store Robbery & Police Chase
 ```
+Search phrases (from YouTube autocomplete): gta 6 no commentary free roam · gta 6 jewelry store robbery · gta 6 police chase gameplay
 **Description:**
 ```
-One night in GTA 6 Chapter 3 with Jason and Lucia: a store robbery, the same jewelry store twice, a bank job, a police chase that ends in the sheriff's SUV, and two impounded cars. Long drives and menus cut out.
+GTA 6 no commentary free roam, one night in Chapter 3 with Jason and Lucia: a store robbery, the same jewelry store twice, a bank job, a police chase that ends in the sheriff's SUV, and two impounded cars. Long drives and menus cut out.
 
 Chapters:
 0:00 Moses's garage: repair and respray
@@ -34,7 +35,7 @@ Late to Vice: late to the game, early to the chaos.
 ```
 **Tags:**
 ```
-gta 6, gta vi, gta 6 gameplay, gta 6 no commentary, gta 6 chapter 3, gta 6 robbery, gta 6 bank robbery, gta 6 police chase, gta 6 jewelry store, gta 6 impound, jason, lucia, vice city, late to vice
+gta 6 no commentary, gta 6 no commentary free roam, gta 6 jewelry store robbery, gta 6 police chase gameplay, gta 6, gta vi, gta 6 gameplay, gta 6 chapter 3, gta 6 robbery, gta 6 bank robbery, gta 6 police chase, gta 6 jewelry store, gta 6 impound, jason, lucia, vice city, late to vice
 ```
 **Thumbnail:** `thumbnail.jpg`
 **Pinned comment:**

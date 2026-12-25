@@ -18,8 +18,9 @@ She kept getting back on. That's love. Or a lack of options.
 ## YouTube Shorts
 **Title** (under 100 chars):
 ```
-Lucia Trusted Jason to Drive… 3 Crashes Later 💀 GTA 6 #shorts
+GTA 6 Bike Crash Fails: Lucia Trusted Jason to Drive 💀 #shorts
 ```
+Search phrases (from YouTube autocomplete): gta 6 bike crash · gta 6 funny fails
 **Description:**
 ```
 Jason on the bike, Lucia on the back, and the ragdoll physics doing the rest.
@@ -29,7 +30,7 @@ Late to Vice: late to the game, early to the chaos.
 ```
 **Tags:**
 ```
-gta 6, gta vi, gta 6 funny, gta 6 fails, gta 6 ragdoll, gta 6 bike crash, gta 6 physics, lucia, jason, gta 6 clips, late to vice
+gta 6 bike crash, gta 6 funny fails, gta 6 funny moments, gta 6, gta vi, gta 6 funny, gta 6 fails, gta 6 ragdoll, gta 6 physics, lucia, jason, gta 6 clips, late to vice
 ```
 **Thumbnail:** Edit thumbnail → `thumbnail.jpg` (or post the `-cover-frame` MP4)
 **Pinned comment:**

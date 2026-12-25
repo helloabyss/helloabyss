@@ -18,8 +18,9 @@ Third time's the charm… right? 😭 What would you do differently?
 ## YouTube Shorts
 **Title** (under 100 chars):
 ```
-I Robbed the Same GTA 6 Jewelry Store Twice… and Lost Everything 💀 #shorts
+GTA 6 Jewelry Store Robbery Gone Wrong… TWICE 💀 #shorts
 ```
+Search phrases (from YouTube autocomplete): gta 6 jewelry store robbery · gta 6 funny fails
 **Description:**
 ```
 Two robberies, one store, zero profit. In GTA 6, if you don't escape the cops after a robbery, your stashed bags are gone.
@@ -29,7 +30,7 @@ Late to Vice: late to the game, early to the chaos.
 ```
 **Tags:**
 ```
-gta 6, gta vi, gta 6 robbery, gta 6 jewelry store, gta 6 heist, gta 6 wasted, gta 6 funny, gta 6 clips, gta 6 chapter 3, lucia, jason, late to vice
+gta 6 jewelry store robbery, gta 6 jewelry store, gta 6 funny fails, gta 6, gta vi, gta 6 robbery, gta 6 heist, gta 6 wasted, gta 6 funny, gta 6 clips, gta 6 chapter 3, lucia, jason, late to vice
 ```
 **Thumbnail:** Edit thumbnail → `thumbnail.jpg` (or post the `-cover-frame` MP4)
 **Pinned comment:**

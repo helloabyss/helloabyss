@@ -18,8 +18,9 @@ Would you have stayed in the truck or taken the cop car?
 ## YouTube Shorts
 **Title** (under 100 chars):
 ```
-Truck Flipped, So I Escaped in the COP CAR 🚔 GTA 6 #shorts
+GTA 6 Police Chase: I Escaped in the Cop Car 🚔 #shorts
 ```
+Search phrases (from YouTube autocomplete): gta 6 police chase · gta 6 cop car theft
 **Description:**
 ```
 Bank job, police chase, truck on its roof. Only one way out: the sheriff's SUV.
@@ -29,7 +30,7 @@ Late to Vice: late to the game, early to the chaos.
 ```
 **Tags:**
 ```
-gta 6, gta vi, gta 6 police chase, gta 6 cop car, gta 6 escape, gta 6 bank robbery, gta 6 clips, gta 6 chapter 3, jason, lucia, late to vice
+gta 6 police chase, gta 6 cop car, gta 6 cop car theft, gta 6, gta vi, gta 6 escape, gta 6 bank robbery, gta 6 clips, gta 6 chapter 3, jason, lucia, late to vice
 ```
 **Thumbnail:** Edit thumbnail → `thumbnail.jpg` (or post the `-cover-frame` MP4)
 **Pinned comment:**

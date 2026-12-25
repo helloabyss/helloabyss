@@ -66,6 +66,25 @@ description, YouTube tags, pinned comment). The chat copy is what the owner past
 - [ ] Facts flagged "check" in the guide confirmed in your game (guide videos only)
 ````
 
+## Titles are written for search (standing rule from the owner, Dec 2026)
+
+Before writing any YouTube title, run `python3 tools/yt_suggest.py "gta 6 <topic>"` (add `-x` for more) and
+build the title from what people actually type into YouTube search.
+
+- **Exact search phrase first.** Start with the autocomplete phrase that matches the video, word for word
+  ("GTA 6 Impounded Vehicle", "GTA 6 Cops Explained", "GTA 6 Jewelry Store Robbery"), then the hook after a
+  colon or dash. Never lead with the hook.
+- **Keep the phrase inside the first ~45 characters** so it survives truncation on phones; whole title under 70
+  for long-form where possible (100 max), Shorts title + ` #shorts` under 100.
+- **One main phrase per title**, plus one secondary phrase if it fits naturally. No keyword lists in the title.
+- **Use searchers' words, not ours:** "no commentary", "free roam", "explained", "how to", "funny fails",
+  "no spoilers", "chapter N". Skip in-jokes nobody searches ("One night of crime").
+- **Repeat the main phrase** in the first line of the description and as the first tag; add 2–4 more
+  autocomplete phrases to the tags.
+- Still honest and no clickbait: the title must describe what is actually in the video.
+- Record the phrases used under the title in `POST.md` ("Search phrases:") so they can be checked later
+  against YouTube Studio's search traffic.
+
 ## House style for videos
 
 - Brand: night `#150a2e`, pink `#ff3fbf`, sun `#ffb347`, cyan `#1fd6ff`; Poppins 900 italic + JetBrains Mono.

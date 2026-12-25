@@ -8,11 +8,12 @@
 ## YouTube
 **Title** (under 100 chars):
 ```
-GTA 6 Cops REMEMBER Your Car (How Recognition & Impounds Work)
+GTA 6 Cops Explained: Impounded Vehicles & Lower Recognition
 ```
+Search phrases (from YouTube autocomplete): gta 6 cops explained · gta 6 impounded vehicle · gta 6 lower recognition
 **Description:**
 ```
-GTA 6 keeps score of you. Witnesses report crimes, the cops learn your face and your car, and they'll impound a car they recognise even when it's parked. Here's everything one night of crime taught me, with no story spoilers.
+GTA 6 cops explained: the game keeps score of you. Witnesses report crimes, the cops learn your face and your car, and they'll impound a car they recognise even when it's parked. Here's everything one night of crime taught me, with no story spoilers.
 
 Chapters:
 0:00 The car the cops took
@@ -30,7 +31,7 @@ Late to Vice: late to the game, early to the chaos.
 ```
 **Tags:**
 ```
-gta 6, gta vi, gta 6 police, gta 6 recognition, gta 6 impound, gta 6 impounded car, gta 6 wanted level, gta 6 witness, gta 6 respray, gta 6 pay n spray, gta 6 tips, gta 6 guide, gta 6 no spoilers, late to vice
+gta 6 cops explained, gta 6 impounded vehicle, gta 6 lower recognition, gta 6 police recognition, gta 6, gta vi, gta 6 police, gta 6 recognition, gta 6 impound, gta 6 impounded car, gta 6 wanted level, gta 6 witness, gta 6 respray, gta 6 pay n spray, gta 6 tips, gta 6 guide, gta 6 no spoilers, late to vice
 ```
 **Thumbnail:** Edit thumbnail → `thumbnail.jpg`
 **Pinned comment:**
