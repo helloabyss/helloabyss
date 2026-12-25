@@ -1,15 +1,25 @@
-<!doctype html><html><head><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,800;1,900&family=JetBrains+Mono:wght@700&display=swap">
-<style>*{margin:0;padding:0;box-sizing:border-box}
-body{width:1280px;height:720px;overflow:hidden;position:relative;font-family:Poppins,sans-serif;background:#150a2e}
-#bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.3) 45%,rgba(0,0,0,0) 65%)}
-#t{position:absolute;left:56px;top:70px;width:720px}
-.k{font-family:"JetBrains Mono",monospace;font-size:28px;letter-spacing:.14em;color:#1fd6ff}
-h1{margin-top:10px;font-size:96px;font-weight:900;font-style:italic;line-height:1.08;color:#fff;paint-order:stroke fill;-webkit-text-stroke:12px #150a2e}
-h1 span{color:#150a2e;-webkit-text-stroke:0;background:#ffb347;padding:0 14px}
-#pill{position:absolute;left:56px;bottom:60px;font-family:"JetBrains Mono",monospace;font-size:30px;color:#150a2e;background:#ff3fbf;padding:10px 20px;border-radius:10px;border:4px solid #150a2e}
-#stk{position:absolute;right:40px;bottom:36px;width:150px;transform:rotate(8deg)}
-</style></head><body><img id="bg" src="thumb-bg.jpg"><div id="shade"></div>
-<div id="t"><div class="k">GTA 6 · CHAPTER 3 · NO COMMENTARY</div><h1>One night<br>of <span>crime</span></h1></div>
-<div id="pill">3 STORES · 1 BANK · 2 IMPOUNDS</div><img id="stk" src="../assets/sticker-e.png"></body></html>
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,800;0,900;1,900&family=JetBrains+Mono:wght@500;700&family=Special+Elite&display=swap"><style>* { margin:0; padding:0; box-sizing:border-box; }
+:root { --night:#150a2e; --pink:#ff3fbf; --sun:#ffb347; --cyan:#1fd6ff; --red:#ff4d6d; }
+body { width:1280px; height:720px; overflow:hidden; position:relative; font-family:Poppins,sans-serif; background:#0b0716; color:#fff; }
+.kick { font-family:"JetBrains Mono",monospace; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--cyan); }
+.stroke { paint-order:stroke fill; -webkit-text-stroke:var(--sw,14px) var(--night); }
+.pill { display:inline-block; font-family:"JetBrains Mono",monospace; font-weight:700; color:var(--night); background:var(--sun); border:5px solid var(--night); border-radius:14px; padding:10px 22px; }
+#stk { position:absolute; filter:drop-shadow(0 12px 24px rgba(0,0,0,.6)); transform:rotate(8deg); }
+
+#bg { position:absolute; inset:0; background-image:url(src-main.png);background-size:cover;background-position:40% 50%;filter:brightness(.8) saturate(1.2) }
+#shade { position:absolute; inset:0; background:linear-gradient(90deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,.1) 45%, rgba(0,0,0,.25) 100%); }
+#rc { position:absolute; width:430px; right:60px;top:60px; transform:rotate(3deg);
+      background:#fbf8f1; color:#1a1424; padding:26px 28px 44px;
+      font-family:"JetBrains Mono",monospace; font-size:21px; box-shadow:0 30px 60px rgba(0,0,0,.55);
+      -webkit-mask: linear-gradient(#000 0 0) top/100% calc(100% - 22px) no-repeat,
+                    conic-gradient(from 135deg at top, #000 90deg, #0000 0) bottom/36px 22px repeat-x; }
+#rc .shop { text-align:center; font-weight:700; font-size:1.15em; letter-spacing:.12em; }
+#rc .sub { text-align:center; font-size:.7em; color:#6b6478; margin:6px 0 18px; }
+#rc .row { display:flex; justify-content:space-between; gap:20px; padding:5px 0; border-bottom:2px dashed #cfc8bb; }
+#rc .row b { font-weight:700; } #rc .row.r b { color:#d6223f; } #rc .row.g b { color:#14833b; }
+#rc .tot { display:flex; justify-content:space-between; margin-top:16px; font-weight:700; font-size:1.25em; }
+#head { position:absolute; left:50px;top:50px;width:700px; }
+#head .kick { font-size:22px; }
+#head h1 { margin-top:12px; font-size:80px; font-weight:900; font-style:italic; line-height:1.02; --sw:11px; }
+#head h1 span { color:var(--sun); }
+</style></head><body><div id="bg"></div><div id="shade"></div><div id="head"><div class="kick">GTA 6 · No commentary</div><h1 class="stroke">What one night<br>of crime <span>pays</span></h1></div><div id="rc"><div class="shop">VICE CITY · ONE NIGHT</div><div class="sub">Chapter 3 · no commentary</div><div class="row r"><span>Jewelry store, try 1</span><b>LOST</b></div><div class="row r"><span>Jewelry store, try 2</span><b>LOST</b></div><div class="row g"><span>Bank job + chase</span><b>ESCAPED</b></div><div class="row r"><span>Cars impounded</span><b>2</b></div><div class="row r"><span>Respray</span><b>-$100</b></div><div class="row g"><span>Stash sold</span><b>+$3,240</b></div><div class="tot"><span>STASH PAYOUT</span><span>+$3,240</span></div></div><img id="stk" src="../assets/sticker-e.png" style="width:120px;left:1126px;top:570px"></body></html>

@@ -1,0 +1,21 @@
+{
+ "style": "case",
+ "size": "long",
+ "img": {
+  "video": "/tmp/claude-0/s/280785235028/scratchpad/nt.ts",
+  "t": 5,
+  "grade": "day"
+ },
+ "pos": 40,
+ "img2": {
+  "video": "/tmp/claude-0/s/280785235028/scratchpad/rs.ts",
+  "t": 3,
+  "grade": "mid"
+ },
+ "pos2": 30,
+ "kicker": "GTA 6 \u00b7 Cops explained",
+ "line": "The cops <span>remember</span> your car",
+ "stamp": "IMPOUNDED",
+ "tag": "EXHIBIT A \u00b7 impounded",
+ "tag2": "THE FIX \u00b7 respray $100"
+}

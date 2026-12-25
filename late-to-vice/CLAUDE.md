@@ -119,6 +119,27 @@ build the title from what people actually type into YouTube search.
 - Record the phrases used under the title in `POST.md` ("Search phrases:") so they can be checked later
   against YouTube Studio's search traffic.
 
+## Thumbnails are the door (standing rule from the owner, Dec 2026)
+
+No default circle. Pick a style per video, for Shorts and long-form alike, and build it with
+`python3 tools/thumbkit.py <folder>` from `<folder>/thumb.json` (`"size": "long"` gives 1280×720):
+
+| Style | Use it when | Example |
+|---|---|---|
+| `pop` | One character moment: the cut-out character stands in front of one giant word | jewel-twice "TWICE" |
+| `split` | Before → after, plan A → plan B | cop-car truck / cop car |
+| `case` | Evidence, rules, explainers: pinned photos + a rubber stamp | impounded, police explainer |
+| `receipt` | Money, totals, payouts: an itemised receipt | supercut night total |
+| `spotlight` | The point is a small detail to find. The only style with the ring (`make_thumb.py`) | hidden item, Easter egg |
+
+- **Thumbnail ≠ title.** The cover adds the hook; it doesn't repeat the title. Max ~4 big words.
+- **Real frames, sharp and clean.** Give `img` as `{"video": ..., "t": ..., "grade": "night|mid|day"}`: thumbkit takes
+  the sharpest frame within ±0.6s, scales it with Lanczos + denoise + sharpen (no browser upscaling), and cuts characters
+  out with a white sticker outline, **including what they hold** (guns, bags). Check the cut-out: no stray hands or
+  HUD text, the held object in front of the word.
+- **Readable at phone size.** Shrink it to ~120px wide and look: the big word must still read.
+- **Honest.** Every number, stamp and name on the cover is a claim: frame-check it and list it in Claims to check.
+
 ## House style for videos
 
 - Brand: night `#150a2e`, pink `#ff3fbf`, sun `#ffb347`, cyan `#1fd6ff`; Poppins 900 italic + JetBrains Mono.
@@ -127,8 +148,7 @@ build the title from what people actually type into YouTube search.
   the frame: a 4:5 crop at y 285-1635 over a blurred, bright copy of itself, captions on the footage with a night
   stroke, the sticker top right, a progress bar and an end card. No purple header banner, purple background or
   framed panels. Reference: `tiktok-mud-racing/`. `tools/clipkit.py` builds it by default (`"layout": "full"` in
-  `spec.json`; the old explainer layout only if the owner asks). `tools/make_thumb.py` builds a full-image cover
-  with light neutral shading.
+  `spec.json`; the old explainer layout only if the owner asks). `tools/thumbkit.py` builds covers (see Thumbnails above); `tools/make_thumb.py` is the old ring cover.
 - **Smaller captions** (owner, Dec 2026): caption text 68px, "huge" hooks 104px, kicker 28px, sub-line 36px
   (set in `tools/clip_template_full.html`). Don't go back up to the old 92/150px.
 - **Nothing too dark** (owner, Dec 2026). Grade gameplay up (`clipkit.DEFAULT_GRADE`, gamma ~1.55 for

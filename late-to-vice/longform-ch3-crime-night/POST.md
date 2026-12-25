@@ -43,6 +43,11 @@ gta 6 no commentary, gta 6 no commentary free roam, gta 6 jewelry store robbery,
 Which was worse: losing the jewelry twice or getting the car impounded twice? 👇
 ```
 
+## Claims to check
+| Time | Claim | Frame shows |
+|---|---|---|
+| cover | Receipt: 2 jewelry tries LOST, bank job ESCAPED, 2 cars impounded, respray −$100, stash +$3,240 | Matches the stream: both jewel attempts failed, cop-car escape, two impound notices, $100 respray, stash sale +$3,240 |
+
 ## Before you post
 - [ ] Scrub it once at 2x: I cut the gore I saw (1:22, 1:28, 2:30, 2:42–2:46 in the stream) but check for anything I missed
 - [ ] Listen for in-game radio songs during drives. Licensed music gets Content ID claims; mute those stretches in YouTube Studio's editor if claimed

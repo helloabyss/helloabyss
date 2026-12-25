@@ -36,6 +36,12 @@ gta 6 impounded vehicle, gta 6 impounded car, gta 6 cops explained, gta 6 lower 
 All the text in this one is straight off my screen. Respray prices may differ by garage, so check yours.
 ```
 
+## Claims to check
+| Time | Claim | Frame shows |
+|---|---|---|
+| cover | "IMPOUNDED", "recognized by the cops" | VOD 3:32:05 on-screen text: "Jason's vehicle was recognized by the cops and impounded" |
+| cover | "respray $100" | Watkins Auto Parts respray menu, black: $100 |
+
 ## Before you post
 - [ ] Watched it once with sound
 - [ ] Cover set on both apps

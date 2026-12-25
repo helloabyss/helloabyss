@@ -38,6 +38,11 @@ gta 6 jewelry store robbery, gta 6 jewelry store, gta 6 funny fails, gta 6, gta 
 Third time's the charm… right? 😭 What would you do differently?
 ```
 
+## Claims to check
+| Time | Claim | Frame shows |
+|---|---|---|
+| cover | "I robbed this store TWICE", "Loot kept: $0" | Two attempts in the stream, both lost (VOD jewel1 + jewel2); cover still = jewel2 0:80, Lucia with shotgun |
+
 ## Before you post
 - [ ] Watched it once with sound (check for any radio song in the getaway car)
 - [ ] Cover set on both apps

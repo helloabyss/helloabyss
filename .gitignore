@@ -1,0 +1,4 @@
+
+# thumbkit intermediates (rebuilt from thumb.json)
+late-to-vice/**/src-*.png
+late-to-vice/**/*-cut.png*

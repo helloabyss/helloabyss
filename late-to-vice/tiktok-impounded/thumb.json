@@ -1,1 +1,20 @@
-{"pos": 50, "kicker": "GTA 6 \u00b7 no spoilers", "line1": "Cops remember", "line2": "your car", "stamp": "IMPOUNDED", "stampy": 1200, "ring": [-900, -900, 1], "tag": "", "tagxy": [-500, -500], "footlab": "THE FIX", "foot": "$100 respray + safehouse"}
+{
+ "style": "case",
+ "img": {
+  "video": "/tmp/claude-0/s/280785235028/scratchpad/nt.ts",
+  "t": 5,
+  "grade": "day"
+ },
+ "pos": 40,
+ "img2": {
+  "video": "/tmp/claude-0/s/280785235028/scratchpad/rs.ts",
+  "t": 3,
+  "grade": "mid"
+ },
+ "pos2": 30,
+ "kicker": "GTA 6 \u00b7 Impounded vehicle",
+ "line": "The cops <span>remembered</span><br>my car",
+ "stamp": "IMPOUNDED",
+ "tag": "EXHIBIT A \u00b7 impounded",
+ "tag2": "THE FIX \u00b7 respray $100"
+}

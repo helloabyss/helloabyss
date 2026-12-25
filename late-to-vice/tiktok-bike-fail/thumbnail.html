@@ -1,26 +1,20 @@
-<!doctype html><html><head><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,800;1,900&family=JetBrains+Mono:wght@700&display=swap">
-<style>
-* { margin:0; padding:0; box-sizing:border-box; }
-body { width:1080px; height:1920px; overflow:hidden; position:relative; font-family:"Poppins",sans-serif; background:#150a2e; }
-#bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:36% 50%; }
-#shade { position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,.18) 26%, rgba(0,0,0,0) 40%, rgba(0,0,0,0) 68%, rgba(0,0,0,.55) 90%); }
-#top { position:absolute; left:70px; right:70px; top:262px; }
-.kick { font-family:"JetBrains Mono",monospace; font-size:34px; letter-spacing:.14em; color:#1fd6ff; text-transform:uppercase; }
-h1 { margin-top:14px; font-size:112px; font-weight:900; font-style:italic; line-height:1.16; color:#fff; paint-order:stroke fill; -webkit-text-stroke:14px #150a2e; text-shadow:0 10px 30px rgba(0,0,0,.55); }
-h1 span { color:#150a2e; -webkit-text-stroke:0; background:#ffb347; padding:0 16px; margin-left:-6px; text-shadow:none; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
-#ring { position:absolute; border:12px solid #ffb347; border-radius:50%; box-shadow:0 0 0 6px rgba(21,10,46,.8), 0 0 50px rgba(255,179,71,.45); }
-#tag { position:absolute; font-family:"JetBrains Mono",monospace; font-size:44px; color:#150a2e; background:#ffb347; padding:10px 22px; border-radius:12px; border:5px solid #150a2e; }
-#foot { position:absolute; left:70px; top:1510px; width:720px; font-family:"Poppins",sans-serif; font-weight:800; font-size:48px; line-height:1.15; color:#fff; }
-#foot b { display:block; font-family:"JetBrains Mono",monospace; font-size:30px; color:#ff3fbf; letter-spacing:.14em; margin-bottom:6px; }
-#rule { position:absolute; left:70px; top:1490px; width:640px; height:4px; background:#ff3fbf; }
-#stamp { position:absolute; left:540px; top:1000px; transform:translate(-50%,-50%) rotate(-8deg); font-weight:900; font-style:italic; font-size:150px; color:#ff4d6d; padding:0 40px; border:12px solid #ff4d6d; border-radius:22px; background:rgba(21,10,46,.75); box-shadow:0 0 0 8px rgba(21,10,46,.6); }
-#stk { position:absolute; width:190px; left:830px; top:1470px; transform:rotate(8deg); filter:drop-shadow(0 12px 24px rgba(0,0,0,.6)); }
-</style></head><body>
-<img id="bg" src="thumb-bg.jpg" alt=""><div id="shade"></div>
-<div id="top"><div class="kick">GTA 6 · Chapter 3</div><h1>Jason trusted<br><span>Lucia</span></h1></div>
-<div id="ring" style="left:240px;top:540px;width:520px;height:520px"></div>
-<div id="tag" style="left:380px;top:1100px">airborne</div>
-<div id="rule"></div><div id="foot"><b>RATE IT</b>Her driving: __ / 10</div>
-<img id="stk" src="../assets/sticker-e.png" alt="">
-</body></html>
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,800;0,900;1,900&family=JetBrains+Mono:wght@500;700&family=Special+Elite&display=swap"><style>* { margin:0; padding:0; box-sizing:border-box; }
+:root { --night:#150a2e; --pink:#ff3fbf; --sun:#ffb347; --cyan:#1fd6ff; --red:#ff4d6d; }
+body { width:1080px; height:1920px; overflow:hidden; position:relative; font-family:Poppins,sans-serif; background:#0b0716; color:#fff; }
+.kick { font-family:"JetBrains Mono",monospace; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--cyan); }
+.stroke { paint-order:stroke fill; -webkit-text-stroke:var(--sw,14px) var(--night); }
+.pill { display:inline-block; font-family:"JetBrains Mono",monospace; font-weight:700; color:var(--night); background:var(--sun); border:5px solid var(--night); border-radius:14px; padding:10px 22px; }
+#stk { position:absolute; filter:drop-shadow(0 12px 24px rgba(0,0,0,.6)); transform:rotate(8deg); }
+
+#bg { filter:brightness(.78) saturate(1.2) contrast(1.05); }
+#vig { position:absolute; inset:0; background:radial-gradient(120% 80% at 50% 55%, rgba(0,0,0,0) 40%, rgba(0,0,0,.65) 100%),
+       linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,0) 70%, rgba(0,0,0,.8) 88%, rgba(0,0,0,.95) 100%); }
+#word { position:absolute; left:0; right:0; top:1150px; text-align:center; font-weight:900; font-style:italic; font-size:320px;
+        line-height:.9; letter-spacing:-.02em; color:var(--sun); --sw:18px; text-shadow:0 18px 50px rgba(0,0,0,.5); }
+#cut { filter:drop-shadow(0 18px 30px rgba(0,0,0,.6)) brightness(1.06) saturate(1.12) contrast(1.04); }
+#line { position:absolute; left:70px;right:70px;top:250px;text-align:center; }
+#line .kick { font-size:32px; display:inline-block; background:rgba(11,7,22,.82); padding:8px 18px; border-radius:10px; }
+#line h1 { margin-top:10px; font-size:88px; font-weight:900; font-style:italic; line-height:1.05; --sw:12px; }
+#foot { position:absolute; left:0;right:0;bottom:350px;text-align:center; }
+#foot .pill { font-size:44px; }
+</style></head><body><div id="bg" style="position:absolute;inset:0;background-image:url(src-main-1080x1920-p36-z1.0.png);background-size:cover;background-position:50% 50%;filter:brightness(.78) saturate(1.2) contrast(1.05)"></div><div id="vig"></div><div id="word" class="stroke">?/10</div><div id="cut" style="position:absolute;inset:0;background-image:url(src-main-1080x1920-p36-z1.0-cut.png);background-size:cover;background-position:50% 50%;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 80%,transparent 92%);mask-image:linear-gradient(180deg,#000 0%,#000 80%,transparent 92%);"></div><div id="line"><div class="kick">GTA 6 · Bike crash</div><h1 class="stroke">Jason trusted Lucia</h1></div><div id="foot"><span class="pill">Rate her driving</span></div><img id="stk" src="../assets/sticker-e.png" style="width:170px;left:860px;top:1450px"></body></html>

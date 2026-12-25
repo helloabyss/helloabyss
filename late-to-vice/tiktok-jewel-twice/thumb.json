@@ -1,1 +1,13 @@
-{"pos": 55, "kicker": "GTA 6 \u00b7 Chapter 3", "line1": "Robbed it", "line2": "TWICE", "stamp": "LOST IT ALL", "stampy": 1180, "ring": [-900, -900, 1], "tag": "x2", "tagxy": [-500, -500], "footlab": "RATE IT", "foot": "The heist: __ / 10"}
+{
+ "style": "pop",
+ "img": {
+  "video": "/tmp/claude-0/s/280785235028/scratchpad/tw/src/jewel2.mp4",
+  "t": 80,
+  "grade": "day"
+ },
+ "pos": 30,
+ "kicker": "GTA 6 \u00b7 Jewelry store",
+ "line": "I robbed this store",
+ "word": "TWICE",
+ "foot": "Loot kept: $0"
+}

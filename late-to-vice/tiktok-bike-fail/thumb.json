@@ -1,1 +1,15 @@
-{"pos": 36, "kicker": "GTA 6 \u00b7 Chapter 3", "line1": "Jason trusted", "line2": "Lucia", "ring": [500, 800, 260], "tag": "airborne", "tagxy": [380, 1100], "footlab": "RATE IT", "foot": "Her driving: __ / 10"}
+{
+ "style": "pop",
+ "img": {
+  "video": "/tmp/claude-0/s/280785235028/scratchpad/tw/src/bike.mp4",
+  "t": 33.5,
+  "grade": "day"
+ },
+ "pos": 36,
+ "kicker": "GTA 6 \u00b7 Bike crash",
+ "line": "Jason trusted Lucia",
+ "word": "?/10",
+ "foot": "Rate her driving",
+ "wordy": 1150,
+ "fade": 80
+}

@@ -1,1 +1,23 @@
-{"pos": 50, "kicker": "GTA 6 · Chapter 3", "line1": "Escaped in", "line2": "the cop car", "ring": [540, 1050, 290], "tag": "sheriff's SUV", "tagxy": [520, 1380], "footlab": "RATE IT", "foot": "The escape: __ / 10"}
+{
+ "style": "split",
+ "kicker": "GTA 6 \u00b7 Police chase",
+ "top": {
+  "img": {
+   "video": "/tmp/claude-0/s/280785235028/scratchpad/tw/src/copcar.mp4",
+   "t": 30,
+   "grade": "night"
+  },
+  "pos": 40,
+  "label": "PLAN A: THE TRUCK"
+ },
+ "bottom": {
+  "img": {
+   "video": "/tmp/claude-0/s/280785235028/scratchpad/tw/src/copcar.mp4",
+   "t": 70,
+   "grade": "night"
+  },
+  "pos": 50,
+  "label": "PLAN B: THE COP CAR"
+ },
+ "word": "Took the<br><span>cop car</span>"
+}

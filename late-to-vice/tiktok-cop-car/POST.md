@@ -38,6 +38,11 @@ gta 6 police chase, gta 6 cop car, gta 6 cop car theft, gta 6, gta vi, gta 6 esc
 Would you have stayed in the truck or taken the cop car?
 ```
 
+## Claims to check
+| Time | Claim | Frame shows |
+|---|---|---|
+| cover | "Plan A: the truck" / "Plan B: the cop car" | copcar 0:30 truck on its side; 0:70 sheriff SUV being driven |
+
 ## Before you post
 - [ ] Watched it once with sound (the shootout is in-game, keep an eye on YouTube's ad-suitability check)
 - [ ] Cover set on both apps

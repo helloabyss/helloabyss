@@ -1,0 +1,50 @@
+{
+ "style": "receipt",
+ "size": "long",
+ "img": {
+  "video": "/tmp/claude-0/s/280785235028/scratchpad/tw/src/jewel1.mp4",
+  "t": 60,
+  "grade": "night"
+ },
+ "pos": 40,
+ "kicker": "GTA 6 \u00b7 No commentary",
+ "line": "What one night<br>of crime <span>pays</span>",
+ "shop": "VICE CITY \u00b7 ONE NIGHT",
+ "sub": "Chapter 3 \u00b7 no commentary",
+ "items": [
+  [
+   "Jewelry store, try 1",
+   "LOST",
+   "r"
+  ],
+  [
+   "Jewelry store, try 2",
+   "LOST",
+   "r"
+  ],
+  [
+   "Bank job + chase",
+   "ESCAPED",
+   "g"
+  ],
+  [
+   "Cars impounded",
+   "2",
+   "r"
+  ],
+  [
+   "Respray",
+   "-$100",
+   "r"
+  ],
+  [
+   "Stash sold",
+   "+$3,240",
+   "g"
+  ]
+ ],
+ "total": [
+  "STASH PAYOUT",
+  "+$3,240"
+ ]
+}

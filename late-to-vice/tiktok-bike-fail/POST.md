@@ -50,6 +50,7 @@ Checked against frames of the footage (and confirmed by the owner: Lucia drives,
 | 0:27 | "She's still getting on" | 0:25–0:28: Lucia steps over Jason and walks back to the bike |
 | end | "Rate the driving" / "Rate her driving" | Lucia is the driver |
 | text | "Three crashes in two minutes" | three crashes on screen, first to last 2:04 apart in the stream (VOD 84:00–86:04) |
+| cover | "Jason trusted Lucia", "Rate her driving" | Cover still = bike 0:33.5 crash; Lucia drove, Jason pillion (checked at 0:09) |
 
 ## Before you post
 - [ ] **I watched the whole video with sound and every row in Claims to check is right**

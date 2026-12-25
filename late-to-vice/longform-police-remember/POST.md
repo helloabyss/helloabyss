@@ -46,6 +46,12 @@ TikTok caption:
 GTA 6 impounded my car… while it was PARKED 🚔 The cops remember your car AND your face. Full breakdown on YouTube 👇 #GTA6 #GTAVI #GTA6Tips #GTA6Police #LateToVice
 ```
 
+## Claims to check
+| Time | Claim | Frame shows |
+|---|---|---|
+| cover | "IMPOUNDED", "The cops remember your car" | VOD 3:32:05 impound notice |
+| cover | "respray $100" | Respray menu, black: $100 |
+
 ## Before you post
 - [ ] Watched it once with sound (check the voice reads naturally and no radio song is audible under it)
 - [ ] Thumbnail set
