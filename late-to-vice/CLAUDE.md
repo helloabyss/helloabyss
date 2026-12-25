@@ -60,11 +60,39 @@ description, YouTube tags, pinned comment). The chat copy is what the owner past
 <comment>
 ```
 
+## Claims to check
+| Time | Claim | Frame shows |
+|---|---|---|
+| <0:00> | <who/what/how much> | <what you saw> |
+
 ## Before you post
+- [ ] **I watched the whole video with sound and every row in Claims to check is right**
 - [ ] Watched it once with sound
 - [ ] Cover set on both apps
 - [ ] Facts flagged "check" in the guide confirmed in your game (guide videos only)
 ````
+
+## Quality check before posting (standing rule from the owner, Dec 2026)
+
+Added after the bike Short went out saying "Lucia trusted Jason" when Lucia was driving, and a viewer
+called it out. Two halves: Claude checks the claims, the owner watches the video. Both are required.
+
+**Claude, before delivering any package:**
+- Every caption, title, thumbnail line and POST.md text that says **who** does something, **what** happens
+  or **how much** something costs is a *claim*. Check each one against a frame of the footage at that
+  moment (extract it and look). Never write who is driving, shooting, falling etc. from memory or a guess.
+- List every claim in a **Claims to check** table in POST.md: timestamp · claim · what the frame shows.
+  A claim that a frame can't settle is marked **check** and named in the chat reply.
+- Deliver the package as **"ready for your watch-through"**, never "ready to post".
+
+**The owner, before posting (Claude asks for this every time and does not skip it):**
+- Watch the whole video once, with sound, on a phone, start to finish.
+- Tick each row of **Claims to check** while watching.
+- Reply **"watched"** (or list what's wrong). Until that reply, Claude treats the package as unapproved:
+  it isn't counted as done and it isn't in the "posted" list.
+
+The `## Before you post` section of every POST.md starts with this box, in bold, above the others:
+`- [ ] **I watched the whole video with sound and every row in Claims to check is right**`
 
 ## Titles are written for search (standing rule from the owner, Dec 2026)
 
