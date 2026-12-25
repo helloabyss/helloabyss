@@ -3,6 +3,25 @@
 **Save manually before you start.** There's no mission replay.
 Things marked (check) come from only one guide, or the guides disagree, so confirm them in your game.
 
+## Practice first: easy → hard
+
+Save before each one. If it goes wrong, reload and try again. Move up a step once you pass it.
+
+| Step | Where | Practise | You pass when |
+|---|---|---|---|
+| 1 | **A small bank** (cash drawer + safe, no vault) | Cameras, Snap Gun, cracking a safe | You leave with no wanted level |
+| 2 | **Fleeca VCIA** (enter by the south door) | Same, plus a vault | No shots fired |
+| 3 | **Lombank Downtown** (rear garage door), *vault closed* (~$35k) | The full route: garage → security room → office safe → out | You do it twice in a row clean |
+| 4 | **Lombank Downtown**, *vault open* (follow the armoured van, ~$200k) | Vault + getaway | You keep the cash |
+| 5 | **Safe Word practice safe** | The heist minigame. Pick "try again" after you open it and repeat until it's fast | You hook the cable fast without bumping |
+| 6 | **The Cartel Heist** | Everything | Perfect run 🎯 |
+
+**The safe minigame has 3 parts** (check): drill with the pressure gauges matched, guide the cable to the hook
+without bumping anything, then mash to hold it. In the heist, do the cable part quickly. Being slow there cuts
+vault time.
+
+Small banks pay about $5k–$45k. That's not much, but it's free practice. Payouts are from the guides, so check them.
+
 ## The Cartel Heist (story finale)
 
 **Before the heist**
@@ -50,7 +69,7 @@ Type "clip" in chat at each one.
 - **Shorts:** "Don't knock out Lex", "54 vs 40 seconds", "Does the vault set off the alarm?"
 
 ---
-Sources: [GameSpot](https://www.gamespot.com/articles/gta-6-cartel-heist-perfect-run/) ·
+Sources: [Insider Gaming](https://insider-gaming.com/whats-the-easiest-bank-to-rob-in-gta-6/) · [games.gg](https://games.gg/grand-theft-auto-vi/guides/easiest-bank-to-rob-in-gta-6/) · [KeenGamer](https://www.keengamer.com/articles/guides/gta-6-best-way-to-rob-shorefront-bank-in-ocean-beach/) · [BeatCopGame](https://beatcopgame.com/how-to-rob-a-bank-vault-gta-6-easy-money-fleeca-vcia-guide/) · [Gamertweak](https://gamertweak.com/how-many-times-to-practice-safe-gta-6/) · [xboxplay](https://xboxplay.games/gta-6/gta-6-the-cartel-heist-guide-10m-loot-save-nicole-77707) · [GameSpot](https://www.gamespot.com/articles/gta-6-cartel-heist-perfect-run/) ·
 [PC Gamer](https://www.pcgamer.com/games/grand-theft-auto/gta-6-perfect-cartel-heist/) ·
 [GamesRadar](https://www.gamesradar.com/games/grand-theft-auto/gta-6-cartel-heist-perfect-run/) ·
 [VGC](https://www.videogameschronicle.com/guide/gta-6-the-cartel-heist-walkthrough-save-nicole-perfect-ending/) ·
