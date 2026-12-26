@@ -24,14 +24,14 @@ $9,158 → 5:33:45 Jason $9,058, $100 spent between), so **money is shared**, ge
 | 12 | 6h | 1:28:49 | Yasmani | Amethyst Necklace $4,700 + jewelry $810 | $5,510 | Lucia | at the desk |
 | 13 | 6h | 2:15:50 | Pawn shop | collectible cards | $725 | **?** | sell menu only |
 | 14 | 6h | 2:35:45 | Yasmani | Buffalo Skull Chain $6,300 + jewelry $490 | $6,790 | Jason | cap, shades, camo jacket |
-| 15 | 6h | 4:02:46 | Randy | car | $13,725 | **? (Jason?)** | grey top, maroon pants |
+| 15 | 6h | 4:02:46 | Randy | car | $13,725 | Lucia | owner confirmed |
 | 16 | 6h | 4:08:46 | Burned Man | job payout | $12,500 | Jason | in the apartment |
 | 17 | 11-min (2969129465) | 0:00:06 | Yasmani | jewelry | $7,020 | Jason | the disguise test right after is Jason |
 
 ## Running score (confirmed rows only)
-- **Lucia:** $33,040 from 7 payouts (rows 1, 2, 4, 9, 10, 11, 12)
+- **Lucia:** $46,765 from 8 payouts (rows 1, 2, 4, 9, 10, 11, 12, 15)
 - **Jason:** $33,750 from 6 payouts (rows 6, 7, 8, 14, 16, 17)
-- **Unconfirmed:** $23,730 (rows 3, 5, 13, 15). Row 15 alone ($13,725) decides the winner.
+- **Unconfirmed:** $10,005 (rows 3, 5, 13). Even if all three were Jason's, Lucia still wins ($46,765 vs $43,755).
 
 The 72-min stream has spending only, no payouts. Between the 6h and 11-min streams the balance
 rose $2,850 more than row 17 explains (money earned off-stream).
