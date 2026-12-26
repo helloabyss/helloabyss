@@ -121,33 +121,30 @@ build the title from what people actually type into YouTube search.
 
 ## Thumbnails are the door (standing rule from the owner, Dec 2026)
 
-No default circle. Pick a style per video, for Shorts and long-form alike, and build it with
-`python3 tools/thumbkit.py <folder>` from `<folder>/thumb.json` (`"size": "long"` gives 1280×720):
+**The look: "hero poster", for Shorts and long-form alike** (owner, Dec 2026, pointing at the Shorts shelf of
+youtube.com/@linkedinfelon: "hero thumbnails, no words, no goofiness … but better, with our branding"). Every cover is a
+movie-poster still, and the whole shelf should read as one premium set:
 
-| Style | Use it when | Example |
-|---|---|---|
-| `pop` | One character moment: the cut-out character stands in front of one giant word | jewel-twice "TWICE" |
-| `split` | Before → after, plan A → plan B | cop-car truck / cop car |
-| `case` | Evidence, rules, explainers: pinned photos + a rubber stamp | impounded, police explainer |
-| `receipt` | Money, totals, payouts: an itemised receipt | supercut night total |
-| `spotlight` | The point is a small detail to find. The only style with the ring (`make_thumb.py`) | hidden item, Easter egg |
-| `hero` | Default for long-form and car/money Shorts: giant 1–3 word hook, real frames as framed photo cards (or a clean cut-out), big price tags | car-mods "DON'T OVERPAY", lucia-car "WHICH ONE?" |
-
-- **Thumbnail ≠ title.** The cover adds the hook; it doesn't repeat the title. Max ~4 big words.
-- **Real frames, sharp and clean.** Give `img` as `{"video": ..., "t": ..., "grade": "night|mid|day"}`: thumbkit takes
-  the sharpest frame within ±0.6s, scales it with Lanczos + denoise + sharpen (no browser upscaling), and cuts characters
-  out with a white sticker outline, **including what they hold** (guns, bags). Check the cut-out: no stray hands or
-  HUD text, the held object in front of the word.
-- **Thumbnail text is a hook, 1–4 words, huge** (owner, Dec 2026: "we need better thumbnails & thumbnail titles"). A question or a
-  tension, never a label: "DON'T OVERPAY", "WHICH ONE?", "$100 FOR WHAT?", "SKIP THESE?". Numbers go on big tilted price tags.
-- **Long-form gets 3 thumbnails** (`"variants"` in thumb.json → `thumbnail.jpg`, `thumbnail-b.jpg`, `thumbnail-c.jpg`) for YouTube
-  Studio's Test & Compare. Each variant tries a different hook, not just a different colour.
-- **No cut-outs of vehicles behind game menus** (owner: "the cutouts are not working, it's cutting off the cars"). Cars almost always sit
-  under the HUD/menu panels, so use them whole as `"kind": "photo"` cards. Only cut out people or cars in a clean shot with nothing
-  over them, and look at the result: a cut-out that loses any part of the car is rejected.
-- **Readable at phone size.** Shrink it to ~120px wide and look: the big word must still read.
-- **Honest.** Every number, stamp and name on the cover is a claim: frame-check it and list it in Claims to check.
-
+- **One hero, one subject.** Jason or Lucia standing full-length next to *the thing the video is about* (the car, the
+  gun, the loot), centred, shot from a little below. The subject is the star; nothing else competes.
+- **Golden hour, Vice City colour.** Warm sunset sky, rich saturation, clean light on the subject. Our palette carries it:
+  sun `#ffb347` in the sky, pink `#ff3fbf` and cyan `#1fd6ff` as rim light / neon reflections, night `#150a2e` in the shadows.
+  Never dark, never muddy.
+- **No words, or one elegant name.** Default is no text at all. If the subject needs naming, one small premium title set
+  into the sky like a logo (thin wide-tracked caps, e.g. "LUCIA'S GROWLER", "ADB M350"), never a shouty hook.
+- **No goofiness:** no arrows, circles, emojis, stickers, price tags, rubber stamps, receipts or tilted cards. (The old
+  `pop/split/case/receipt/spotlight` styles and the 1–4 word hooks are retired for new videos.)
+- **Branding:** a small "LATE TO VICE" wordmark (Poppins 900 italic, white, pink underline) in one fixed corner, the same
+  spot on every cover, so the shelf is recognisably ours. That is the only brand mark: no VI sticker on covers.
+- **Source shots come from the game's photo mode, not menus.** Menus, HUD and stat panels never appear on a cover. Ask the
+  owner to grab 2–3 photo-mode shots per video (golden hour, character beside the subject, HUD off). Until then, use the
+  cleanest gameplay frame with no HUD, graded warm, and say in the chat reply that a photo-mode shot would make it better.
+- **Real game footage only, honest.** Regrade, relight and sharpen freely, but no AI-invented cars, people or places, and
+  the subject on the cover must be in the video. A named title is a claim: frame-check it.
+- **Long-form gets 3 variants** for Test & Compare: different shot or character, same look.
+- **Phone check:** at ~120px wide the subject must still read as one clear shape on a sunset.
+- Build with `python3 tools/thumbkit.py <folder>` (`"style": "hero"`, `"size": "long"` for 1280×720); cut-outs only of
+  people or vehicles in a clean shot, and a cut-out that loses any part of the subject is rejected.
 
 ## How to cut a Short (owner, Dec 2026: "the hook, the allure")
 
@@ -185,7 +182,7 @@ minutes, say so before scripting and suggest what to record.
   the frame: a 4:5 crop at y 285-1635 over a blurred, bright copy of itself, captions on the footage with a night
   stroke, the sticker top right, a progress bar and an end card. No purple header banner, purple background or
   framed panels. Reference: `tiktok-mud-racing/`. `tools/clipkit.py` builds it by default (`"layout": "full"` in
-  `spec.json`; the old explainer layout only if the owner asks). `tools/thumbkit.py` builds covers (see Thumbnails above); `tools/make_thumb.py` is the old ring cover.
+  `spec.json`; the old explainer layout only if the owner asks). `tools/thumbkit.py` builds covers (hero-poster look, see Thumbnails above).
 - **Smaller captions** (owner, Dec 2026): caption text 54px, "huge" hooks 78px, kicker 24px, sub-line 30px (cut again after "Captions are too big")
   (set in `tools/clip_template_full.html`). Don't go back up to the old 92/150px.
 - **Nothing too dark** (owner, Dec 2026). Grade gameplay up (`clipkit.DEFAULT_GRADE`, gamma ~1.55 for
