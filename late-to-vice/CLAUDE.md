@@ -168,6 +168,15 @@ The bike-fail Short is the model. Tip Shorts that opened on a dealer or a menu w
 8. **Check before delivering:** contact sheet of the first 3 s (does frame 1 grab?) and one frame
    every 2 s (does something change each time?).
 
+
+## Long-form length (owner, Dec 2026: "Wish the video was longer")
+
+Narrated long-form tutorials run **8–12 minutes** (8+ unlocks mid-roll ads). Plan the script at
+~1,300–1,800 words (Liam reads ~150 wpm), not ~550. Get the extra length from value, not padding:
+a worked example per section (buy it, mod it, then use it in a fight or chase), a "mistakes I made"
+segment taken from the stream, and a tested result for every claim. If the footage can't carry 8
+minutes, say so before scripting and suggest what to record.
+
 ## House style for videos
 
 - Brand: night `#150a2e`, pink `#ff3fbf`, sun `#ffb347`, cyan `#1fd6ff`; Poppins 900 italic + JetBrains Mono.
