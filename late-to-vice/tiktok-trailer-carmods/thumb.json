@@ -1,0 +1,51 @@
+{
+ "style": "hero",
+ "sticker": true,
+ "bg": {
+  "video": "/home/user/helloabyss/late-to-vice/longform-car-mods/late-to-vice-car-mods-guide.mp4",
+  "t": 2,
+  "grade": "none"
+ },
+ "bgblur": 12,
+ "glow": [
+  50,
+  45
+ ],
+ "subjects": [
+  {
+   "kind": "photo",
+   "img": {
+    "video": "/home/user/helloabyss/late-to-vice/longform-car-mods/late-to-vice-car-mods-guide.mp4",
+    "t": 123,
+    "grade": "none"
+   },
+   "crop": [
+    0.0,
+    0.25,
+    1.0,
+    0.98
+   ],
+   "x": 60,
+   "y": 930,
+   "w": 960,
+   "rot": -2
+  }
+ ],
+ "kicker": "GTA 6 \u00b7 car mods",
+ "head": "DON'T<br><span>OVERPAY</span>",
+ "headpos": [
+  70,
+  330
+ ],
+ "headsize": 190,
+ "tags": [
+  {
+   "text": "$28,055",
+   "x": 110,
+   "y": 1420,
+   "rot": -6,
+   "color": "red",
+   "size": 96
+  }
+ ]
+}

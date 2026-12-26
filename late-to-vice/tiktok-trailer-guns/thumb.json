@@ -1,0 +1,51 @@
+{
+ "style": "hero",
+ "sticker": true,
+ "bg": {
+  "video": "/home/user/helloabyss/late-to-vice/longform-guns/late-to-vice-guns-guide.mp4",
+  "t": 10,
+  "grade": "none"
+ },
+ "bgblur": 12,
+ "glow": [
+  50,
+  45
+ ],
+ "subjects": [
+  {
+   "kind": "photo",
+   "img": {
+    "video": "/home/user/helloabyss/late-to-vice/longform-guns/late-to-vice-guns-guide.mp4",
+    "t": 1,
+    "grade": "none"
+   },
+   "crop": [
+    0.0,
+    0.12,
+    1.0,
+    0.86
+   ],
+   "x": 60,
+   "y": 930,
+   "w": 960,
+   "rot": 2
+  }
+ ],
+ "kicker": "GTA 6 \u00b7 guns",
+ "head": "$10,000<br><span>MISTAKE?</span>",
+ "headpos": [
+  70,
+  330
+ ],
+ "headsize": 170,
+ "tags": [
+  {
+   "text": "SKIP IT?",
+   "x": 110,
+   "y": 1420,
+   "rot": -6,
+   "color": "sun",
+   "size": 90
+  }
+ ]
+}

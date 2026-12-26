@@ -1,0 +1,80 @@
+{
+ "slug": "trailer-guns",
+ "focus_x": 1250,
+ "grade": "null",
+ "segments": [
+  [
+   0,
+   14.0,
+   1,
+   1
+  ],
+  [
+   14.0,
+   32.75,
+   1,
+   1
+  ]
+ ],
+ "caps": [
+  {
+   "a": 0,
+   "b": 4.5,
+   "pos": "top",
+   "size": "huge",
+   "kick": "GTA 6 \u00b7 Guns",
+   "text": "$10,000<br><span class=\"r\">one gun</span>",
+   "fx": "slam"
+  },
+  {
+   "a": 4.5,
+   "b": 9,
+   "pos": "top",
+   "text": "<span class=\"r\">$54,568</span> on guns"
+  },
+  {
+   "a": 9,
+   "b": 14,
+   "pos": "top",
+   "text": "What's worth it?"
+  },
+  {
+   "a": 14,
+   "b": 19.5,
+   "pos": "top",
+   "text": "The $10,000 machine gun"
+  },
+  {
+   "a": 19.5,
+   "b": 24.5,
+   "pos": "top",
+   "text": "Handling: <span class=\"r\">3.2</span>",
+   "sub": "One of the lowest in the shop"
+  },
+  {
+   "a": 24.5,
+   "b": 29,
+   "pos": "top",
+   "text": "Ammo: <span class=\"r\">$260</span> per 100"
+  }
+ ],
+ "end": {
+  "a": 29.0,
+  "h": "What to buy instead?<br><span>Full guide on my channel</span>",
+  "k": "Late to Vice"
+ },
+ "source_ranges": [
+  [
+   0.0,
+   14.0,
+   1,
+   1
+  ],
+  [
+   177.45,
+   196.2,
+   1,
+   1
+  ]
+ ]
+}
