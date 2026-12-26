@@ -141,6 +141,11 @@ movie-poster still, and the whole shelf should read as one premium set:
   cleanest gameplay frame with no HUD, graded warm, and say in the chat reply that a photo-mode shot would make it better.
 - **Real game footage only, honest.** Regrade, relight and sharpen freely, but no AI-invented cars, people or places, and
   the subject on the cover must be in the video. A named title is a claim: frame-check it.
+- **Guide videos (tutorials, how-tos, explainers): same colours, cleaner and more deliberate** (owner, Dec 2026).
+  The same hero-poster look, plus one deliberate label saying what the guide covers, e.g. "WEAPONS GUIDE",
+  "CAR MODS GUIDE", in the same thin wide-tracked caps, centred in the sky above the subject. Use a strict layout:
+  subject centred on the vertical axis, label and wordmark on fixed positions shared by every guide, generous empty
+  sky, one light source. Nothing extra: no numbers, menus or second subject. A viewer should see "a guide to X" in one glance.
 - **Long-form gets 3 variants** for Test & Compare: different shot or character, same look.
 - **Phone check:** at ~120px wide the subject must still read as one clear shape on a sunset.
 - Build with `python3 tools/thumbkit.py <folder>` (`"style": "hero"`, `"size": "long"` for 1280×720); cut-outs only of

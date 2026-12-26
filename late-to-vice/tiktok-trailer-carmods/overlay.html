@@ -33,17 +33,16 @@ html,body { width:1080px; height:1920px; overflow:hidden; background:transparent
 </style></head><body>
 <div id="bar"></div>
 <img id="sticker" src="../assets/sticker-e.png" alt="">
-<div class="ev top" data-a="0" data-b="2.45" data-fx="slam"><div class="kick">GTA 6 · Car mods</div><div class="cap huge">Don't <span class="r">overpay</span></div></div>
-<div class="ev top" data-a="2.45" data-b="8.6"><div class="cap">Pro Build: <span class="g">$3,755</span></div></div>
-<div class="ev top" data-a="8.6" data-b="12.6"><div class="cap">Elite: <span class="r">$28,055</span></div></div>
-<div class="ev top" data-a="12.6" data-b="15.6"><div class="cap">Couldn't afford it</div></div>
-<div class="ev top" data-a="15.6" data-b="20.5"><div class="cap">Prices <span class="r">change</span></div></div>
-<div class="ev top" data-a="20.5" data-b="27.5"><div class="cap">$3,755 → <span class="g">$2,905</span></div><div class="sub">Same garage, minutes later</div></div>
-<div class="ev top" data-a="27.5" data-b="31.0"><div class="cap">Check before you buy</div></div>
-<div class="ev top" data-a="31.0" data-b="34.3"><div class="cap">Cops know your car?</div></div>
+<div class="ev top" data-a="0" data-b="4.4" data-fx="slam"><div class="kick">GTA 6 · Car mods</div><div class="cap huge">$28,055<br><span class="r">for one car</span></div></div>
+<div class="ev top" data-a="4.4" data-b="7.5"><div class="cap">Watch the price</div></div>
+<div class="ev top" data-a="7.5" data-b="8.95"><div class="cap">Minutes later…</div></div>
+<div class="ev top" data-a="8.95" data-b="11.15"><div class="cap huge">$3,755</div></div>
+<div class="ev top" data-a="11.15" data-b="13.45"><div class="cap huge">→ <span class="r">$2,905</span></div><div class="sub">Same build, same garage</div></div>
+<div class="ev top" data-a="13.45" data-b="14.9"><div class="cap">Cops know your car?</div></div>
+<div class="ev top" data-a="14.9" data-b="16.25"><div class="cap"><span class="r">$100</span> fix</div></div>
 <div id="end"><img src="../assets/sticker-e.png" alt=""><div class="h">The $100 trick?<br><span>Full guide on my channel</span></div><div class="k">Late to Vice</div></div>
 <script>
-const DURATION = 37.600, END_AT = 34.300;
+const DURATION = 18.250, END_AT = 16.250;
 window.DURATION = DURATION;
 const ease = x => 1 - Math.pow(1 - Math.min(Math.max(x,0),1), 3);
 const evs = [...document.querySelectorAll('[data-a]')];

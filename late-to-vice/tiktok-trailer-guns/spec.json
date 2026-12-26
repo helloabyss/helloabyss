@@ -1,17 +1,11 @@
 {
  "slug": "trailer-guns",
- "focus_x": 1250,
+ "focus_x": 960,
  "grade": "null",
  "segments": [
   [
    0,
-   14.0,
-   1,
-   1
-  ],
-  [
-   14.0,
-   32.75,
+   15.3,
    1,
    1
   ]
@@ -19,62 +13,51 @@
  "caps": [
   {
    "a": 0,
-   "b": 4.5,
+   "b": 4.4,
    "pos": "top",
    "size": "huge",
    "kick": "GTA 6 \u00b7 Guns",
-   "text": "$10,000<br><span class=\"r\">one gun</span>",
+   "text": "$54,568<br><span class=\"r\">on guns</span>",
    "fx": "slam"
   },
   {
-   "a": 4.5,
-   "b": 9,
+   "a": 4.4,
+   "b": 6.2,
    "pos": "top",
-   "text": "<span class=\"r\">$54,568</span> on guns"
+   "text": "<span class=\"r\">$10,000.</span> One gun."
   },
   {
-   "a": 9,
-   "b": 14,
+   "a": 6.2,
+   "b": 8.0,
    "pos": "top",
-   "text": "What's worth it?"
+   "text": "Handling: <span class=\"r\">3.2</span>"
   },
   {
-   "a": 14,
-   "b": 19.5,
+   "a": 8.0,
+   "b": 9.6,
    "pos": "top",
-   "text": "The $10,000 machine gun"
+   "text": "100 rounds of ammo\u2026"
   },
   {
-   "a": 19.5,
-   "b": 24.5,
+   "a": 9.6,
+   "b": 11.6,
    "pos": "top",
-   "text": "Handling: <span class=\"r\">3.2</span>",
-   "sub": "One of the lowest in the shop"
+   "size": "huge",
+   "text": "<span class=\"r\">$260</span>"
   },
   {
-   "a": 24.5,
-   "b": 29,
+   "a": 11.6,
+   "b": 13.3,
    "pos": "top",
-   "text": "Ammo: <span class=\"r\">$260</span> per 100"
+   "text": "So what instead?"
   }
  ],
  "end": {
-  "a": 29.0,
+  "a": 13.3,
   "h": "What to buy instead?<br><span>Full guide on my channel</span>",
   "k": "Late to Vice"
  },
- "source_ranges": [
-  [
-   0.0,
-   14.0,
-   1,
-   1
-  ],
-  [
-   177.45,
-   196.2,
-   1,
-   1
-  ]
- ]
+ "fit": true,
+ "fit_zoom": 1.0,
+ "fit_y": 656
 }

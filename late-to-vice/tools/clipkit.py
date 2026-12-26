@@ -120,8 +120,16 @@ def cut_full(spec, src, out, dur):
     parts.append(f"[cv]{grade},split[bgs][fgs]")
     # Blurred fill stays bright (owner: nothing too dark), only slightly muted so the feed reads first.
     parts.append("[bgs]scale=-2:1920,crop=1080:1920,boxblur=24:2,eq=brightness=-0.03:saturation=0.9[bg]")
-    parts.append(f"[fgs]crop=864:1080:{x}:0,scale=1080:1350[fg]")
-    parts.append("[bg][fg]overlay=0:285,format=yuv420p[vout]")
+    if spec.get("fit"):
+        # Menu/stat-panel footage: show the whole 16:9 frame (optionally zoomed a little) instead of a 4:5 crop,
+        # so guns, cars and their stat panels aren't cut off (owner: "the gun is zoomed in").
+        fz = float(spec.get("fit_zoom", 1.0)); fw = int(1920 / fz) // 2 * 2; fh = int(1080 / fz) // 2 * 2
+        fx = min(max(int(spec.get("focus_x", 960)) - fw // 2, 0), 1920 - fw)
+        parts.append(f"[fgs]crop={fw}:{fh}:{fx}:{(1080 - fh) // 2},scale=1080:608[fg]")
+        parts.append(f"[bg][fg]overlay=0:{int(spec.get('fit_y', 656))},format=yuv420p[vout]")
+    else:
+        parts.append(f"[fgs]crop=864:1080:{x}:0,scale=1080:1350[fg]")
+        parts.append("[bg][fg]overlay=0:285,format=yuv420p[vout]")
     mutes = "".join(f",volume=enable='between(t,{m[0]},{m[1]})':volume=0" for m in spec.get("mute", []))
     parts.append(f"[ca]afade=t=in:d=0.08{mutes},loudnorm=I=-14:TP=-1.5:LRA=11[aout]")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-filter_complex", ";".join(parts),
