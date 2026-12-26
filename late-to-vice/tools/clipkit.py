@@ -13,7 +13,7 @@ Layouts:
      lifted copy of itself. Captions on the footage, sticker top right, progress bar, end card. No purple banner.
      spec: slug, focus_x (crop centre in the 1920 source, default 960), segments [[a, b, speed, zoom?]],
      caps [{a, b, text, pos top|mid|low, size "huge"?, kick?, sub?, fx "slam"?}], chips [{a, b, text, cls c|s}],
-     badges [{a, b, text}], end {a?, h, k}, mute, grade.
+     badges [{a, b, text, cls "low"?}], end {a?, h, k}, mute, grade.
   "explainer" (old, only if asked): purple background, kicker + headline above a framed feed at y=560, cards below.
 """
 import html, json, os, subprocess, sys
@@ -96,7 +96,7 @@ def build_full_overlay(folder, spec):
     for g in spec.get("chips", []):
         items.append(f'<div class="chip {g.get("cls", "")}" data-a="{g["a"]}" data-b="{g["b"]}">{g["text"]}</div>')
     for g in spec.get("badges", []):
-        items.append(f'<div class="badge" data-a="{g["a"]}" data-b="{g["b"]}">{g["text"]}</div>')
+        items.append(f'<div class="badge {g.get("cls", "")}" data-a="{g["a"]}" data-b="{g["b"]}">{g["text"]}</div>')
     end = spec.get("end", {"h": "Rate it<br><span>1 to 10</span>", "k": "Late to Vice"})
     out = (tpl.replace("__ITEMS__", "\n".join(items)).replace("__END_H__", end["h"]).replace("__END_K__", end.get("k", ""))
               .replace("__END_AT__", f'{end.get("a", max(dur - 1.7, 0)):.3f}').replace("__DURATION__", f"{dur:.3f}"))
