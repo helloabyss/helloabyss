@@ -148,6 +148,26 @@ No default circle. Pick a style per video, for Shorts and long-form alike, and b
 - **Readable at phone size.** Shrink it to ~120px wide and look: the big word must still read.
 - **Honest.** Every number, stamp and name on the cover is a claim: frame-check it and list it in Claims to check.
 
+
+## How to cut a Short (owner, Dec 2026: "the hook, the allure")
+
+The bike-fail Short is the model. Tip Shorts that opened on a dealer or a menu were too slow.
+
+1. **Frame 1 is the most dramatic moment** (crash, explosion, WASTED, cop car flip). Cold open, no
+   setup. Rewind after it ("20 seconds earlier…") if the story needs a start.
+2. **Something changes every 1.5-2 s.** No shot over 3 s unless it is the payoff. Cut out walking,
+   driving with nothing happening, loading and menu browsing. Speed up the in-between parts (1.5-2x).
+3. **Menus at most 1.5 s each**, and only when a number in them is the point.
+4. **One question carries the whole video** ("will he make it?", "rate her driving"), set up in the
+   first 2 s and answered in the last 3 s. The payoff is never in the middle.
+5. **Captions are short (2-5 words), never on the game's own text or HUD.** Move them or skip them.
+6. **End on the payoff and cut hard.** Use a short end card that asks a question, and make the last
+   frame loop back toward the first.
+7. **Fun before tips.** Chaos and character moments (Jason and Lucia, fails, close calls) first; a tip
+   only goes in as the twist inside a funny clip.
+8. **Check before delivering:** contact sheet of the first 3 s (does frame 1 grab?) and one frame
+   every 2 s (does something change each time?).
+
 ## House style for videos
 
 - Brand: night `#150a2e`, pink `#ff3fbf`, sun `#ffb347`, cyan `#1fd6ff`; Poppins 900 italic + JetBrains Mono.
@@ -157,7 +177,7 @@ No default circle. Pick a style per video, for Shorts and long-form alike, and b
   stroke, the sticker top right, a progress bar and an end card. No purple header banner, purple background or
   framed panels. Reference: `tiktok-mud-racing/`. `tools/clipkit.py` builds it by default (`"layout": "full"` in
   `spec.json`; the old explainer layout only if the owner asks). `tools/thumbkit.py` builds covers (see Thumbnails above); `tools/make_thumb.py` is the old ring cover.
-- **Smaller captions** (owner, Dec 2026): caption text 68px, "huge" hooks 104px, kicker 28px, sub-line 36px
+- **Smaller captions** (owner, Dec 2026): caption text 54px, "huge" hooks 78px, kicker 24px, sub-line 30px (cut again after "Captions are too big")
   (set in `tools/clip_template_full.html`). Don't go back up to the old 92/150px.
 - **Nothing too dark** (owner, Dec 2026). Grade gameplay up (`clipkit.DEFAULT_GRADE`, gamma ~1.55 for
   night footage) and keep the blurred fill bright.
