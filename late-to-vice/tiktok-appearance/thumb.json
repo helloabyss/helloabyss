@@ -1,0 +1,96 @@
+{
+ "style": "hero",
+ "bg": {
+  "video": "/tmp/claude-0/s/280785235028/scratchpad/tw3/vod2.mp4",
+  "t": 40,
+  "grade": "mid",
+  "span": 0.1
+ },
+ "bgblur": 16,
+ "glow": [
+  50,
+  55
+ ],
+ "head": "DISGUISE<br><span>WORKS?</span>",
+ "headpos": [
+  70,
+  220
+ ],
+ "headsize": 170,
+ "kicker": "GTA 6 \u00b7 Wanted level",
+ "subjects": [
+  {
+   "kind": "photo",
+   "img": {
+    "video": "/tmp/claude-0/s/280785235028/scratchpad/tw3/vod2.mp4",
+    "t": 28,
+    "grade": "none",
+    "span": 0.05
+   },
+   "crop": [
+    0.86,
+    0.02,
+    0.995,
+    0.105
+   ],
+   "x": 80,
+   "y": 680,
+   "w": 560,
+   "rot": -4,
+   "label": "BEFORE",
+   "lx": 0,
+   "ly": -34
+  },
+  {
+   "kind": "photo",
+   "img": {
+    "video": "/tmp/claude-0/s/280785235028/scratchpad/tw3/vod2.mp4",
+    "t": 40,
+    "grade": "none",
+    "span": 0.05
+   },
+   "crop": [
+    0.86,
+    0.02,
+    0.995,
+    0.105
+   ],
+   "x": 440,
+   "y": 960,
+   "w": 560,
+   "rot": 3,
+   "label": "CAP + SHADES",
+   "lx": 0,
+   "ly": -34
+  },
+  {
+   "kind": "photo",
+   "img": {
+    "video": "/tmp/claude-0/s/280785235028/scratchpad/tw3/vod2.mp4",
+    "t": 69.8,
+    "grade": "mid",
+    "span": 0.1
+   },
+   "crop": [
+    0.36,
+    0.25,
+    0.64,
+    0.95
+   ],
+   "x": 120,
+   "y": 1230,
+   "w": 360,
+   "rot": -3
+  }
+ ],
+ "tags": [
+  {
+   "text": "1 ICON GONE",
+   "x": 500,
+   "y": 1300,
+   "rot": -5,
+   "color": "sun",
+   "size": 64
+  }
+ ]
+}

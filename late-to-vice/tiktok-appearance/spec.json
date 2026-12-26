@@ -1,0 +1,89 @@
+{
+ "focus_x": 960,
+ "grade": "null",
+ "slug": "appearance",
+ "source_note": "appearance.mp4 = VOD 2969129465 0:00-0:46 (icon inset 0:14-0:46) + VOD 2968889860 5:06:27-5:06:33 (loading tip) + VOD 2969129465 1:10-1:16",
+ "segments": [
+  [
+   14,
+   20,
+   1,
+   1
+  ],
+  [
+   20,
+   36,
+   1.6,
+   1
+  ],
+  [
+   36,
+   46,
+   1.2,
+   1
+  ],
+  [
+   46,
+   52,
+   1,
+   1
+  ],
+  [
+   52,
+   58,
+   1,
+   1
+  ]
+ ],
+ "caps": [
+  {
+   "a": 0,
+   "b": 3.6,
+   "pos": "top",
+   "size": "huge",
+   "kick": "GTA 6 \u00b7 Wanted level",
+   "text": "Cops know<br><span class=\"r\">your look</span>",
+   "fx": "slam"
+  },
+  {
+   "a": 3.6,
+   "b": 6,
+   "pos": "top",
+   "text": "See the <span class=\"r\">2 icons</span>?",
+   "sub": "Under your stars"
+  },
+  {
+   "a": 6,
+   "b": 11,
+   "pos": "top",
+   "text": "Cap on\u2026 <span class=\"r\">still 2</span>"
+  },
+  {
+   "a": 11,
+   "b": 16,
+   "pos": "top",
+   "text": "Add <span class=\"c\">shades</span>\u2026"
+  },
+  {
+   "a": 16,
+   "b": 24.3,
+   "pos": "top",
+   "text": "One icon <span class=\"g\">gone</span>",
+   "sub": "The hanger stays: that's your outfit"
+  },
+  {
+   "a": 24.3,
+   "b": 30.3,
+   "pos": "top",
+   "kick": "The game's own tip",
+   "text": "<span class=\"c\">Change clothes</span>",
+   "sub": "\"\u2026to keep them off your tail\""
+  }
+ ],
+ "end": {
+  "a": 30.6,
+  "h": "Did YOU<br><span>know this?</span>",
+  "k": "Late to Vice"
+ },
+ "badges": []
+}
