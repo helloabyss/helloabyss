@@ -1,175 +1,49 @@
 {
- "style": "hero",
+ "style": "poster",
  "size": "long",
- "sticker": true,
- "bg": {
+ "mode": "full",
+ "img": {
   "video": "/tmp/claude-0/s/280785235028/scratchpad/tw2/vod.mp4",
-  "t": 19433,
-  "grade": "mid",
-  "span": 0.1
+  "t": 20290.0,
+  "grade": "neon",
+  "span": 0.04
  },
- "bgblur": 16,
- "glow": [
-  70,
-  55
+ "region": [
+  80,
+  90,
+  1700,
+  1001
  ],
- "subjects": [
-  {
-   "kind": "photo",
-   "img": {
-    "video": "/tmp/claude-0/s/280785235028/scratchpad/tw2/vod.mp4",
-    "t": 19881,
-    "grade": "none",
-    "span": 0.1
-   },
-   "crop": [
-    0.0,
-    0.12,
-    1.0,
-    0.86
-   ],
-   "x": 600,
-   "y": 140,
-   "w": 650,
-   "rot": 3
-  }
- ],
- "kicker": "GTA 6 \u00b7 guns explained",
- "head": "$54,568<br><span>ON GUNS</span>",
- "headpos": [
-  44,
-  60
- ],
- "headsize": 112,
- "tags": [
-  {
-   "text": "WORTH IT?",
-   "x": 70,
-   "y": 440,
-   "rot": -5,
-   "color": "sun",
-   "size": 76
-  },
-  {
-   "text": "$10,000",
-   "x": 700,
-   "y": 560,
-   "rot": 4,
-   "color": "red",
-   "size": 64
-  }
- ],
+ "label": "Weapons guide",
+ "sun_y": 10,
  "variants": [
   {
-   "bg": {
+   "img": {
     "video": "/tmp/claude-0/s/280785235028/scratchpad/tw2/vod.mp4",
-    "t": 19433,
-    "grade": "mid",
-    "span": 0.1
+    "t": 20300,
+    "grade": "neon",
+    "span": 0.04
    },
-   "bgblur": 16,
-   "glow": [
-    60,
-    55
-   ],
-   "subjects": [
-    {
-     "kind": "photo",
-     "img": {
-      "video": "/tmp/claude-0/s/280785235028/scratchpad/tw2/vod.mp4",
-      "t": 19881,
-      "grade": "none",
-      "span": 0.1
-     },
-     "crop": [
-      0.0,
-      0.12,
-      1.0,
-      0.86
-     ],
-     "x": 540,
-     "y": 200,
-     "w": 720,
-     "rot": -2
-    }
-   ],
-   "head": "$10,000<br><span>MISTAKE?</span>",
-   "headpos": [
-    40,
-    50
-   ],
-   "headsize": 108,
-   "tags": [
-    {
-     "text": "SKIP IT",
-     "x": 80,
-     "y": 520,
-     "rot": -6,
-     "color": "red",
-     "size": 70
-    }
-   ],
-   "sticker": false
+   "region": [
+    300,
+    70,
+    1700,
+    858
+   ]
   },
   {
-   "bg": {
+   "img": {
     "video": "/tmp/claude-0/s/280785235028/scratchpad/tw2/vod.mp4",
-    "t": 19433,
-    "grade": "mid",
-    "span": 0.1
+    "t": 20306,
+    "grade": "neon",
+    "span": 0.04
    },
-   "bgblur": 16,
-   "glow": [
-    65,
-    55
-   ],
-   "subjects": [
-    {
-     "kind": "photo",
-     "img": {
-      "video": "/tmp/claude-0/s/280785235028/scratchpad/tw2/vod.mp4",
-      "t": 19463,
-      "grade": "none",
-      "span": 0.05
-     },
-     "crop": [
-      0.12,
-      0.08,
-      1.0,
-      0.92
-     ],
-     "x": 560,
-     "y": 50,
-     "w": 690,
-     "rot": 2
-    }
-   ],
-   "kicker": "GTA 6 \u00b7 gun stats",
-   "head": "READ<br>THIS<br><span>FIRST</span>",
-   "headpos": [
-    44,
-    50
-   ],
-   "headsize": 120,
-   "tags": [
-    {
-     "text": "GREEN = UP",
-     "x": 520,
-     "y": 560,
-     "rot": -4,
-     "color": "sun",
-     "size": 54
-    },
-    {
-     "text": "RED = DOWN",
-     "x": 840,
-     "y": 610,
-     "rot": 3,
-     "color": "red",
-     "size": 54
-    }
-   ],
-   "sticker": false
+   "region": [
+    200,
+    80,
+    1700,
+    924
+   ]
   }
  ]
 }
