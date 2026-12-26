@@ -26,7 +26,7 @@ hero    - composer for the strongest covers: a darkened/blurred backdrop, 1-2 cu
 """
 import html as H, json, os, subprocess, sys
 
-FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,800;0,900;1,900&family=JetBrains+Mono:wght@500;700&family=Special+Elite&display=swap">'
+FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,800;0,900;1,900&family=JetBrains+Mono:wght@500;700&family=Special+Elite&display=swap">'
 BASE = """* { margin:0; padding:0; box-sizing:border-box; }
 :root { --night:#150a2e; --pink:#ff3fbf; --sun:#ffb347; --cyan:#1fd6ff; --red:#ff4d6d; }
 body { width:%(W)dpx; height:%(H)dpx; overflow:hidden; position:relative; font-family:Poppins,sans-serif; background:#0b0716; color:#fff; }
@@ -41,7 +41,9 @@ JS = """const { chromium } = require('playwright');  // jpeg q95
   await p.screenshot({ path: process.argv[3], type: 'jpeg', quality: 95 }); await b.close(); })();"""
 
 
-GRADES = {"night": "eq=gamma=1.55:brightness=0.04:contrast=1.1:saturation=1.22",
+GRADES = {"golden": "eq=gamma=1.28:brightness=0.02:contrast=1.1:saturation=1.32,colorbalance=rs=.07:gs=.02:bs=-.07:rm=.05:gm=.0:bm=-.05:rh=.04:bh=-.03",
+          "neon": "eq=gamma=1.3:brightness=0.03:contrast=1.08:saturation=1.3,colorbalance=rs=.05:bs=.05:rm=.04:bm=.04",
+          "night": "eq=gamma=1.55:brightness=0.04:contrast=1.1:saturation=1.22",
           "mid": "eq=gamma=1.35:brightness=0.02:contrast=1.08:saturation=1.2",
           "day": "eq=gamma=1.12:contrast=1.06:saturation=1.15", "none": "null"}
 
@@ -406,25 +408,96 @@ def main(folder):
         render(folder, dict(t, **v), "thumbnail.jpg" if i == 0 else f"thumbnail-{'abcdefgh'[i]}.jpg", i)
 
 
+
+def sr2x(path):
+    """Upscale a stream frame 2x in place (OpenCV dnn_superres, FSRCNN) plus a light unsharp, once per file."""
+    import cv2
+    im = cv2.imread(path)
+    if im is None or im.shape[1] > 2000: return
+    sr = cv2.dnn_superres.DnnSuperResImpl_create(); sr.readModel(os.path.expanduser("~/.thumbkit/FSRCNN_x2.pb")); sr.setModel("fsrcnn", 2)
+    up = sr.upsample(im); blur = cv2.GaussianBlur(up, (0, 0), 1.2)
+    cv2.imwrite(path, cv2.addWeighted(up, 1.35, blur, -0.35, 0))
+
+
+def region_img(src, region, bw, bh, extra=""):
+    """<img> that shows region [x0,y0,x1,y1] (source px, 1920x1080) covering a bw x bh box, centred."""
+    x0, y0, x1, y1 = region
+    k = max(bw / (x1 - x0), bh / (y1 - y0))
+    left = -x0 * k + (bw - (x1 - x0) * k) / 2; top = -y0 * k + (bh - (y1 - y0) * k) / 2
+    return (f'<img src="{src}" style="position:absolute;left:{int(left)}px;top:{int(top)}px;width:{int(1920 * k)}px;'
+            f'height:{int(1080 * k)}px;{extra}">')
+
+
+def poster(t, W, H, folder):
+    """Hero-poster cover (owner, Dec 2026): one real frame, golden-hour/Vice grade, no words except an optional
+    thin guide label, and the fixed LATE TO VICE wordmark. mode "full": the frame crop fills the canvas.
+    mode "plate": a sky plate fills the top and the subject frame sits below it, feathered in (no card, no border)."""
+    tall = H > W
+    def crop_style(c):
+        if not c: return "width:100%;height:100%;object-fit:cover;"
+        return f"object-fit:cover;object-position:{c[0]}% {c[1]}%;width:100%;height:100%;"
+    mode = t.get("mode", "full")
+    css = f"""
+#bg {{ position:absolute; inset:0; overflow:hidden; }}
+#bg img {{ position:absolute; }}
+#tint {{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(21,10,46,.55) 0%, rgba(255,179,71,.10) 28%, rgba(0,0,0,0) 50%,
+         rgba(255,63,191,.10) 78%, rgba(21,10,46,.75) 100%); }}
+#glow {{ position:absolute; inset:0; background:radial-gradient(ellipse at 50% {t.get('sun_y', 22)}%, rgba(255,179,71,.35), rgba(255,179,71,0) 45%);
+         mix-blend-mode:screen; }}
+#label {{ position:absolute; left:0; right:0; top:{300 if tall else 70}px; text-align:center; font-weight:300; text-transform:uppercase;
+          font-size:{t.get('label_size', 50) if tall else 34}px; letter-spacing:.42em; padding-left:.42em; color:#fff;
+          text-shadow:0 2px 18px rgba(21,10,46,.8); }}
+#label i {{ display:block; margin:22px auto 0; width:90px; height:3px; background:var(--sun); }}
+#wm {{ position:absolute; left:{78 if tall else 44}px; top:{1586 if tall else 640}px; font-weight:900; font-style:italic;
+       font-size:{38 if tall else 26}px; letter-spacing:.02em; color:#fff; text-shadow:0 2px 12px rgba(0,0,0,.6); }}
+#wm i {{ display:block; height:{6 if tall else 4}px; width:62%; margin-top:6px; background:var(--pink); border-radius:3px; }}
+"""
+    if mode == "plate":
+        py, ph = t.get("plate_y", 0.42), t.get("plate_h", 0.5)
+        sc = t.get("sky_crop", [50, 0])
+        # region = [x0, y0, x1, y1] in source pixels (1920x1080): the clean part of the frame, menus/HUD left outside.
+        x0, y0, x1, y1 = t.get("region", [0, 0, 1920, 1080])
+        pw = W; k = pw / (x1 - x0); ph = int((y1 - y0) * k); top = int(H * py)
+        skh = top + ph // 2
+        body = (f'<div id="bg"><div style="position:absolute;left:0;top:0;width:{W}px;height:{skh}px;overflow:hidden">'
+                + region_img(t["sky"], t.get("sky_region", [0, 0, 1920, 1080]), W, skh, f'filter:blur({t.get("sky_blur", 0)}px)') + '</div>'
+                f'<div style="position:absolute;left:0;right:0;top:{top + ph // 2}px;bottom:0;background:#150a2e"></div>'
+                f'<div style="position:absolute;left:0;top:{top}px;width:{pw}px;height:{ph}px;overflow:hidden;'
+                f'-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%)">'
+                f'<img src="{t["img"]}" style="position:absolute;left:{-int(x0 * k)}px;top:{-int(y0 * k)}px;width:{int(1920 * k)}px;height:{int(1080 * k)}px"></div>'
+                f'<div style="position:absolute;left:0;right:0;top:{top + ph - 40}px;height:{H}px;background:linear-gradient(180deg,rgba(21,10,46,0),#150a2e 30%)"></div></div>')
+    else:
+        body = ('<div id="bg">' + (region_img(t["img"], t["region"], W, H) if t.get("region")
+                else f'<img src="{t["img"]}" style="inset:0;{crop_style(t.get("crop"))}">') + '</div>')
+    body += '<div id="tint"></div><div id="glow"></div>'
+    if t.get("label"):
+        body += f'<div id="label">{t["label"]}<i></i></div>'
+    body += '<div id="wm">LATE TO VICE<i></i></div>'
+    return css, body
+
+
 def render(folder, t, outname, vi):
     t = json.loads(json.dumps(t))
     def resolve(d, key, name):
         if isinstance(d.get(key), dict):   # {"video": path, "t": seconds, "grade": night|mid|day}
             v = d[key]; d[key] = pick_frame(folder, v["video"], v["t"], v.get("grade", "day"), span=v.get("span", 0.6), out=name)
-    resolve(t, "img", "src-main.png"); resolve(t, "img2", "src-2.png"); resolve(t, "bg", f"src-bg{vi}.png")
+    resolve(t, "img", "src-main.png"); resolve(t, "img2", "src-2.png"); resolve(t, "sky", "src-sky.png"); resolve(t, "bg", f"src-bg{vi}.png")
     for j, sb in enumerate(t.get("subjects", [])):
         key = json.dumps(sb.get("img"), sort_keys=True)
         resolve(sb, "img", "src-sub-" + __import__("hashlib").md5(key.encode()).hexdigest()[:8] + ".png")
     for k in ("top", "bottom"):
         if k in t: resolve(t[k], "img", f"src-{k}.png")
     style = t.get("style", "spotlight")
+    if style == "poster":   # posters blow a small part of the frame up: 2x super-resolution first (layout keeps 1920x1080 coords)
+        for key in ("img", "sky"):
+            if t.get(key): sr2x(os.path.join(folder, t[key]))
     if style == "spotlight":
         subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), "make_thumb.py"), folder], check=True)
         return
     W, H = (1280, 720) if t.get("size") == "long" else (1080, 1920)
-    css, body = {"pop": pop, "split": split, "case": case, "receipt": receipt, "hero": hero}[style](t, W, H, folder)
+    css, body = {"pop": pop, "split": split, "case": case, "receipt": receipt, "hero": hero, "poster": poster}[style](t, W, H, folder)
     page = (f'<!doctype html><html><head><meta charset="utf-8">{FONTS}<style>{BASE % {"W": W, "H": H}}{css}</style></head>'
-            f'<body>{body}{sticker(t, W, H)}</body></html>')
+            f'<body>{body}{"" if style == "poster" else sticker(t, W, H)}</body></html>')
     path = os.path.join(folder, outname.replace(".jpg", ".html"))
     open(path, "w").write(page)
     js = os.path.join(folder, "_shot.js")

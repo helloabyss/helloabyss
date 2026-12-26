@@ -1,7 +1,7 @@
 # Posting package: Car mods trailer (points to the long-form car customization guide)
 
 **Files:** `late-to-vice-trailer-carmods.mp4` · `late-to-vice-trailer-carmods-cover-frame.mp4` · `thumbnail.jpg`
-**Length:** 37.6s · 1080×1920 · Liam narration cut from the long-form, game audio under it
+**Length:** 18.25s · 1080×1920 · new Liam voiceover written for this trailer (no clipped lines), shots from the long-form
 
 **Link it:** YouTube Studio → this Short → Details → **Related video** → "GTA 6 Car Customization Guide: Every Shop & Real Prices". On TikTok, put the long video's YouTube title in the pinned comment (TikTok can't link out).
 
@@ -40,11 +40,11 @@ Full guide is linked above this comment: every garage, real prices, and how to g
 ## Claims to check
 | Time | Claim | Frame shows |
 |---|---|---|
-| 0:02 | Pro Build $3,755 | Long 1:56: "$3,755 LUXURY BUILD - STANDARD" |
-| 0:08 | Elite $28,055, couldn't afford | Long 2:03: "$28,055 LUXURY BUILD - ELITE", "Not enough BuckMe funds" |
-| 0:20 | $3,755 → $2,905, same garage | Long 2:25: "$2,905 LUXURY BUILD - STANDARD" |
-| 0:31 | Respray $100 at Pay 'n' Spray | Narration from the long; frame-checked in that video's claims table |
-| cover | "$28,055" | Same frame as 0:08 |
+| 0:00 | Full (Elite) build on Lucia's car $28,055 | Long 2:01-2:05: "LUXURY BUILD - ELITE", $28,055, "Not enough BuckMe funds" (punch-in at 0:02) |
+| 0:09 | Standard build $3,755 | Long 2:10-2:14: "$3,755 LUXURY BUILD - STANDARD" |
+| 0:11 | Same build, same garage, minutes later: $2,905 | Long 2:25-2:28: "$2,905 LUXURY BUILD - STANDARD", same Euroform garage |
+| 0:14 | $100 fix when the cops know your car | Long 4:05: Respray "Change the vehicle color to reduce recognition"; 4:05 "$100 RED" |
+| cover | "Car mods guide", Lucia's Growler at Euroform | 6h VOD 0:15:37, the car before it was modded |
 
 ## Before you post
 - [ ] **I watched the whole video with sound and every row in Claims to check is right**
