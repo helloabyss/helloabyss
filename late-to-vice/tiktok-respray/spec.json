@@ -1,0 +1,125 @@
+{
+ "focus_x": 960,
+ "grade": "null",
+ "slug": "respray",
+ "source_ranges": [
+  [
+   20538,
+   20546
+  ],
+  [
+   20553,
+   20560
+  ],
+  [
+   20582,
+   20586
+  ],
+  [
+   20684,
+   20716
+  ],
+  [
+   20722,
+   20738
+  ]
+ ],
+ "segments": [
+  [
+   0,
+   8,
+   1.6,
+   1
+  ],
+  [
+   8,
+   15,
+   1.4,
+   1
+  ],
+  [
+   15,
+   19,
+   1,
+   1
+  ],
+  [
+   19,
+   27,
+   1,
+   1
+  ],
+  [
+   27,
+   32,
+   1,
+   1
+  ],
+  [
+   32,
+   44,
+   1.5,
+   1
+  ],
+  [
+   44,
+   51,
+   1,
+   1
+  ],
+  [
+   51,
+   67,
+   2,
+   1
+  ]
+ ],
+ "caps": [
+  {
+   "a": 0,
+   "b": 5,
+   "pos": "top",
+   "size": "huge",
+   "kick": "GTA 6 \u00b7 Pay 'n' Spray",
+   "text": "Jason's truck:<br><span class=\"r\">wrecked</span>",
+   "fx": "slam"
+  },
+  {
+   "a": 5,
+   "b": 10,
+   "pos": "top",
+   "text": "Pay 'n' Spray, Stockyard"
+  },
+  {
+   "a": 14,
+   "b": 22,
+   "pos": "top",
+   "text": "Repair: <span class=\"r\">$320</span>"
+  },
+  {
+   "a": 22,
+   "b": 27,
+   "pos": "top",
+   "text": "Respray\u2026 wait.",
+   "sub": "\"This vehicle has no heat\""
+  },
+  {
+   "a": 27,
+   "b": 35,
+   "pos": "top",
+   "text": "Paid <span class=\"r\">$100</span> anyway"
+  },
+  {
+   "a": 35,
+   "b": 42,
+   "pos": "top",
+   "text": "Blue. Still <span class=\"c\">no heat.</span>"
+  }
+ ],
+ "end": {
+  "a": 44.5,
+  "h": "Would YOU have<br><span>paid it?</span>",
+  "k": "Late to Vice"
+ },
+ "badges": []
+}

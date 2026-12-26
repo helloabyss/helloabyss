@@ -16,6 +16,13 @@ split   - two moments, torn apart. "top": {img,pos,label}, "bottom": {img,pos,la
 case    - evidence photo on a dark desk with a rubber stamp. "img", "pos", "line" (headline), "stamp",
           "tag" (case label line), optional "img2"+"pos2" (second, smaller photo).
 receipt - a till receipt of the run. "img", "pos", "line", "items": [[label, value, "r"|"g"|""], ...], "total": [label, value].
+hero    - composer for the strongest covers: a darkened/blurred backdrop, 1-2 cut-out subjects (cars, people, objects)
+          with a white sticker outline, a giant 1-3 word headline and big price tags.
+          "bg": still, "bgblur": px (default 10), "subjects": [{"img", "x", "y", "w" (px), "rot", "kind": "object"|"person",
+          "crop": [x0,y0,x1,y1] fractions of the still, "label"}], "head": headline html (use <span> for the accent colour),
+          "headpos": [x, y], "headsize": px, "tags": [{"text", "x", "y", "rot", "color": sun|red|cyan|pink|white, "strike": bool, "size"}],
+          "arrow": [x, y, rot] draws a fat arrow between two subjects.
+"variants": [ {overrides}, ... ] in any style writes thumbnail-b.jpg, thumbnail-c.jpg ... for YouTube's Test & Compare.
 """
 import html as H, json, os, subprocess, sys
 
@@ -299,13 +306,115 @@ def receipt(t, W, H, folder):
     return css, body
 
 
+def cut_object(folder, src, crop, name, outline=6):
+    """Cut a non-person subject (car, gun, bag) out of a still with the general model; white sticker outline."""
+    import numpy as np
+    from PIL import Image
+    from rembg import new_session, remove
+    from scipy import ndimage
+    dst = os.path.join(folder, name)
+    if os.path.exists(dst) and os.path.getmtime(dst) > os.path.getmtime(os.path.join(folder, src)):
+        return name
+    im = Image.open(os.path.join(folder, src)).convert("RGB")
+    if crop:
+        w, h = im.size; im = im.crop((int(crop[0] * w), int(crop[1] * h), int(crop[2] * w), int(crop[3] * h)))
+    a = np.array(remove(im, session=new_session("isnet-general-use")))
+    m = a[:, :, 3] > 128
+    lab, n = ndimage.label(m)
+    if n:
+        sizes = ndimage.sum(np.ones_like(lab), lab, range(1, n + 1))
+        m = np.isin(lab, [i + 1 for i, z in enumerate(sizes) if z >= max(sizes) * 0.2])
+    m = ndimage.binary_fill_holes(ndimage.binary_opening(m, iterations=2))
+    m = ndimage.gaussian_filter(m.astype(float), 1.4) > .5
+    soft = ndimage.gaussian_filter(m.astype(float), .8)
+    yy, xx = np.ogrid[-outline:outline + 1, -outline:outline + 1]
+    ring = ndimage.gaussian_filter(ndimage.binary_dilation(m, structure=(xx * xx + yy * yy) <= outline * outline).astype(float), .9)
+    rgb = np.array(im).astype(float)
+    out = rgb * soft[..., None] + 255 * (1 - soft[..., None])
+    alpha = np.maximum(ring, soft)
+    ys, xs = np.where(alpha > .05)
+    box = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
+    Image.fromarray(np.dstack([out, alpha * 255]).clip(0, 255).astype("uint8")).crop(box).save(dst)
+    return name
+
+
+TAGC = {"sun": ("var(--sun)", "var(--night)"), "red": ("var(--red)", "#fff"), "cyan": ("var(--cyan)", "var(--night)"),
+        "pink": ("var(--pink)", "#fff"), "white": ("#fff", "var(--night)")}
+
+
+def hero(t, W, H, folder):
+    tall = H > W
+    bg = prep(folder, t["bg"], W, H, t.get("pos", 50), t.get("zoom", 1.0))
+    subs = ""
+    for i, sb in enumerate(t.get("subjects", [])):
+        if sb.get("kind") == "photo":   # a real frame as a framed card: crop, white border, no cut-out
+            from PIL import Image
+            im = Image.open(os.path.join(folder, sb["img"])).convert("RGB"); w0, h0 = im.size; cr = sb.get("crop") or [0, 0, 1, 1]
+            c = os.path.splitext(sb["img"])[0] + "-" + "_".join(map(str, cr)) + "-photo.png"
+            im.crop((int(cr[0] * w0), int(cr[1] * h0), int(cr[2] * w0), int(cr[3] * h0))).save(os.path.join(folder, c))
+            c = c + '" style="width:100%;border:8px solid #fff;border-radius:14px;display:block'
+        elif sb.get("kind") == "person":
+            base = prep(folder, sb["img"], W, H, sb.get("pos", 50), sb.get("zoom", 1.0), name=f"{os.path.splitext(sb['img'])[0]}-sub-{W}x{H}.png")
+            c = os.path.splitext(base)[0] + "-cut.png"; cutout(os.path.join(folder, base), os.path.join(folder, c), sb.get("outline", 10), (0, W))
+        else:
+            cn = os.path.splitext(sb["img"])[0] + "-" + "_".join(str(v) for v in (sb.get("crop") or [])) + "-cut.png"
+            c = cut_object(folder, sb["img"], sb.get("crop"), cn, sb.get("outline", 6))
+        lab = (f'<div class="slab" style="left:{sb.get("lx", 0)}px;top:{sb.get("ly", -10)}px">{sb["label"]}</div>' if sb.get("label") else "")
+        subs += (f'<div class="sub" style="left:{sb["x"]}px;top:{sb["y"]}px;width:{sb["w"]}px;transform:rotate({sb.get("rot", 0)}deg)">'
+                 + (f'<img src="{c}">' if "border:" in c else f'<img src="{c}" style="width:100%">') + f'{lab}</div>')
+    tags = ""
+    for g in t.get("tags", []):
+        bgc, fg = TAGC.get(g.get("color", "sun"))
+        strike = '<i class="strike"></i>' if g.get("strike") else ""
+        tags += (f'<div class="tag" style="left:{g["x"]}px;top:{g["y"]}px;transform:rotate({g.get("rot", -6)}deg);'
+                 f'background:{bgc};color:{fg};font-size:{g.get("size", 64 if not tall else 96)}px">{g["text"]}{strike}</div>')
+    arrow = ""
+    if t.get("arrow"):
+        ax, ay, ar = t["arrow"]
+        arrow = (f'<svg class="arrow" style="left:{ax}px;top:{ay}px;transform:rotate({ar}deg)" width="200" height="120" viewBox="0 0 200 120">'
+                 '<path d="M10 40 H120 V10 L190 60 L120 110 V80 H10 Z" fill="#ffb347" stroke="#150a2e" stroke-width="10" stroke-linejoin="round"/></svg>')
+    hx, hy = t.get("headpos", [50, 40] if not tall else [60, 230])
+    hs = t.get("headsize", 150 if not tall else 190)
+    css = f"""
+#bg {{ position:absolute; inset:-30px; {img(bg)} filter:blur({t.get("bgblur", 10)}px) brightness(.5) saturate(1.25); }}
+#glow {{ position:absolute; inset:0; background:radial-gradient(60% 70% at {t.get("glow", [65, 60])[0]}% {t.get("glow", [65, 60])[1]}%, rgba(255,63,191,.42) 0%, rgba(31,214,255,.12) 45%, rgba(0,0,0,0) 70%),
+        linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,0) 40%, rgba(0,0,0,.55)); }}
+.sub {{ position:absolute; filter:drop-shadow(0 22px 34px rgba(0,0,0,.75)); }}
+.slab {{ position:absolute; font-family:"JetBrains Mono",monospace; font-weight:700; font-size:{30 if not tall else 44}px; letter-spacing:.12em;
+        background:var(--night); color:#fff; padding:6px 16px; border-radius:10px; border:4px solid #fff; }}
+#head {{ position:absolute; left:{hx}px; top:{hy}px; font-weight:900; font-style:italic; font-size:{hs}px; line-height:.86;
+        letter-spacing:-.03em; --sw:{max(12, hs // 9)}px; text-shadow:0 16px 40px rgba(0,0,0,.55); }}
+#head span {{ color:var(--sun); }}
+#head .kick {{ font-size:{24 if not tall else 34}px; font-style:normal; letter-spacing:.14em; -webkit-text-stroke:0; display:inline-block;
+        background:rgba(11,7,22,.85); padding:8px 16px; border-radius:10px; margin-bottom:14px; text-shadow:none; }}
+.tag {{ position:absolute; font-family:Poppins,sans-serif; font-weight:900; padding:4px 26px 8px; border:7px solid var(--night);
+       border-radius:18px; box-shadow:0 14px 30px rgba(0,0,0,.55); line-height:1.05; white-space:nowrap; }}
+.tag .strike {{ position:absolute; left:-4%; right:-4%; top:46%; height:.13em; background:var(--night); transform:rotate(-8deg); border-radius:6px; }}
+.arrow {{ position:absolute; filter:drop-shadow(0 10px 20px rgba(0,0,0,.6)); }}
+"""
+    kick = f'<div class="kick">{t["kicker"]}</div><br>' if t.get("kicker") else ""
+    body = (f'<div id="bg"></div><div id="glow"></div>{subs}{arrow}'
+            f'<div id="head" class="stroke">{kick}{t.get("head", "")}</div>{tags}')
+    return css, body
+
+
 def main(folder):
     folder = os.path.abspath(folder)
     t = json.load(open(os.path.join(folder, "thumb.json")))
+    variants = t.pop("variants", [])
+    for i, v in enumerate([{}] + variants):
+        render(folder, dict(t, **v), "thumbnail.jpg" if i == 0 else f"thumbnail-{'abcdefgh'[i]}.jpg", i)
+
+
+def render(folder, t, outname, vi):
+    t = json.loads(json.dumps(t))
     def resolve(d, key, name):
         if isinstance(d.get(key), dict):   # {"video": path, "t": seconds, "grade": night|mid|day}
-            v = d[key]; d[key] = pick_frame(folder, v["video"], v["t"], v.get("grade", "day"), out=name)
-    resolve(t, "img", "src-main.png"); resolve(t, "img2", "src-2.png")
+            v = d[key]; d[key] = pick_frame(folder, v["video"], v["t"], v.get("grade", "day"), span=v.get("span", 0.6), out=name)
+    resolve(t, "img", "src-main.png"); resolve(t, "img2", "src-2.png"); resolve(t, "bg", f"src-bg{vi}.png")
+    for j, sb in enumerate(t.get("subjects", [])):
+        key = json.dumps(sb.get("img"), sort_keys=True)
+        resolve(sb, "img", "src-sub-" + __import__("hashlib").md5(key.encode()).hexdigest()[:8] + ".png")
     for k in ("top", "bottom"):
         if k in t: resolve(t[k], "img", f"src-{k}.png")
     style = t.get("style", "spotlight")
@@ -313,18 +422,18 @@ def main(folder):
         subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), "make_thumb.py"), folder], check=True)
         return
     W, H = (1280, 720) if t.get("size") == "long" else (1080, 1920)
-    css, body = {"pop": pop, "split": split, "case": case, "receipt": receipt}[style](t, W, H, folder)
+    css, body = {"pop": pop, "split": split, "case": case, "receipt": receipt, "hero": hero}[style](t, W, H, folder)
     page = (f'<!doctype html><html><head><meta charset="utf-8">{FONTS}<style>{BASE % {"W": W, "H": H}}{css}</style></head>'
             f'<body>{body}{sticker(t, W, H)}</body></html>')
-    path = os.path.join(folder, "thumbnail.html")
+    path = os.path.join(folder, outname.replace(".jpg", ".html"))
     open(path, "w").write(page)
     js = os.path.join(folder, "_shot.js")
     open(js, "w").write(JS)
     try:
-        subprocess.run(["node", js, path, os.path.join(folder, "thumbnail.jpg"), str(W), str(H)], check=True)
+        subprocess.run(["node", js, path, os.path.join(folder, outname), str(W), str(H)], check=True)
     finally:
         os.remove(js)
-    print("wrote", os.path.join(folder, "thumbnail.jpg"), style, f"{W}x{H}")
+    print("wrote", os.path.join(folder, outname), style, f"{W}x{H}")
 
 
 if __name__ == "__main__":

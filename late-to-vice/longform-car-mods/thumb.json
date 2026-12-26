@@ -1,0 +1,180 @@
+{
+ "style": "hero",
+ "size": "long",
+ "sticker": true,
+ "bg": {
+  "video": "/tmp/claude-0/s/280785235028/scratchpad/tw2/vod.mp4",
+  "t": 937,
+  "grade": "mid"
+ },
+ "bgblur": 14,
+ "glow": [
+  75,
+  60
+ ],
+ "subjects": [
+  {
+   "kind": "photo",
+   "img": {
+    "video": "/tmp/claude-0/s/280785235028/scratchpad/tw2/vod.mp4",
+    "t": 934,
+    "grade": "mid"
+   },
+   "crop": [
+    0.12,
+    0.3,
+    0.78,
+    0.92
+   ],
+   "x": 560,
+   "y": 110,
+   "w": 690,
+   "rot": 3
+  }
+ ],
+ "kicker": "GTA 6 \u00b7 car mods",
+ "head": "DON'T<br><span>OVERPAY</span>",
+ "headpos": [
+  44,
+  40
+ ],
+ "headsize": 138,
+ "tags": [
+  {
+   "text": "$28,055",
+   "x": 60,
+   "y": 440,
+   "rot": -7,
+   "color": "red",
+   "strike": true,
+   "size": 72
+  },
+  {
+   "text": "$100 TRICK",
+   "x": 70,
+   "y": 575,
+   "rot": 4,
+   "color": "sun",
+   "size": 58
+  }
+ ],
+ "variants": [
+  {
+   "bg": {
+    "video": "/tmp/claude-0/s/280785235028/scratchpad/tw2/vod.mp4",
+    "t": 937,
+    "grade": "mid"
+   },
+   "bgblur": 14,
+   "glow": [
+    50,
+    62
+   ],
+   "subjects": [
+    {
+     "kind": "photo",
+     "img": {
+      "video": "/tmp/claude-0/s/280785235028/scratchpad/tw2/vod.mp4",
+      "t": 934,
+      "grade": "mid"
+     },
+     "crop": [
+      0.12,
+      0.3,
+      0.78,
+      0.92
+     ],
+     "x": 20,
+     "y": 290,
+     "w": 560,
+     "rot": -3,
+     "label": "BEFORE",
+     "lx": 20,
+     "ly": -44
+    },
+    {
+     "kind": "photo",
+     "img": {
+      "video": "/tmp/claude-0/s/280785235028/scratchpad/tw2/vod.mp4",
+      "t": 1355,
+      "grade": "night"
+     },
+     "crop": [
+      0.2,
+      0.3,
+      0.78,
+      0.9
+     ],
+     "x": 690,
+     "y": 290,
+     "w": 560,
+     "rot": 3,
+     "label": "AFTER",
+     "lx": 20,
+     "ly": -44
+    }
+   ],
+   "arrow": [
+    540,
+    430,
+    0
+   ],
+   "head": "SAME <span>CAR</span>",
+   "headpos": [
+    40,
+    30
+   ],
+   "headsize": 110,
+   "tags": [],
+   "sticker": false
+  },
+  {
+   "bg": {
+    "video": "/tmp/claude-0/s/280785235028/scratchpad/tw2/vod.mp4",
+    "t": 20697,
+    "grade": "day"
+   },
+   "bgblur": 14,
+   "glow": [
+    60,
+    60
+   ],
+   "subjects": [
+    {
+     "kind": "photo",
+     "img": {
+      "video": "/tmp/claude-0/s/280785235028/scratchpad/tw2/vod.mp4",
+      "t": 20700,
+      "grade": "day"
+     },
+     "crop": [
+      0.05,
+      0.1,
+      0.72,
+      0.74
+     ],
+     "x": 560,
+     "y": 60,
+     "w": 680,
+     "rot": 3
+    }
+   ],
+   "head": "COPS<br>KNOW<br><span>YOUR CAR?</span>",
+   "headpos": [
+    44,
+    60
+   ],
+   "headsize": 112,
+   "tags": [
+    {
+     "text": "$100 FIX",
+     "x": 640,
+     "y": 560,
+     "rot": -5,
+     "color": "sun",
+     "size": 72
+    }
+   ]
+  }
+ ]
+}

@@ -131,12 +131,20 @@ No default circle. Pick a style per video, for Shorts and long-form alike, and b
 | `case` | Evidence, rules, explainers: pinned photos + a rubber stamp | impounded, police explainer |
 | `receipt` | Money, totals, payouts: an itemised receipt | supercut night total |
 | `spotlight` | The point is a small detail to find. The only style with the ring (`make_thumb.py`) | hidden item, Easter egg |
+| `hero` | Default for long-form and car/money Shorts: giant 1–3 word hook, real frames as framed photo cards (or a clean cut-out), big price tags | car-mods "DON'T OVERPAY", lucia-car "WHICH ONE?" |
 
 - **Thumbnail ≠ title.** The cover adds the hook; it doesn't repeat the title. Max ~4 big words.
 - **Real frames, sharp and clean.** Give `img` as `{"video": ..., "t": ..., "grade": "night|mid|day"}`: thumbkit takes
   the sharpest frame within ±0.6s, scales it with Lanczos + denoise + sharpen (no browser upscaling), and cuts characters
   out with a white sticker outline, **including what they hold** (guns, bags). Check the cut-out: no stray hands or
   HUD text, the held object in front of the word.
+- **Thumbnail text is a hook, 1–4 words, huge** (owner, Dec 2026: "we need better thumbnails & thumbnail titles"). A question or a
+  tension, never a label: "DON'T OVERPAY", "WHICH ONE?", "$100 FOR WHAT?", "SKIP THESE?". Numbers go on big tilted price tags.
+- **Long-form gets 3 thumbnails** (`"variants"` in thumb.json → `thumbnail.jpg`, `thumbnail-b.jpg`, `thumbnail-c.jpg`) for YouTube
+  Studio's Test & Compare. Each variant tries a different hook, not just a different colour.
+- **No cut-outs of vehicles behind game menus** (owner: "the cutouts are not working, it's cutting off the cars"). Cars almost always sit
+  under the HUD/menu panels, so use them whole as `"kind": "photo"` cards. Only cut out people or cars in a clean shot with nothing
+  over them, and look at the result: a cut-out that loses any part of the car is rejected.
 - **Readable at phone size.** Shrink it to ~120px wide and look: the big word must still read.
 - **Honest.** Every number, stamp and name on the cover is a claim: frame-check it and list it in Claims to check.
 

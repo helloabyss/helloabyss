@@ -1,0 +1,74 @@
+{
+ "style": "hero",
+ "bg": {
+  "video": "/tmp/claude-0/s/280785235028/scratchpad/tw2/vod.mp4",
+  "t": 20700,
+  "grade": "day"
+ },
+ "bgblur": 16,
+ "glow": [
+  50,
+  55
+ ],
+ "head": "$100<br><span>FOR WHAT?</span>",
+ "headpos": [
+  70,
+  230
+ ],
+ "headsize": 170,
+ "kicker": "GTA 6 \u00b7 Pay 'n' Spray",
+ "subjects": [
+  {
+   "kind": "photo",
+   "img": {
+    "video": "/tmp/claude-0/s/280785235028/scratchpad/tw2/vod.mp4",
+    "t": 20690,
+    "grade": "day"
+   },
+   "crop": [
+    0.03,
+    0.1,
+    0.75,
+    0.9
+   ],
+   "x": 80,
+   "y": 700,
+   "w": 720,
+   "rot": -4,
+   "label": "WRECKED",
+   "lx": 0,
+   "ly": -34
+  },
+  {
+   "kind": "photo",
+   "img": {
+    "video": "/tmp/claude-0/s/280785235028/scratchpad/tw2/vod.mp4",
+    "t": 20712,
+    "grade": "day"
+   },
+   "crop": [
+    0.03,
+    0.1,
+    0.75,
+    0.9
+   ],
+   "x": 290,
+   "y": 1120,
+   "w": 720,
+   "rot": 3,
+   "label": "$100 LATER",
+   "lx": 0,
+   "ly": -34
+  }
+ ],
+ "tags": [
+  {
+   "text": "IT HAD NO HEAT",
+   "x": 120,
+   "y": 1600,
+   "rot": -4,
+   "color": "red",
+   "size": 70
+  }
+ ]
+}

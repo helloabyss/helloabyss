@@ -1,0 +1,89 @@
+{
+ "style": "hero",
+ "bg": {
+  "video": "/tmp/claude-0/s/280785235028/scratchpad/tw2/vod.mp4",
+  "t": 937,
+  "grade": "mid"
+ },
+ "bgblur": 16,
+ "glow": [
+  50,
+  55
+ ],
+ "head": "WHICH<br><span>ONE?</span>",
+ "headpos": [
+  70,
+  210
+ ],
+ "headsize": 200,
+ "kicker": "GTA 6 \u00b7 Lucia's car",
+ "subjects": [
+  {
+   "kind": "photo",
+   "img": {
+    "video": "/tmp/claude-0/s/280785235028/scratchpad/tw2/vod.mp4",
+    "t": 934,
+    "grade": "mid",
+    "span": 0.1
+   },
+   "crop": [
+    0.12,
+    0.3,
+    0.78,
+    0.92
+   ],
+   "x": 90,
+   "y": 760,
+   "w": 640,
+   "rot": -4,
+   "label": "1",
+   "lx": -20,
+   "ly": -30
+  },
+  {
+   "kind": "photo",
+   "img": {
+    "video": "/tmp/claude-0/s/280785235028/scratchpad/tw2/vod.mp4",
+    "t": 1265,
+    "grade": "mid",
+    "span": 0.1
+   },
+   "crop": [
+    0.02,
+    0.3,
+    0.76,
+    0.97
+   ],
+   "x": 360,
+   "y": 1060,
+   "w": 640,
+   "rot": 3,
+   "label": "2",
+   "lx": -20,
+   "ly": -30
+  },
+  {
+   "kind": "photo",
+   "img": {
+    "video": "/tmp/claude-0/s/280785235028/scratchpad/tw2/vod.mp4",
+    "t": 16316,
+    "grade": "day",
+    "span": 0.1
+   },
+   "crop": [
+    0.12,
+    0.42,
+    0.72,
+    0.86
+   ],
+   "x": 80,
+   "y": 1370,
+   "w": 640,
+   "rot": -3,
+   "label": "3",
+   "lx": -20,
+   "ly": -30
+  }
+ ],
+ "tags": []
+}

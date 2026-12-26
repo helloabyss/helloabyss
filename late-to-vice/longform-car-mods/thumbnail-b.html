@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,800;0,900;1,900&family=JetBrains+Mono:wght@500;700&family=Special+Elite&display=swap"><style>* { margin:0; padding:0; box-sizing:border-box; }
+:root { --night:#150a2e; --pink:#ff3fbf; --sun:#ffb347; --cyan:#1fd6ff; --red:#ff4d6d; }
+body { width:1280px; height:720px; overflow:hidden; position:relative; font-family:Poppins,sans-serif; background:#0b0716; color:#fff; }
+.kick { font-family:"JetBrains Mono",monospace; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--cyan); }
+.stroke { paint-order:stroke fill; -webkit-text-stroke:var(--sw,14px) var(--night); }
+.pill { display:inline-block; font-family:"JetBrains Mono",monospace; font-weight:700; color:var(--night); background:var(--sun); border:5px solid var(--night); border-radius:14px; padding:10px 22px; }
+#stk { position:absolute; filter:drop-shadow(0 12px 24px rgba(0,0,0,.6)); transform:rotate(8deg); }
+
+#bg { position:absolute; inset:-30px; background-image:url(src-bg1-1280x720-p50-z1.0.png);background-size:cover;background-position:50% 50%; filter:blur(14px) brightness(.5) saturate(1.25); }
+#glow { position:absolute; inset:0; background:radial-gradient(60% 70% at 50% 62%, rgba(255,63,191,.42) 0%, rgba(31,214,255,.12) 45%, rgba(0,0,0,0) 70%),
+        linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,0) 40%, rgba(0,0,0,.55)); }
+.sub { position:absolute; filter:drop-shadow(0 22px 34px rgba(0,0,0,.75)); }
+.slab { position:absolute; font-family:"JetBrains Mono",monospace; font-weight:700; font-size:30px; letter-spacing:.12em;
+        background:var(--night); color:#fff; padding:6px 16px; border-radius:10px; border:4px solid #fff; }
+#head { position:absolute; left:40px; top:30px; font-weight:900; font-style:italic; font-size:110px; line-height:.86;
+        letter-spacing:-.03em; --sw:12px; text-shadow:0 16px 40px rgba(0,0,0,.55); }
+#head span { color:var(--sun); }
+#head .kick { font-size:24px; font-style:normal; letter-spacing:.14em; -webkit-text-stroke:0; display:inline-block;
+        background:rgba(11,7,22,.85); padding:8px 16px; border-radius:10px; margin-bottom:14px; text-shadow:none; }
+.tag { position:absolute; font-family:Poppins,sans-serif; font-weight:900; padding:4px 26px 8px; border:7px solid var(--night);
+       border-radius:18px; box-shadow:0 14px 30px rgba(0,0,0,.55); line-height:1.05; white-space:nowrap; }
+.tag .strike { position:absolute; left:-4%; right:-4%; top:46%; height:.13em; background:var(--night); transform:rotate(-8deg); border-radius:6px; }
+.arrow { position:absolute; filter:drop-shadow(0 10px 20px rgba(0,0,0,.6)); }
+</style></head><body><div id="bg"></div><div id="glow"></div><div class="sub" style="left:20px;top:290px;width:560px;transform:rotate(-3deg)"><img src="src-sub-085f62b7-0.12_0.3_0.78_0.92-photo.png" style="width:100%;border:8px solid #fff;border-radius:14px;display:block"><div class="slab" style="left:20px;top:-44px">BEFORE</div></div><div class="sub" style="left:690px;top:290px;width:560px;transform:rotate(3deg)"><img src="src-sub-0381db2d-0.2_0.3_0.78_0.9-photo.png" style="width:100%;border:8px solid #fff;border-radius:14px;display:block"><div class="slab" style="left:20px;top:-44px">AFTER</div></div><svg class="arrow" style="left:540px;top:430px;transform:rotate(0deg)" width="200" height="120" viewBox="0 0 200 120"><path d="M10 40 H120 V10 L190 60 L120 110 V80 H10 Z" fill="#ffb347" stroke="#150a2e" stroke-width="10" stroke-linejoin="round"/></svg><div id="head" class="stroke"><div class="kick">GTA 6 · car mods</div><br>SAME <span>CAR</span></div></body></html>
