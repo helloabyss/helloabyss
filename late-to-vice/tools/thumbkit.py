@@ -469,7 +469,8 @@ def poster(t, W, H, folder):
     else:
         body = ('<div id="bg">' + (region_img(t["img"], t["region"], W, H) if t.get("region")
                 else f'<img src="{t["img"]}" style="inset:0;{crop_style(t.get("crop"))}">') + '</div>')
-    body += '<div id="tint"></div><div id="glow"></div>'
+    if not t.get("plain"):   # plain: the plate is already graded (tools/posterfx.py), no extra haze
+        body += '<div id="tint"></div><div id="glow"></div>'
     if t.get("label"):
         body += f'<div id="label">{t["label"]}<i></i></div>'
     body += '<div id="wm">LATE TO VICE<i></i></div>'
