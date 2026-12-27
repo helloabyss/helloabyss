@@ -139,6 +139,10 @@ movie-poster still, and the whole shelf should read as one premium set:
 - **Source shots come from the game's photo mode, not menus.** Menus, HUD and stat panels never appear on a cover. Ask the
   owner to grab 2–3 photo-mode shots per video (golden hour, character beside the subject, HUD off). Until then, use the
   cleanest gameplay frame with no HUD, graded warm, and say in the chat reply that a photo-mode shot would make it better.
+- **Photo-mode library: `assets/photo-mode/`** (owner, Dec 2026: "these can be used for future thumbnails"). Check it
+  first for every new cover; name new shots `<who>-<where>-<subject>.jpg`. Build with `tools/posterfx.py` (`"mode":"frame"`,
+  regions in the photo's own pixels, 2576×1449 for console captures) then `tools/thumbkit.py` (`"plain": true`) for label and
+  wordmark. Keep the label clear of faces: put the hero in the left or right third.
 - **Real game footage only, honest.** Regrade, relight and sharpen freely, but no AI-invented cars, people or places, and
   the subject on the cover must be in the video. A named title is a claim: frame-check it.
 - **Guide videos (tutorials, how-tos, explainers): same colours, cleaner and more deliberate** (owner, Dec 2026).

@@ -23,7 +23,8 @@ if sp.get("mode") == "frame":
         sr = cv2.dnn_superres.DnnSuperResImpl_create(); sr.readModel("/root/.thumbkit/FSRCNN_x2.pb"); sr.setModel("fsrcnn", 2)
         src = Image.fromarray(cv2.cvtColor(sr.upsample(cv2.cvtColor(np.array(src), cv2.COLOR_RGB2BGR)), cv2.COLOR_BGR2RGB))
     im = cover(src, [0, 0, src.width, src.height], W, H)
-    im = ImageEnhance.Color(im).enhance(sp.get("sat", 1.55)); im = ImageEnhance.Contrast(im).enhance(1.22)
+    im = ImageEnhance.Brightness(im).enhance(sp.get("bright", 1.0))
+    im = ImageEnhance.Color(im).enhance(sp.get("sat", 1.55)); im = ImageEnhance.Contrast(im).enhance(sp.get("contrast", 1.22))
     im = im.filter(ImageFilter.UnsharpMask(radius=8, percent=45, threshold=2)).filter(ImageFilter.UnsharpMask(radius=1.3, percent=110, threshold=1))
     a = np.asarray(im).astype(np.float32) / 255
     yy, xx = np.mgrid[0:H, 0:W] / np.array([H, W])[:, None, None]
