@@ -1,0 +1,146 @@
+{
+ "slug": "wasted-twice",
+ "focus_x": 960,
+ "source_ranges": [
+  [
+   22397.5,
+   22400.5,
+   1,
+   1
+  ],
+  [
+   21848,
+   21862,
+   2,
+   1
+  ],
+  [
+   21876,
+   21884.5,
+   1,
+   1
+  ],
+  [
+   22336,
+   22346,
+   2,
+   1
+  ],
+  [
+   22352,
+   22378,
+   3.5,
+   1
+  ],
+  [
+   22381,
+   22386,
+   1,
+   1
+  ],
+  [
+   22394,
+   22400.5,
+   1.2,
+   1
+  ]
+ ],
+ "caps": [
+  {
+   "a": 0,
+   "b": 3,
+   "pos": "low",
+   "size": "huge",
+   "kick": "GTA 6 \u00b7 Chapter 3",
+   "text": "Again.",
+   "fx": "slam"
+  },
+  {
+   "a": 3,
+   "b": 10,
+   "pos": "top",
+   "kick": "Attempt 1",
+   "text": "Shootout in the safehouse"
+  },
+  {
+   "a": 10,
+   "b": 16.8,
+   "pos": "top",
+   "text": "Holding the stairs\u2026"
+  },
+  {
+   "a": 18.5,
+   "b": 23.5,
+   "pos": "top",
+   "kick": "Attempt 2",
+   "text": "New plan: <span class=\"r\">the roof</span>"
+  },
+  {
+   "a": 23.5,
+   "b": 30.9,
+   "pos": "top",
+   "text": "Quietly down the ladder"
+  },
+  {
+   "a": 30.9,
+   "b": 35.9,
+   "pos": "top",
+   "text": "Spotted."
+  },
+  {
+   "a": 35.9,
+   "b": 40,
+   "pos": "top",
+   "text": "Same building.<br><span class=\"r\">Same ending.</span>"
+  }
+ ],
+ "end": {
+  "a": 41.1,
+  "h": "How would YOU<br><span>get in?</span>",
+  "k": "Late to Vice"
+ },
+ "segments": [
+  [
+   0,
+   3.0,
+   1,
+   1
+  ],
+  [
+   3.0,
+   17.0,
+   2,
+   1
+  ],
+  [
+   17.0,
+   25.5,
+   1,
+   1
+  ],
+  [
+   25.5,
+   35.5,
+   2,
+   1
+  ],
+  [
+   35.5,
+   61.5,
+   3.5,
+   1
+  ],
+  [
+   61.5,
+   66.5,
+   1,
+   1
+  ],
+  [
+   66.5,
+   73.0,
+   1.2,
+   1
+  ]
+ ]
+}
