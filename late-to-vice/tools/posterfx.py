@@ -17,7 +17,12 @@ def cover(im, region, w, h):
 
 if sp.get("mode") == "frame":
     # Full-bleed real frame (no cut-out): crop to the clean region, then grade it to pop and add light effects.
-    im = cover(Image.open(sp["frame"]).convert("RGB"), sp["region"], W, H)
+    src = Image.open(sp["frame"]).convert("RGB").crop(tuple(sp["region"]))
+    if src.width < W * 0.9:   # small crop: 2x super-resolution before scaling, so it stays sharp
+        import cv2
+        sr = cv2.dnn_superres.DnnSuperResImpl_create(); sr.readModel("/root/.thumbkit/FSRCNN_x2.pb"); sr.setModel("fsrcnn", 2)
+        src = Image.fromarray(cv2.cvtColor(sr.upsample(cv2.cvtColor(np.array(src), cv2.COLOR_RGB2BGR)), cv2.COLOR_BGR2RGB))
+    im = cover(src, [0, 0, src.width, src.height], W, H)
     im = ImageEnhance.Color(im).enhance(sp.get("sat", 1.55)); im = ImageEnhance.Contrast(im).enhance(1.22)
     im = im.filter(ImageFilter.UnsharpMask(radius=8, percent=45, threshold=2)).filter(ImageFilter.UnsharpMask(radius=1.3, percent=110, threshold=1))
     a = np.asarray(im).astype(np.float32) / 255
@@ -26,11 +31,11 @@ if sp.get("mode") == "frame":
     d = np.sqrt(((xx - lx) * W / H) ** 2 + (yy - ly) ** 2)
     sunc = np.array([255, 179, 71]) / 255; pink = np.array([255, 63, 191]) / 255; cyan = np.array([31, 214, 255]) / 255
     leak = np.clip(1 - d / 0.9, 0, 1) ** 2.2
-    a = 1 - (1 - a) * (1 - 0.55 * leak[..., None] * sunc)                                   # warm light leak (screen)
+    a = 1 - (1 - a) * (1 - sp.get("leak", 0.55) * leak[..., None] * sunc)                                   # warm light leak (screen)
     ang = np.arctan2(yy - ly, (xx - lx) * W / H); rays = (np.sin(ang * 26) * 0.5 + 0.5) ** 8 * np.clip(1 - d / 1.2, 0, 1)
-    a = 1 - (1 - a) * (1 - 0.18 * rays[..., None] * sunc)
-    a = 1 - (1 - a) * (1 - 0.30 * (np.clip(1 - xx * 2.2, 0, 1) * yy)[..., None] * pink)    # pink glow, bottom left
-    a = 1 - (1 - a) * (1 - 0.22 * (np.clip(xx * 2 - 1.1, 0, 1) * (1 - yy))[..., None] * cyan)  # cyan edge, top right
+    a = 1 - (1 - a) * (1 - sp.get("rays", 0.18) * rays[..., None] * sunc)
+    a = 1 - (1 - a) * (1 - sp.get("pink", 0.30) * (np.clip(1 - xx * 2.2, 0, 1) * yy)[..., None] * pink)    # pink glow, bottom left
+    a = 1 - (1 - a) * (1 - sp.get("cyan", 0.22) * (np.clip(xx * 2 - 1.1, 0, 1) * (1 - yy))[..., None] * cyan)  # cyan edge, top right
     vig = np.clip(1 - (((xx - 0.5) * 1.1) ** 2 + ((yy - 0.5) * 1.1) ** 2) * 0.85, 0.4, 1)[..., None]
     a = a * vig
     Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8)).save(out); print("wrote", out, (W, H)); sys.exit()
