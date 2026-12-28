@@ -1,6 +1,6 @@
 # Posting package: GTA 6 Robbery Tips: 5 Heists, 5 Wasted (long-form)
 
-**Files:** `late-to-vice-heist-fails.mp4` · `thumbnail.jpg` · `thumbnail-b.jpg` · `thumbnail-c.jpg`
+**Files:** `late-to-vice-heist-fails-1080p.mp4` (upload this; the full-bitrate master is too big to send) · `thumbnail.jpg` · `thumbnail-b.jpg` · `thumbnail-c.jpg`
 **Length:** 8:04 · 1920×1080 · Liam (ElevenLabs) narration over game audio
 **Source:** Twitch VOD 2970006822 (27 Dec), timestamps below are VOD time
 
