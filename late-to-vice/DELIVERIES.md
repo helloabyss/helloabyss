@@ -14,7 +14,7 @@ Status key: ✅ delivered, waiting for your "watched" · 🔄 being made · ⏳ 
 | Weapons explained (3:44) | 6h + 72-min | ✅ | `longform-guns/` |
 | 5 heists, 5 wasted: why they failed (8:17) | Heist VOD (27 Dec) | ✅ | `longform-heist-fails/` |
 | GTA 6 rare car: the $14,790 RSX with a tracker (9:19) | **5h (26 Dec)** | ✅ | `longform-rare-car/` |
-| Jason vs Lucia: who earns more? (8:28) | all 5 streams, incl. **5h** | 🔄 rendering | `longform-jason-vs-lucia/` |
+| Jason vs Lucia: who earns more? (8:28) | all 5 streams, incl. **5h** | ✅ | `longform-jason-vs-lucia/` |
 | Police explainer: cops remember your car (2:45) | 4h (24 Dec) | ✅ | `longform-police-remember/` |
 | No-commentary supercut (54 min) | 4h (24 Dec) | ✅ (sent in 9 parts) | `longform-ch3-crime-night/` |
 

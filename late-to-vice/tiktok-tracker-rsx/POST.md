@@ -1,7 +1,7 @@
 # Posting package: The rare car nobody will touch
 
 **Files:** `late-to-vice-tracker-rsx.mp4` · `late-to-vice-tracker-rsx-cover-frame.mp4` · `thumbnail.jpg`
-**Length:** 48s · 1080×1920 · game audio
+**Length:** 49s · 1080×1920 · game audio
 **Source:** 5-hour stream (26 Dec), 0:12:45 – 1:03:15
 
 ## TikTok

@@ -47,15 +47,17 @@
   ],
   [
    1816.0,
-   1822.0,
+   1823.0,
    1,
-   1
+   1,
+   "crop=864:1080:0:0,pad=1920:1080:528:0"
   ],
   [
    1848.0,
    1855.0,
    1,
-   1
+   1,
+   "crop=864:1080:700:0,pad=1920:1080:528:0"
   ]
  ],
  "caps": [
@@ -108,24 +110,24 @@
    "pos": "low",
    "text": "Round two: <span class=\"r\">it has a tracker</span>",
    "a": 35.0,
-   "b": 41.0
+   "b": 42.0
   },
   {
    "pos": "top",
    "text": "Randy pays <span class=\"r\">$14,790</span>\u2026 if it arrives",
-   "a": 41.0,
-   "b": 48.0
+   "a": 42.0,
+   "b": 49.0
   }
  ],
  "end": {
   "h": "Would you<br><span>risk it?</span>",
   "k": "Late to Vice",
-  "a": 44.5
+  "a": 45.5
  },
  "segments": [
   [
    0,
-   48.183,
+   49.183,
    1,
    1
   ]
