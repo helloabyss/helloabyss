@@ -1,0 +1,126 @@
+{
+ "slug": "coquette-randy",
+ "focus_x": 960,
+ "layout": "full",
+ "source_ranges": [
+  [
+   64.0,
+   67.5,
+   1,
+   1
+  ],
+  [
+   72.5,
+   77.0,
+   1,
+   1
+  ],
+  [
+   128.0,
+   132.0,
+   1,
+   1
+  ],
+  [
+   138.0,
+   149.0,
+   2,
+   1
+  ],
+  [
+   150.0,
+   154.5,
+   1,
+   1
+  ],
+  [
+   200.0,
+   212.0,
+   3,
+   1
+  ],
+  [
+   240.0,
+   252.0,
+   3,
+   1
+  ],
+  [
+   378.0,
+   386.0,
+   1.5,
+   1
+  ],
+  [
+   388.0,
+   395.0,
+   1,
+   1
+  ],
+  [
+   399.5,
+   407.5,
+   1,
+   1
+  ]
+ ],
+ "caps": [
+  {
+   "pos": "low",
+   "size": "huge",
+   "kick": "GTA 6 \u00b7 Chapter 3",
+   "text": "One shot.",
+   "fx": "slam",
+   "a": 0.0,
+   "b": 3.5
+  },
+  {
+   "pos": "top",
+   "text": "Two.",
+   "a": 3.5,
+   "b": 8.0
+  },
+  {
+   "pos": "top",
+   "text": "Jason covers",
+   "a": 8.0,
+   "b": 12.0
+  },
+  {
+   "pos": "top",
+   "text": "Lucia goes for the car",
+   "a": 12.0,
+   "b": 17.5
+  },
+  {
+   "pos": "top",
+   "text": "Coquette D10. Randy wants it.",
+   "a": 17.5,
+   "b": 22.0
+  },
+  {
+   "pos": "top",
+   "text": "Across Vice City at sunset",
+   "a": 22.0,
+   "b": 26.0
+  },
+  {
+   "pos": "top",
+   "text": "Randy's garage",
+   "a": 30.0,
+   "b": 35.33
+  },
+  {
+   "pos": "top",
+   "size": "huge",
+   "text": "<span class=\"r\">+$8,005</span>",
+   "a": 42.33,
+   "b": 50.33
+  }
+ ],
+ "end": {
+  "h": "Sell it or<br><span>keep it?</span>",
+  "k": "Late to Vice",
+  "a": 46.33
+ }
+}

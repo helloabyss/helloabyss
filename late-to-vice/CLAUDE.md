@@ -135,7 +135,7 @@ movie-poster still, and the whole shelf should read as one premium set:
   above the LATE TO VICE wordmark, on the side away from the hero (`tools/thumbkit.py` `"title": "LINE|LINE"`,
   `"subtitle"`, `"title_side": "left"|"right"`). 2–4 words, never over a face or the subject; stack onto more lines rather
   than run into them. No gradients on type. The title must match the video.
-- **Title font: Pricedown Black, on every cover going forward** (owner, Dec 2026: "make the font match the GTA 6 font", then "use that font going forward"). Thick near-black outline and a hard drop shadow are the default (pink title with a black drop; flipped: sky-blue title with a pink drop). Rockstar's own GTA VI lettering
+- **Title font: Pricedown Black, on every cover going forward** (owner, Dec 2026: "make the font match the GTA 6 font", then "use that font going forward"). **Always ALL CAPS** (owner questioned the L: Pricedown's lowercase "l" has a foot and reads as a stray capital, "JeweLer"). Thick near-black outline and a hard drop shadow are the default (pink title with a black drop; flipped: sky-blue title with a pink drop). Rockstar's own GTA VI lettering
   is proprietary; Pricedown (Typodermic, Ray Larabie) is the free GTA-style font, now the default in `tools/thumbkit.py`
   (`"title_font": "archivo"` brings back style #3's Archivo Black). Same colours, dark outline. The font file lives at
   `/root/.thumbkit/fonts/PricedownBl-Regular.ttf`, **outside the public repo**: never commit it. A new session needs it

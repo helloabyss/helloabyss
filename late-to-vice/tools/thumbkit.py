@@ -453,11 +453,11 @@ def poster(t, W, H, folder):
 /* Title style #3 (owner picked it, Dec 2026): Archivo Black, solid pink, hard sky-blue drop, dark halo; subtitle Oswald in
    sky blue. Sits at the bottom, on the side away from the hero ("title_side": "left" | "right"), above the wordmark. */
 #title {{ position:absolute; {t.get('title_side','left')}:{60 if tall else 44}px; bottom:{t.get('title_bottom', 400 if tall else 110)}px;
-          text-align:{t.get('title_side','left')}; max-width:{W - (120 if tall else 88)}px; font-family:{"Pricedown" if t.get('title_font','pricedown')=='pricedown' else "'Archivo Black'"}; text-transform:{'none' if t.get('title_font','pricedown')=='pricedown' else 'uppercase'};
+          text-align:{t.get('title_side','left')}; max-width:{W - (120 if tall else 88)}px; font-family:{"Pricedown" if t.get('title_font','pricedown')=='pricedown' else "'Archivo Black'"}; text-transform:uppercase;
           font-size:{int(t.get('title_size', 110 if tall else 84) * (1.45 if t.get('title_font','pricedown')=='pricedown' else 1))}px; line-height:{'.86' if t.get('title_font','pricedown')=='pricedown' else '.98'}; -webkit-text-stroke:{(4 if tall else 3) if t.get('title_font','pricedown')=='pricedown' else 0}px #150a2e; paint-order:stroke fill; color:{'#1fd6ff' if t.get('title_flip') else '#ff3fbf'};
           text-shadow:{6 if tall else 5}px {6 if tall else 5}px 0 {'#ff3fbf' if t.get('title_flip') else '#1fd6ff'}, 0 0 24px rgba(21,10,46,.85); }}
 #title {{ {('color:'+t['title_fill']+';') if t.get('title_fill') else ''} -webkit-text-stroke:{t.get('title_stroke', ('8px' if tall else '7px')+' #0b0614' if t.get('title_font','pricedown')=='pricedown' else '0px #0b0614')}; text-shadow:{t.get('title_shadow', ('7px 7px 0 '+('#ff3fbf' if t.get('title_flip') else '#0b0614')+', 0 0 30px rgba(21,10,46,.9)') if t.get('title_font','pricedown')=='pricedown' else (('6px 6px 0 '+('#ff3fbf' if t.get('title_flip') else '#1fd6ff')+', 0 0 24px rgba(21,10,46,.85)')))}; }}
-#title .ln {{ display:block; }}
+#title .ln {{ display:block; {('transform:scaleX('+str(t.get('title_wide',1))+'); transform-origin:'+t.get('title_side','left')+';') if t.get('title_wide') else ''} {('text-transform:'+t['title_case']+';') if t.get('title_case') else ''} }}
 #title .sub {{ display:block; margin-top:{16 if tall else 12}px; font-family:'Oswald'; font-weight:700; letter-spacing:.1em;
           font-size:{t.get('sub_size', 40 if tall else 28)}px; color:{'#ff3fbf' if t.get('title_flip') else '#1fd6ff'}; text-shadow:0 0 6px #150a2e,0 0 14px #150a2e,0 3px 0 #150a2e; }}
 #wm {{ position:absolute; left:{78 if tall else 44}px; top:{1586 if tall else 640}px; font-weight:900; font-style:italic;
