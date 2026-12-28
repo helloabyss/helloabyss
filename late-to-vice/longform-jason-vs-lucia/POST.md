@@ -1,7 +1,7 @@
 # Posting package: GTA 6 Money Making Chapter 3 — Jason vs Lucia (long-form)
 
 **Files:** `late-to-vice-jason-vs-lucia-1080p.mp4` (upload this) · `thumbnail.jpg` · `thumbnail-b.jpg` · `thumbnail-c.jpg`
-**Length:** 7:39 · 1920×1080 · Liam (ElevenLabs) narration over game audio
+**Length:** 7:55 · 1920×1080 · Liam (ElevenLabs) narration over game audio
 **Source:** five Twitch VODs (4h 2967434555, 6h 2968889860, 11-min 2969129465, 72-min, 5h 2969753656). Every payout is listed in `LEDGER.md` with its VOD time.
 
 ## YouTube
@@ -17,15 +17,15 @@ GTA 6 money making in Chapter 3, settled with real numbers: I logged every payou
 
 Chapters:
 0:00 Who earns more?
-0:42 Round 1: Cars
-2:48 Where to sell
-3:23 Round 2: Jewelry
-4:28 Round 3: Good deeds
-4:42 Round 4: Biggest payday
-5:07 Round 5: Spending
-5:39 Final score
-6:11 The twist
-6:51 If you just started
+0:43 Round 1: Cars
+2:50 Where to sell
+3:24 Round 2: Jewelry
+4:29 Round 3: Good deeds
+4:51 Round 4: Biggest payday
+5:16 Round 5: Spending
+5:49 Final score
+6:21 The twist
+7:02 If you just started
 
 All numbers are from my own game.
 Late to Vice: late to the game, early to the chaos.
@@ -36,7 +36,7 @@ Late to Vice: late to the game, early to the chaos.
 gta 6 money making chapter 3, gta 6 money making, gta 6 money making tips, gta 6 money making early game, gta 6 jason and lucia, gta 6 sell cars to randy, gta 6 sell cars, gta 6 shared weapons, gta 6 jewelry store robbery, gta 6 randy's wishlist, gta 6 tips, gta 6, gta vi, late to vice
 ```
 **Thumbnail:** Test & Compare → `thumbnail.jpg` (Lucia at sunset with the red Schafter, photo mode), `thumbnail-b.jpg` (Lucia between the green and yellow cars), `thumbnail-c.jpg` (Lucia walking into Randy's showroom)
-**End screen / cards:** link the rare-car video at 2:32 (the narration says "I made a whole video on it")
+**End screen / cards:** link the rare-car video at 2:33 (the narration says "I made a whole video on it")
 **Pinned comment:**
 ```
 Final count: Lucia $57,005, Jason $33,750. Think I miscounted one? Call me out.
