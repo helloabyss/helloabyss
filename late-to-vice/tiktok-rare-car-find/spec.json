@@ -59,7 +59,7 @@
   ],
   [
    1862.0,
-   1866.0,
+   1869.0,
    1,
    1,
    "crop=864:1080:0:0,pad=1920:1080:528:0"
@@ -115,18 +115,18 @@
    "pos": "low",
    "text": "The catch: <span class=\"r\">a tracker</span>",
    "a": 29.0,
-   "b": 33.0
+   "b": 36.0
   }
  ],
  "end": {
   "h": "Would you<br><span>risk it?</span>",
   "k": "Late to Vice",
-  "a": 30.0
+  "a": 33.0
  },
  "segments": [
   [
    0,
-   33.133,
+   36.133,
    1,
    1
   ]

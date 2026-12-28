@@ -1,7 +1,7 @@
 # Posting package: Rare car, where to find it (and the tracker)
 
 **Files:** `late-to-vice-rare-car-find.mp4` · `late-to-vice-rare-car-find-cover-frame.mp4` · `thumbnail.jpg`
-**Length:** 33s · 1080×1920 · game audio, no voiceover · GTA VI logo drop-in intro, animated map pin, like + subscribe end buttons
+**Length:** 36s, narrated by Liam (496 ElevenLabs credits) · 1080×1920 · game audio, no voiceover · GTA VI logo drop-in intro, animated map pin, like + subscribe end buttons
 
 ## TikTok
 **Caption** (paste as-is):

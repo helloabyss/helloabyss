@@ -236,6 +236,14 @@ right before voicing, voice it once, and fix mistakes by re-voicing only the par
   then delivers that exact X in the last 15 s. Only promise what is really at the end: no fake teases. Put an open
   loop at each section break ("but that's not the worst part…") and re-hook every ~60 s in long-form.
 
+
+## Shorts are narrated (owner, Dec 2026: "I thought the short would have been narrated")
+
+Every Short gets Liam narration by default (ElevenLabs `TX3LPaxmHKxFdv7VOQHJ`, eleven_v4, one take), unless the
+owner asks for a no-voice cut. Write it as the gamer talking, witty and short (about 2.5 words a second), with the
+payoff promise in the first 5 s. Use the take's word timings to place each line on its shot, with the game sound
+ducked to about 28% under the voice. Captions stay as on-screen keywords and don't need to match the voice word for word.
+
 ## House style for videos
 
 - Brand: night `#150a2e`, pink `#ff3fbf`, sun `#ffb347`, cyan `#1fd6ff`; Poppins 900 italic + JetBrains Mono.
