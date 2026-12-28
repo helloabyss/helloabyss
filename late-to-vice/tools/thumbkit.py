@@ -450,13 +450,13 @@ def poster(t, W, H, folder):
 #label i {{ display:block; margin:22px auto 0; width:90px; height:3px; background:var(--sun); }}
 /* Title style #3 (owner picked it, Dec 2026): Archivo Black, solid pink, hard sky-blue drop, dark halo; subtitle Oswald in
    sky blue. Sits at the bottom, on the side away from the hero ("title_side": "left" | "right"), above the wordmark. */
-#title {{ position:absolute; {t.get('title_side','left')}:{60 if tall else 44}px; bottom:{t.get('title_bottom', 300 if tall else 110)}px;
+#title {{ position:absolute; {t.get('title_side','left')}:{60 if tall else 44}px; bottom:{t.get('title_bottom', 400 if tall else 110)}px;
           text-align:{t.get('title_side','left')}; max-width:{W - (120 if tall else 88)}px; font-family:'Archivo Black'; text-transform:uppercase;
-          font-size:{t.get('title_size', 110 if tall else 84)}px; line-height:.98; color:#ff3fbf;
-          text-shadow:{6 if tall else 5}px {6 if tall else 5}px 0 #1fd6ff, 0 0 24px rgba(21,10,46,.85); }}
+          font-size:{t.get('title_size', 110 if tall else 84)}px; line-height:.98; color:{'#1fd6ff' if t.get('title_flip') else '#ff3fbf'};
+          text-shadow:{6 if tall else 5}px {6 if tall else 5}px 0 {'#ff3fbf' if t.get('title_flip') else '#1fd6ff'}, 0 0 24px rgba(21,10,46,.85); }}
 #title .ln {{ display:block; }}
 #title .sub {{ display:block; margin-top:{16 if tall else 12}px; font-family:'Oswald'; font-weight:700; letter-spacing:.1em;
-          font-size:{t.get('sub_size', 40 if tall else 28)}px; color:#1fd6ff; text-shadow:0 0 6px #150a2e,0 0 14px #150a2e,0 3px 0 #150a2e; }}
+          font-size:{t.get('sub_size', 40 if tall else 28)}px; color:{'#ff3fbf' if t.get('title_flip') else '#1fd6ff'}; text-shadow:0 0 6px #150a2e,0 0 14px #150a2e,0 3px 0 #150a2e; }}
 #wm {{ position:absolute; left:{78 if tall else 44}px; top:{1586 if tall else 640}px; font-weight:900; font-style:italic;
        font-size:{38 if tall else 26}px; letter-spacing:.02em; color:#fff; text-shadow:0 2px 12px rgba(0,0,0,.6); }}
 #wm i {{ display:block; height:{6 if tall else 4}px; width:62%; margin-top:6px; background:var(--pink); border-radius:3px; }}
