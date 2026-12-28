@@ -41,7 +41,7 @@
   ],
   [
    163.0,
-   167.0,
+   168.5,
    1,
    1
   ]
@@ -58,13 +58,13 @@
   },
   {
    "pos": "top",
-   "text": "Gets up. Shakes it off.",
+   "text": "Gets up\u2026 picks a fight",
    "a": 3.5,
    "b": 7.5
   },
   {
    "pos": "top",
-   "text": "Bike's fine. Jason's fine.",
+   "text": "Bike's fine. He's fine.",
    "a": 7.5,
    "b": 10.5
   },
@@ -84,12 +84,12 @@
  "end": {
   "h": "How did he<br><span>even die?</span>",
   "k": "Late to Vice",
-  "a": 24.0
+  "a": 27.0
  },
  "segments": [
   [
    0,
-   27.663,
+   29.163,
    1,
    1
   ]

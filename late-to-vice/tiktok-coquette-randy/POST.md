@@ -7,7 +7,7 @@
 ## TikTok
 **Caption** (paste as-is):
 ```
-Sniped the guards at sunset, stole the Coquette D10, drove it across Vice City… and Randy paid $8,005 💰 A GTA 6 job that actually WORKED. Sell it or keep it? 👇 #GTA6 #GTAVI #GTA6Clips #GTA6Cars #GTA6Money #LateToVice
+Sniped the guards at sunset, took the Coquette D10, drove it across Vice City… and Randy paid $8,005 💰 A GTA 6 job that actually WORKED. Sell it or keep it? 👇 #GTA6 #GTAVI #GTA6Clips #GTA6Cars #GTA6Money #LateToVice
 ```
 **Cover:** Edit cover → Upload `thumbnail.jpg` (or post the `-cover-frame` MP4 and pick frame 1)
 **Pinned comment:**
@@ -24,7 +24,7 @@ Search phrases: "gta 6 coquette d10 randy", "gta 6 randy coquette d10", "gta 6 c
 
 **Description:**
 ```
-GTA 6 Coquette D10 for Randy: two guards sniped from cover at sunset, Jason covering with a rifle, Lucia takes the car, a drive across Vice City, and $8,005 in Randy's garage.
+GTA 6 Coquette D10 for Randy: two guards sniped from cover at sunset, Jason covering with a rifle, then the car, a drive across Vice City, and $8,005 in Randy's garage.
 Sell it or keep it? 👇
 Late to Vice: late to the game, early to the chaos.
 #GTA6 #GTAVI #GTA6Cars #shorts
@@ -45,10 +45,11 @@ Randy's wishlist pays more than selling to a random garage. The Coquette D10 was
 | 0:00 | "One shot." | Stream 2:50:04–2:50:06: guard in the sniper scope drops |
 | 0:04 | "Two." | 2:50:13–2:50:16: second guard in the scope falls |
 | 0:08 | "Jason covers" | 2:51:08–2:51:11: Jason (tank top, glasses) aiming a rifle |
-| 0:12 | "Lucia goes for the car" | 2:51:18–2:51:28: Lucia walks to the yellow Coquette. **check**: it is her; she's in shadow |
+| 0:12 | "Now the car" | 2:51:18–2:51:28: walking to the yellow Coquette; at 2:51:30 Jason (tank top) is at the car |
 | 0:17 | "Coquette D10. Randy wants it." | 2:51:30: game card "Coquette D10" and "Deliver the Coquette D10 to Randy" |
 | 0:22 | "Across Vice City at sunset" | 2:51:20–2:53:12 drive, sunset skyline |
 | 0:42 | "+$8,005" | 2:57:42: "Randy · Bucked You $8,005" and "Coquette D10 → Randy $8,005" |
+| 0:42 | Lucia in Randy's garage | 2:57:38: Lucia (blue dress) beside the Coquette |
 | — | Who fired the sniper shots | Not settled by the frames (first-person scope): the captions don't name the shooter |
 
 ## Before you post

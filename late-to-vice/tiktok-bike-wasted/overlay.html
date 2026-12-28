@@ -9,7 +9,7 @@
 * { box-sizing:border-box; margin:0; padding:0; }
 html,body { width:1080px; height:1920px; overflow:hidden; background:transparent; font-family:"Poppins",sans-serif; color:#fff; }
 .ev { position:absolute; left:80px; right:150px; opacity:0; text-align:center; }
-.top { top:330px; } .mid { top:600px; } .low { top:1330px; }
+.top { top:440px; } .mid { top:600px; } .low { top:1330px; }
 .cap { font-size:54px; font-weight:900; font-style:italic; line-height:1.02;
   paint-order:stroke fill; -webkit-text-stroke:11px var(--night); text-shadow:0 10px 30px rgba(0,0,0,.6); }
 .cap .g, .cap.g { color:var(--sun); } .cap .r, .cap.r { color:var(--red); } .cap .p, .cap.p { color:var(--pink); } .cap .c { color:var(--cyan); }
@@ -34,13 +34,13 @@ html,body { width:1080px; height:1920px; overflow:hidden; background:transparent
 <div id="bar"></div>
 <img id="sticker" src="../assets/sticker-e.png" alt="">
 <div class="ev low" data-a="0.0" data-b="3.5" data-fx="slam"><div class="kick">GTA 6 · Chapter 3</div><div class="cap huge">Hit by a pickup.</div></div>
-<div class="ev top" data-a="3.5" data-b="7.5"><div class="cap">Gets up. Shakes it off.</div></div>
-<div class="ev top" data-a="7.5" data-b="10.5"><div class="cap">Bike's fine. Jason's fine.</div></div>
+<div class="ev top" data-a="3.5" data-b="7.5"><div class="cap">Gets up… picks a fight</div></div>
+<div class="ev top" data-a="7.5" data-b="10.5"><div class="cap">Bike's fine. He's fine.</div></div>
 <div class="ev top" data-a="10.5" data-b="14.5"><div class="cap">Back on the highway</div></div>
 <div class="ev top" data-a="18.5" data-b="23.5"><div class="cap">Little shortcut…</div></div>
 <div id="end"><img src="../assets/sticker-e.png" alt=""><div class="h">How did he<br><span>even die?</span></div><div class="k">Late to Vice</div></div>
 <script>
-const DURATION = 27.663, END_AT = 24.000;
+const DURATION = 29.163, END_AT = 27.000;
 window.DURATION = DURATION;
 const ease = x => 1 - Math.pow(1 - Math.min(Math.max(x,0),1), 3);
 const evs = [...document.querySelectorAll('[data-a]')];

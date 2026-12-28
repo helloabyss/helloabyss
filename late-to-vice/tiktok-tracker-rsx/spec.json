@@ -16,15 +16,21 @@
    1
   ],
   [
+   786.0,
    790.0,
-   795.0,
    1,
    1
   ],
   [
-   826.0,
-   832.0,
+   794.0,
+   800.0,
    1,
+   1
+  ],
+  [
+   820.0,
+   826.0,
+   1.5,
    1
   ],
   [
@@ -47,7 +53,7 @@
   ],
   [
    1848.0,
-   1854.0,
+   1855.0,
    1,
    1
   ]
@@ -70,44 +76,59 @@
   },
   {
    "pos": "top",
-   "text": "Rare Grotti RSX, far up north",
+   "text": "Way up north\u2026",
    "a": 9.0,
-   "b": 14.0
+   "b": 13.0
   },
   {
    "pos": "top",
-   "text": "Off the flatbed\u2026",
-   "a": 14.0,
-   "b": 20.0
+   "text": "Grotti RSX. Rare.",
+   "a": 13.0,
+   "b": 19.0
+  },
+  {
+   "pos": "top",
+   "text": "Mine now.",
+   "a": 19.0,
+   "b": 23.0
   },
   {
    "pos": "low",
    "text": "Crime reported. For <span class=\"r\">driving it.</span>",
-   "a": 20.0,
-   "b": 26.0
+   "a": 23.0,
+   "b": 29.0
   },
   {
    "pos": "top",
    "text": "Smoking. Cops on me.",
-   "a": 26.0,
-   "b": 32.0
+   "a": 29.0,
+   "b": 35.0
   },
   {
    "pos": "low",
    "text": "Round two: <span class=\"r\">it has a tracker</span>",
-   "a": 32.0,
-   "b": 38.0
+   "a": 35.0,
+   "b": 41.0
   },
   {
-   "pos": "low",
-   "text": "And Randy still wants it",
-   "a": 38.0,
-   "b": 44.0
+   "pos": "top",
+   "text": "Randy pays <span class=\"r\">$14,790</span>\u2026 if it arrives",
+   "a": 41.0,
+   "b": 48.0
   }
  ],
  "end": {
   "h": "Would you<br><span>risk it?</span>",
   "k": "Late to Vice",
-  "a": 40.5
- }
+  "a": 44.5
+ },
+ "segments": [
+  [
+   0,
+   48.183,
+   1,
+   1
+  ]
+ ],
+ "grade": "null"
 }

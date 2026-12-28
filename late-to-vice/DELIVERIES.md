@@ -13,8 +13,8 @@ Status key: ✅ delivered, waiting for your "watched" · 🔄 being made · ⏳ 
 | Car customization guide (5:17) | 6h (26 Dec) | ✅ | `longform-car-mods/` |
 | Weapons explained (3:44) | 6h + 72-min | ✅ | `longform-guns/` |
 | 5 heists, 5 wasted: why they failed (8:17) | Heist VOD (27 Dec) | ✅ | `longform-heist-fails/` |
-| GTA 6 rare car: the $14,790 RSX with a tracker (9:18) | **5h (26 Dec)** | 🔄 rendering, 15 of 35 sections | `longform-rare-car/` |
-| Jason vs Lucia: who earns more? (8:28) | all 5 streams, incl. **5h** | 🔄 rendering, starts after rare car | `longform-jason-vs-lucia/` |
+| GTA 6 rare car: the $14,790 RSX with a tracker (9:19) | **5h (26 Dec)** | ✅ | `longform-rare-car/` |
+| Jason vs Lucia: who earns more? (8:28) | all 5 streams, incl. **5h** | 🔄 rendering | `longform-jason-vs-lucia/` |
 | Police explainer: cops remember your car (2:45) | 4h (24 Dec) | ✅ | `longform-police-remember/` |
 | No-commentary supercut (54 min) | 4h (24 Dec) | ✅ (sent in 9 parts) | `longform-ch3-crime-night/` |
 
@@ -37,21 +37,16 @@ Status key: ✅ delivered, waiting for your "watched" · 🔄 being made · ⏳ 
 | Should've left (sticky bomb safe) | Heist VOD | ✅ | `tiktok-shouldve-left/` |
 | They knew the car | Heist VOD | ✅ | `tiktok-known-car/` |
 
-## 5-hour stream (26 Dec): what's been made and what hasn't
+## 5-hour stream (26 Dec): Shorts
 
-So far that stream has fed the rare car long video and part of Jason vs Lucia, both still rendering. **No Shorts
-from it have been made yet.** These are the moments found in it, waiting to be cut:
-
-| Moment | Time in VOD | Short idea | Status |
+| Short | Time in VOD | Status | Folder |
 |---|---|---|---|
-| RSX tracker beeps, even left on the tow truck | 0:13–0:19 | "The car was tracking ME" | ⏳ |
-| Pay 'n' Spray refuses the RSX | 0:22 / 1:02 | "Pay 'n' Spray won't touch this car" | ⏳ |
-| Quarry roll + police helicopter, WASTED | 0:25–0:28 | "I lost a $14,790 car to a helicopter" | ⏳ |
-| Bike crash into a car, near miss with a truck, WASTED | 0:47–0:49 | bike-fail follow-up | ⏳ |
-| Coquette D10 delivered to Randy | 2:57 | "A getaway that actually made it" | ⏳ |
-| Night sniping | 2:49, 3:09 | sniper clip | ⏳ |
-| Lucia breaking into island houses | 4:12–4:30 | break-in clip | ⏳ |
-| Mansion at night by flashlight | 5:01 | mansion clip | ⏳ |
+| Coquette D10 → Randy, +$8,005 (sniped guards, sunset drive) | 2:49–2:57 | ✅ | `tiktok-coquette-randy/` |
+| Bike crash: hit by a pickup, then WASTED | 0:47–0:49 | ✅ | `tiktok-bike-wasted/` |
+| Quarry flip + police helicopter, WASTED | 0:25–0:28 | ✅ | `tiktok-heli-wasted/` |
+| Grotti RSX with a tracker (Pay 'n' Spray refuses it, $14,790 from Randy) | 0:12–1:03 | ✅ | `tiktok-tracker-rsx/` |
+| Mansion at night by flashlight | 5:01 | skipped: too dark, nothing stolen, no payoff | — |
+| Lucia breaking into island houses | 4:12–4:30 | ⏳ weak (no payoff); only if you want it | — |
 
 ## Older Shorts (before 24 Dec)
 
