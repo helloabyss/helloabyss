@@ -217,6 +217,23 @@ Every narrated video uses ElevenLabs **Liam** (`TX3LPaxmHKxFdv7VOQHJ`, model `el
 real voice actor's licensed voice) and no switching to the free Kokoro voices. To keep the credit cost down: get the script
 right before voicing, voice it once, and fix mistakes by re-voicing only the paragraph that changed.
 
+
+## GTA VI logo, end-of-video buttons and retention (owner, Dec 2026)
+
+- **Logo intro on every video:** the GTA VI logo pops in at the top for the first ~1.9 s, then lifts away (built into
+  `tools/clip_template_full.html` for Shorts; long-form builds need the same intro added). It must be **sharp and crisp**
+  (owner): use the vector redraw `/root/.thumbkit/gta6-logo.svg` / `.png` (VI shape traced as clean polygons, sunset
+  gradient, "grand theft auto" in white), never the blurry 228px JPEG. Like the Pricedown font it lives **outside the
+  public repo**: it is Rockstar's trademark. A new session needs it rebuilt from the owner's image.
+- **Logo on every new cover:** `tools/thumbkit.py` puts it top-right (opposite the bottom-left LATE TO VICE wordmark);
+  `"logo_side": "left"` moves it, `"logo": false` turns it off. It must never touch a title, a face or the subject. The
+  old-style covers that already carry the "VI" sticker were left alone.
+- **End CTA:** the end card shows "Helped? Tap these 👇" with LIKE and SUBSCRIBE buttons that get tapped and turn into
+  LIKED / SUBSCRIBED. Shorts need `end_len` ≥ 3 s so both taps land.
+- **Retention scripting:** every script opens with the payoff promise in the first 5 s ("stay to the end for X") and
+  then delivers that exact X in the last 15 s. Only promise what is really at the end: no fake teases. Put an open
+  loop at each section break ("but that's not the worst part…") and re-hook every ~60 s in long-form.
+
 ## House style for videos
 
 - Brand: night `#150a2e`, pink `#ff3fbf`, sun `#ffb347`, cyan `#1fd6ff`; Poppins 900 italic + JetBrains Mono.

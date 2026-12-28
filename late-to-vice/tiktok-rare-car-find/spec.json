@@ -1,0 +1,135 @@
+{
+ "slug": "rare-car-find",
+ "focus_x": 960,
+ "layout": "full",
+ "source_ranges": [
+  [
+   822.5,
+   826.5,
+   1,
+   1
+  ],
+  [
+   705.0,
+   716.0,
+   2,
+   1,
+   "reverse"
+  ],
+  [
+   706.5,
+   708.5,
+   1,
+   1,
+   "crop=1280:720:320:180,scale=1920:1080:flags=lanczos"
+  ],
+  [
+   690.0,
+   694.0,
+   1,
+   1,
+   "crop=864:1080:850:0,pad=1920:1080:528:0"
+  ],
+  [
+   803.0,
+   806.0,
+   1,
+   1,
+   "crop=1371:771:214:309,scale=1920:1080:flags=lanczos,unsharp=5:5:0.6"
+  ],
+  [
+   1846.0,
+   1849.0,
+   1,
+   1,
+   "crop=864:1080:870:0,pad=1920:1080:528:0"
+  ],
+  [
+   813.0,
+   820.0,
+   2,
+   1
+  ],
+  [
+   974.0,
+   978.0,
+   1,
+   1,
+   "crop=864:1080:1056:0,pad=1920:1080:528:0"
+  ],
+  [
+   1862.0,
+   1866.0,
+   1,
+   1,
+   "crop=864:1080:0:0,pad=1920:1080:528:0"
+  ]
+ ],
+ "caps": [
+  {
+   "pos": "low",
+   "size": "huge",
+   "kick": "GTA 6 \u00b7 Chapter 3",
+   "text": "Rare car.",
+   "fx": "slam",
+   "a": 0.0,
+   "b": 4.0
+  },
+  {
+   "pos": "top",
+   "text": "Here's where it is",
+   "a": 4.0,
+   "b": 9.5
+  },
+  {
+   "pos": "top",
+   "text": "Kelly County, by <span class=\"r\">Gellhorn</span>",
+   "a": 9.5,
+   "b": 11.5
+  },
+  {
+   "pos": "top",
+   "text": "On a flatbed in the woods",
+   "a": 11.5,
+   "b": 15.5
+  },
+  {
+   "pos": "low",
+   "text": "Randy pays <span class=\"r\">$14,790</span>",
+   "a": 18.5,
+   "b": 21.5
+  },
+  {
+   "pos": "top",
+   "text": "Mine now.",
+   "a": 21.5,
+   "b": 25.0
+  },
+  {
+   "pos": "top",
+   "text": "Crime reported\u2026 <span class=\"r\">for driving it</span>",
+   "a": 25.0,
+   "b": 29.0
+  },
+  {
+   "pos": "low",
+   "text": "The catch: <span class=\"r\">a tracker</span>",
+   "a": 29.0,
+   "b": 33.0
+  }
+ ],
+ "end": {
+  "h": "Would you<br><span>risk it?</span>",
+  "k": "Late to Vice",
+  "a": 30.0
+ },
+ "segments": [
+  [
+   0,
+   33.133,
+   1,
+   1
+  ]
+ ],
+ "grade": "null"
+}

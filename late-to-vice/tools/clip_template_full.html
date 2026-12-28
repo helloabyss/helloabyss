@@ -30,11 +30,29 @@ html,body { width:1080px; height:1920px; overflow:hidden; background:transparent
 #end .h { font-size:76px; font-weight:900; font-style:italic; line-height:1.05; paint-order:stroke fill; -webkit-text-stroke:10px var(--night); }
 #end .h span { color:var(--sun); }
 #end .k { font-family:"JetBrains Mono",monospace; font-size:36px; color:var(--cyan); letter-spacing:.1em; }
+/* GTA VI logo intro (owner, Dec 2026: "animate this png in the intro of all videos") */
+#logo { position:absolute; left:50%; top:235px; width:330px; opacity:0; transform-origin:50% 60%;
+  filter:drop-shadow(0 0 22px rgba(255,63,191,.75)) drop-shadow(0 10px 18px rgba(0,0,0,.6)); }
+/* End CTA buttons (owner, Dec 2026: "little buttons for them to press to subscribe or like") */
+#cta { display:flex; gap:26px; margin-top:6px; }
+.btn { display:flex; align-items:center; gap:14px; font-family:"Poppins",sans-serif; font-weight:900; font-size:40px; letter-spacing:.02em;
+  padding:18px 34px; border-radius:999px; background:#fff; color:var(--night); box-shadow:0 10px 0 rgba(0,0,0,.35), 0 0 0 6px var(--night); }
+.btn svg { width:44px; height:44px; }
+.btn.on { background:var(--pink); color:#fff; }
+.btn.sub.on { background:var(--cyan); color:var(--night); }
+#tap { position:absolute; width:70px; height:70px; border-radius:50%; background:rgba(255,255,255,.85); border:6px solid var(--night); opacity:0; pointer-events:none; }
+#helpful { font-size:40px; font-weight:800; font-style:italic; paint-order:stroke fill; -webkit-text-stroke:8px var(--night); color:#fff; }
 </style></head><body>
 <div id="bar"></div>
 <img id="sticker" src="../assets/sticker-e.png" alt="">
 __ITEMS__
-<div id="end"><img src="../assets/sticker-e.png" alt=""><div class="h">__END_H__</div><div class="k">__END_K__</div></div>
+<img id="logo" src="file:///root/.thumbkit/gta6-logo.png" alt="">
+<div id="end"><img src="../assets/sticker-e.png" alt=""><div class="h">__END_H__</div>
+<div id="helpful">Helped? Tap these 👇</div>
+<div id="cta"><div class="btn like" id="b1"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M2 21h4V9H2v12zm20-11a2 2 0 0 0-2-2h-6.3l1-4.6v-.3c0-.4-.2-.8-.4-1.1L13.2 1 6.6 7.6C6.2 8 6 8.5 6 9v10a2 2 0 0 0 2 2h9c.8 0 1.5-.5 1.8-1.2l3-7.1c.1-.2.2-.5.2-.7v-2z"/></svg><span>LIKE</span></div>
+<div class="btn sub" id="b2"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11c0-3.1-1.6-5.6-4.5-6.3V4a1.5 1.5 0 0 0-3 0v.7C7.6 5.4 6 7.9 6 11v5l-2 2v1h16v-1l-2-2z"/></svg><span>SUBSCRIBE</span></div></div>
+<div class="k">__END_K__</div></div>
+<div id="tap"></div>
 <script>
 const DURATION = __DURATION__, END_AT = __END_AT__;
 window.DURATION = DURATION;
@@ -53,6 +71,33 @@ window.render = function(t) {
   e.style.opacity = t >= END_AT ? pe : 0;
   e.querySelector('img').style.transform = `scale(${0.7 + 0.3 * pe}) rotate(${(1 - pe) * -12}deg)`;
   document.getElementById('sticker').style.opacity = t < END_AT ? 1 : 0;
+  // logo intro: pop in 0-0.45s, hold, fly up and fade by 1.9s
+  const lg = document.getElementById('logo');
+  if (t < 1.9) {
+    const pin = ease(t / 0.45), pout = ease((t - 1.45) / 0.45);
+    const sc = t < 0.45 ? 0.35 + 0.8 * pin - 0.15 * Math.sin(Math.PI * pin) * 0 : 1 + 0.06 * Math.sin(Math.min(1, (t - 0.45) / 0.25) * Math.PI);
+    lg.style.opacity = Math.min(pin * 1.4, 1 - pout);
+    lg.style.transform = `translateX(-50%) translateY(${-60 * pout}px) scale(${(t < 0.45 ? 0.35 + 0.65 * pin : sc) * (1 - 0.25 * pout)}) rotate(${(1 - pin) * -10}deg)`;
+  } else lg.style.opacity = 0;
+  // CTA: tap LIKE at END_AT+0.7, SUBSCRIBE at END_AT+1.4
+  const b1 = document.getElementById('b1'), b2 = document.getElementById('b2'), tap = document.getElementById('tap');
+  const tl = t - END_AT;
+  const press = (b, at, label, on) => {
+    const k = tl - at;
+    b.classList.toggle('on', k >= 0.05);
+    b.querySelector('span').textContent = k >= 0.05 ? on : label;
+    b.style.transform = `scale(${k >= 0 && k < 0.18 ? 0.9 : 1})`;
+  };
+  press(b1, 0.7, 'LIKE', 'LIKED'); press(b2, 1.4, 'SUBSCRIBE', 'SUBSCRIBED');
+  if (tl > 0.35 && tl < 1.9) {
+    const r1 = b1.getBoundingClientRect(), r2 = b2.getBoundingClientRect();
+    const tgt = tl < 0.95 ? r1 : r2, from = tl < 0.95 ? null : r1;
+    const u = tl < 0.95 ? ease((tl - 0.35) / 0.3) : ease((tl - 1.0) / 0.35);
+    const x1 = tgt.left + tgt.width * 0.5, y1 = tgt.top + tgt.height * 0.6;
+    const x0 = from ? from.left + from.width * 0.5 : x1 + 160, y0 = from ? from.top + from.height * 0.6 : y1 + 220;
+    tap.style.left = (x0 + (x1 - x0) * u - 35) + 'px'; tap.style.top = (y0 + (y1 - y0) * u - 35) + 'px';
+    tap.style.opacity = 1; tap.style.transform = `scale(${(tl > 0.68 && tl < 0.82) || (tl > 1.38 && tl < 1.52) ? 0.75 : 1})`;
+  } else tap.style.opacity = 0;
   return Promise.resolve();
 };
 window.render(0);
