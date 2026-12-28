@@ -26,7 +26,7 @@ hero    - composer for the strongest covers: a darkened/blurred backdrop, 1-2 cu
 """
 import html as H, json, os, subprocess, sys
 
-FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,800;0,900;1,900&family=JetBrains+Mono:wght@500;700&family=Special+Elite&display=swap">'
+FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,800;0,900;1,900&family=Archivo+Black&family=Oswald:wght@700&family=JetBrains+Mono:wght@500;700&family=Special+Elite&display=swap">'
 BASE = """* { margin:0; padding:0; box-sizing:border-box; }
 :root { --night:#150a2e; --pink:#ff3fbf; --sun:#ffb347; --cyan:#1fd6ff; --red:#ff4d6d; }
 body { width:%(W)dpx; height:%(H)dpx; overflow:hidden; position:relative; font-family:Poppins,sans-serif; background:#0b0716; color:#fff; }
@@ -448,17 +448,15 @@ def poster(t, W, H, folder):
           font-size:{t.get('label_size', 50) if tall else 34}px; letter-spacing:.42em; padding-left:.42em; color:#fff;
           text-shadow:0 2px 18px rgba(21,10,46,.8); }}
 #label i {{ display:block; margin:22px auto 0; width:90px; height:3px; background:var(--sun); }}
-/* Bold title (owner, Dec 2026: "bolder titles ... Late to Vice colours: purples, pinks, the sky and the yellow"):
-   Poppins 900 italic, sun-yellow -> pink fill, thick night-purple outline, a cyan "sky" drop and a purple glow. */
-#title {{ position:absolute; left:0; right:0; top:{t.get('title_y', 230 if tall else 40)}px; text-align:center; font-weight:900; font-style:italic;
-          text-transform:uppercase; font-size:{t.get('title_size', 150 if tall else 104)}px; line-height:.92; letter-spacing:-.01em; word-spacing:.18em; }}
-#title .ln {{ position:relative; display:block; }}
-#title .back {{ position:absolute; left:0; right:0; color:#150a2e; -webkit-text-stroke:{26 if tall else 18}px #150a2e;
-          text-shadow:{10 if tall else 7}px {10 if tall else 7}px 0 #1fd6ff, 0 0 40px rgba(122,40,255,.85), 0 0 90px rgba(255,63,191,.55); }}
-#title .front {{ position:relative; background:linear-gradient(180deg,#fff1a8 0%,#ffb347 38%,#ff7a6b 62%,#ff3fbf 100%);
-          -webkit-background-clip:text; background-clip:text; color:transparent; }}
-#title .sub {{ display:block; margin-top:{18 if tall else 10}px; font-size:.42em; letter-spacing:.06em; }}
-#title .sub .front {{ background:linear-gradient(180deg,#e8fbff,#1fd6ff); -webkit-background-clip:text; background-clip:text; }}
+/* Title style #3 (owner picked it, Dec 2026): Archivo Black, solid pink, hard sky-blue drop, dark halo; subtitle Oswald in
+   sky blue. Sits at the bottom, on the side away from the hero ("title_side": "left" | "right"), above the wordmark. */
+#title {{ position:absolute; {t.get('title_side','left')}:{60 if tall else 44}px; bottom:{t.get('title_bottom', 300 if tall else 110)}px;
+          text-align:{t.get('title_side','left')}; max-width:{W - (120 if tall else 88)}px; font-family:'Archivo Black'; text-transform:uppercase;
+          font-size:{t.get('title_size', 110 if tall else 84)}px; line-height:.98; color:#ff3fbf;
+          text-shadow:{6 if tall else 5}px {6 if tall else 5}px 0 #1fd6ff, 0 0 24px rgba(21,10,46,.85); }}
+#title .ln {{ display:block; }}
+#title .sub {{ display:block; margin-top:{16 if tall else 12}px; font-family:'Oswald'; font-weight:700; letter-spacing:.1em;
+          font-size:{t.get('sub_size', 40 if tall else 28)}px; color:#1fd6ff; text-shadow:0 0 6px #150a2e,0 0 14px #150a2e,0 3px 0 #150a2e; }}
 #wm {{ position:absolute; left:{78 if tall else 44}px; top:{1586 if tall else 640}px; font-weight:900; font-style:italic;
        font-size:{38 if tall else 26}px; letter-spacing:.02em; color:#fff; text-shadow:0 2px 12px rgba(0,0,0,.6); }}
 #wm i {{ display:block; height:{6 if tall else 4}px; width:62%; margin-top:6px; background:var(--pink); border-radius:3px; }}
@@ -483,9 +481,8 @@ def poster(t, W, H, folder):
     if not t.get("plain"):   # plain: the plate is already graded (tools/posterfx.py), no extra haze
         body += '<div id="tint"></div><div id="glow"></div>'
     if t.get("title"):
-        def ln(x, cls="ln"): return f'<span class="{cls}"><span class="back">{x}</span><span class="front">{x}</span></span>'
-        h = "".join(ln(x) for x in t["title"].split("|"))
-        if t.get("subtitle"): h += ln(t["subtitle"], "ln sub")
+        h = "".join(f'<span class="ln">{x}</span>' for x in t["title"].split("|"))
+        if t.get("subtitle"): h += f'<span class="sub">{t["subtitle"]}</span>' 
         body += f'<div id="title">{h}</div>'
     elif t.get("label"):
         body += f'<div id="label">{t["label"]}<i></i></div>'

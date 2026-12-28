@@ -130,11 +130,12 @@ movie-poster still, and the whole shelf should read as one premium set:
 - **Golden hour, Vice City colour.** Warm sunset sky, rich saturation, clean light on the subject. Our palette carries it:
   sun `#ffb347` in the sky, pink `#ff3fbf` and cyan `#1fd6ff` as rim light / neon reflections, night `#150a2e` in the shadows.
   Never dark, never muddy.
-- **Bold title in Late to Vice colours** (owner, Dec 2026: "make bolder titles on thumbnails with Late to Vice themed colours:
-  purples, pinks, the sky and the yellow"). This replaces the thin wide-tracked label. `tools/thumbkit.py` `"title": "LINE 1|LINE 2"`
-  (+ optional `"subtitle"`): Poppins 900 italic, sun-yellow → pink gradient fill, thick night-purple outline, cyan sky drop,
-  purple glow; subtitle in cyan. 2–4 words, top-centre, never over a face. Same honesty rule: the title must match the video.
-- **No words, or one elegant name.** (Superseded for titles by the bold-title rule above; still no extra clutter.) Default is no text at all. If the subject needs naming, one small premium title set
+- **Title style #3** (owner picked it from 8 options, Dec 2026, after rejecting gradients): Archivo Black caps in solid
+  pink `#ff3fbf` with a hard sky-blue `#1fd6ff` drop and a dark halo, a subtitle in Oswald 700 sky blue. Bottom corner,
+  above the LATE TO VICE wordmark, on the side away from the hero (`tools/thumbkit.py` `"title": "LINE|LINE"`,
+  `"subtitle"`, `"title_side": "left"|"right"`). 2–4 words, never over a face or the subject; stack onto more lines rather
+  than run into them. No gradients on type. The title must match the video.
+- **No words, or one elegant name.** (Superseded for titles by title style #3 above; still no extra clutter.) Default is no text at all. If the subject needs naming, one small premium title set
   into the sky like a logo (thin wide-tracked caps, e.g. "LUCIA'S GROWLER", "ADB M350"), never a shouty hook.
 - **No goofiness:** no arrows, circles, emojis, stickers, price tags, rubber stamps, receipts or tilted cards. (The old
   `pop/split/case/receipt/spotlight` styles and the 1–4 word hooks are retired for new videos.)
