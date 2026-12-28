@@ -13,14 +13,14 @@ Search phrases: "gta 6 money making chapter 3", "gta 6 money making", "gta 6 mon
 
 **Description:**
 ```
-GTA 6 money making in Chapter 3, settled with real numbers: I logged every payout and who I was playing for each one. Cars, jewelry, a job, one $13,725 car sale and one $14,790 race car that never got paid. Plus the twist: do Jason and Lucia share money? In my game, yes, but their gear isn't shared. No story spoilers.
+GTA 6 money making in Chapter 3, settled with real numbers: I logged every payout and who I was playing for each one. Cars, jewelry, one good deed (Jason pulled a guy out of a burning car and got a $12,500 insurance cut), one $13,725 car sale and one $14,790 race car that never got paid. Plus the twist: do Jason and Lucia share money? In my game, yes, but their gear isn't shared. No story spoilers.
 
 Chapters:
 0:00 Who earns more?
 0:42 Round 1: Cars
 2:48 Where to sell
 3:23 Round 2: Jewelry
-4:28 Round 3: Jobs
+4:28 Round 3: Good deeds
 4:42 Round 4: Biggest payday
 5:07 Round 5: Spending
 5:39 Final score

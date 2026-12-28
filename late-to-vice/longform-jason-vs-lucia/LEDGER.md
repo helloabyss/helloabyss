@@ -25,7 +25,7 @@ $9,158 → 5:33:45 Jason $9,058, $100 spent between), so **money is shared**, ge
 | 13 | 6h | 2:15:50 | Pawn shop | collectible cards | $725 | **?** | sell menu only |
 | 14 | 6h | 2:35:45 | Yasmani | Buffalo Skull Chain $6,300 + jewelry $490 | $6,790 | Jason | cap, shades, camo jacket |
 | 15 | 6h | 4:02:46 | Randy | car | $13,725 | Lucia | owner confirmed |
-| 16 | 6h | 4:08:46 | Burned Man | job payout | $12,500 | Jason | in the apartment |
+| 16 | 6h | 4:08:46 | Burned Man | insurance cut for pulling him out of a burning car (not a job) | $12,500 | Jason | in the apartment |
 | 17 | 11-min (2969129465) | 0:00:06 | Yasmani | jewelry | $7,020 | Jason | the disguise test right after is Jason |
 | 18 | 5h (2969753656) | 2:32:46 | Watkins Auto Parts | white sedan, "Commission" | $2,235 | Lucia | "Bucked You +$2,235 Commission" on her phone |
 | 19 | 5h | 2:57:37 | Randy | Coquette D10 | $8,005 **check** | Lucia | "Coquette D10 → Randy", Randy: "Ah! Thank you sir!"; amount from balance $17,579 (2:46:50) → $25,584 (2:58:52), no payout text seen |

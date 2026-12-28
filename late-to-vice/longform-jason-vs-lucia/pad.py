@@ -36,6 +36,9 @@ rc=[0.0]+[snap(t) for t in A[1:]]+[dur("vo-raw.mp3")]
 FIXED=[0,2,6,7,9,17,20,24,26,29,30]; FC=json.load(open("fix-gamer_cuts.json"))
 src={i:("vo-raw.mp3",rc[i],rc[i+1]) for i in range(len(A))}
 for k,i in enumerate(FIXED): src[i]=("fix-gamer.mp3",FC[k],FC[k+1])
+# owner, Dec 2026: "The burned man wasn't a job" -> 5 paragraphs re-voiced
+BURN=[1,20,21,23,28]; BC=json.load(open("fix-burn_cuts.json"))
+for k,i in enumerate(BURN): src[i]=("fix-burn.mp3",BC[k],BC[k+1])
 gap={i:0.35 for i in range(len(A))}; gap[len(A)-1]=1.5
 def sil(n,s): run("ffmpeg","-nostdin","-y","-loglevel","error","-f","lavfi","-i","anullsrc=r=48000:cl=stereo","-t",str(s),"-c:a","pcm_s16le",n)
 pieces=["g_lead.wav"]; sil("g_lead.wav",0.3); t=0.3; starts=[]

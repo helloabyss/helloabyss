@@ -38,7 +38,7 @@ PARAS = [
     (None, [S("a4", 13, 3), S("a4", 22, 3), S("b5", 25, 4, ITEMS), S("b5", 30, 3), S("c1", 0, 30)]),
     (None, [S("c1", 4, 3), S("b5", 30, 30)]),
     (None, [S("b4", 9, 4, ITEMS), S("b5", 25, 30, ITEMS)]),
-    ("Round 3: Jobs", [S("b7", 4, 3), S("b7", 10, 3), S("b7", 18, 30, BUCK)]),
+    ("Round 3: Good deeds", [S("b7", 4, 4), S("b7", 10, 5), S("b7", 16, 30, BUCK)]),
     ("Round 4: Biggest payday", [S("b7", 26, 4, BUCK), S("b6", 146, 4, BUCK), S("r4", 6, 4, CARD), S("r5", 5, 30)]),
     ("Round 5: Spending", [S("b8", 45, 3), S("b8", 53, 3, HUD), S("b9", 0, 3), S("b9", 30, 3), S("b9", 42, 30, HUD)]),
     (None, [S("a1", 15, 3), S("b5", 30, 3), S("d2", 25, 30)]),
