@@ -34,7 +34,7 @@ if sp.get("mode") == "frame":
     leak = np.clip(1 - d / 0.9, 0, 1) ** 2.2
     a = 1 - (1 - a) * (1 - sp.get("leak", 0.55) * leak[..., None] * sunc)                                   # warm light leak (screen)
     ang = np.arctan2(yy - ly, (xx - lx) * W / H); rays = (np.sin(ang * 26) * 0.5 + 0.5) ** 8 * np.clip(1 - d / 1.2, 0, 1)
-    a = 1 - (1 - a) * (1 - sp.get("rays", 0.18) * rays[..., None] * sunc)
+    a = 1 - (1 - a) * (1 - 0.0 * rays[..., None] * sunc)
     a = 1 - (1 - a) * (1 - sp.get("pink", 0.30) * (np.clip(1 - xx * 2.2, 0, 1) * yy)[..., None] * pink)    # pink glow, bottom left
     a = 1 - (1 - a) * (1 - sp.get("cyan", 0.22) * (np.clip(xx * 2 - 1.1, 0, 1) * (1 - yy))[..., None] * cyan)  # cyan edge, top right
     vig = np.clip(1 - (((xx - 0.5) * 1.1) ** 2 + ((yy - 0.5) * 1.1) ** 2) * 0.85, 0.4, 1)[..., None]
@@ -55,7 +55,7 @@ a = a * (1 - 0.35 * glow[..., None]) + sun * 0.55 * glow[..., None]             
 a = a * (1 - 0.30 * yy[..., None]) + pink * 0.22 * (yy[..., None] ** 1.5)                 # pink haze toward the ground
 # light rays from the sun
 ang = np.arctan2(yy - sy, (xx - sx) * W / H); rays = (np.sin(ang * 22) * 0.5 + 0.5) ** 6 * np.clip(1 - d / 1.1, 0, 1)
-a = 1 - (1 - a) * (1 - 0.22 * rays[..., None] * sun)                                         # screen
+a = 1 - (1 - a) * (1 - 0.0 * rays[..., None] * sun)                                         # screen
 floor = sp.get("floor", 0.80)
 f = np.clip((yy - floor) / (1 - floor), 0, 1)[..., None]
 a = a * (1 - 0.85 * f) + night * 0.85 * f                                                  # dark glossy floor
