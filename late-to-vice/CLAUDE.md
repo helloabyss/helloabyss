@@ -183,6 +183,15 @@ a worked example per section (buy it, mod it, then use it in a fight or chase), 
 segment taken from the stream, and a tested result for every claim. If the footage can't carry 8
 minutes, say so before scripting and suggest what to record.
 
+
+## Long-form motion (owner, Dec 2026: "be creative in longs with zoom in effect … make videos interesting")
+
+Never let a long-form shot sit dead still. Every gameplay shot gets a slow push-in or pull-out (~8% over the shot,
+alternating), key beats get a **punch-in** (fast 1.0→1.18 zoom: crashes, stars appearing, a refusal message, WASTED),
+and HUD icons, prompts and game text get a zoomed crop so they read on a phone. Map cards are held stills with a slow push.
+Built into the long-form `build.py` (`P(t, len)` = punch-in, `S(...)` = push, crops for HUD/text). Check a frame
+sheet before delivering: no shot should look like a static stream capture.
+
 ## House style for videos
 
 - Brand: night `#150a2e`, pink `#ff3fbf`, sun `#ffb347`, cyan `#1fd6ff`; Poppins 900 italic + JetBrains Mono.
