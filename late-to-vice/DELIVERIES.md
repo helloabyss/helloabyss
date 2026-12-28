@@ -53,3 +53,4 @@ Status key: ✅ delivered, waiting for your "watched" · 🔄 being made · ⏳ 
 `tiktok-mud-racing`, `tiktok-jason-landing`, `tiktok-money-glitch`, `tiktok-glitch-patched`, `tiktok-getaway`,
 `tiktok-hidden-tips`, `tiktok-side-quests`, `tiktok-trackers`, `tiktok-tips-explainer`, `tiktok-ch1-explainer`,
 `tiktok-ch3-money`. All delivered.
+| Rare car: where to find it + the tracker (33s, Short) | `tiktok-rare-car-find/` | ✅ sent 28 Dec, map pin, logo drop-in, like/subscribe buttons | awaiting "watched" |

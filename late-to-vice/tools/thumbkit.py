@@ -463,7 +463,7 @@ def poster(t, W, H, folder):
 #wm {{ position:absolute; left:{78 if tall else 44}px; top:{1586 if tall else 640}px; font-weight:900; font-style:italic;
        font-size:{38 if tall else 26}px; letter-spacing:.02em; color:#fff; text-shadow:0 2px 12px rgba(0,0,0,.6); }}
 #wm i {{ display:block; height:{6 if tall else 4}px; width:62%; margin-top:6px; background:var(--pink); border-radius:3px; }}
-#gta6 {{ position:absolute; {t.get('logo_side','right')}:{70 if tall else 36}px; top:{250 if tall else 30}px; width:{t.get('logo_w', 230 if tall else 150)}px;
+#gta6 {{ position:absolute; {t.get('logo_side','right')}:{70 if tall else 36}px; top:{250 if tall else 30}px; width:{t.get('logo_w', 190 if tall else 150)}px;
        filter:drop-shadow(0 4px 10px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(21,10,46,.6)); }}
 """
     if mode == "plate":

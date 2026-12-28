@@ -220,16 +220,18 @@ right before voicing, voice it once, and fix mistakes by re-voicing only the par
 
 ## GTA VI logo, end-of-video buttons and retention (owner, Dec 2026)
 
-- **Logo intro on every video:** the GTA VI logo pops in at the top for the first ~1.9 s, then lifts away (built into
+- **Logo intro on every video: it drops down** (owner, Dec 2026: "animate it dropping down in intros"): the GTA VI logo
+  falls in from above the frame, lands with a bounce and a small squash at 0.45 s, holds, and fades out by 1.9 s (built into
   `tools/clip_template_full.html` for Shorts; long-form builds need the same intro added). It must be **sharp and crisp**
-  (owner): use the vector redraw `/root/.thumbkit/gta6-logo.svg` / `.png` (VI shape traced as clean polygons, sunset
-  gradient, "grand theft auto" in white), never the blurry 228px JPEG. Like the Pricedown font it lives **outside the
+  (owner): use the owner's own PNG cut out at its real size, `/root/.thumbkit/gta6-logo.png` (190×144), and only ever
+  **shrink** it (owner: "all you have to do is shrink it to fit the covers"). No redraws, no enlarging: 190px wide in
+  the Shorts intro and on tall covers, 150px on long covers. Like the Pricedown font it lives **outside the
   public repo**: it is Rockstar's trademark. A new session needs it rebuilt from the owner's image.
 - **Logo on every new cover:** `tools/thumbkit.py` puts it top-right (opposite the bottom-left LATE TO VICE wordmark);
   `"logo_side": "left"` moves it, `"logo": false` turns it off. It must never touch a title, a face or the subject. The
   old-style covers that already carry the "VI" sticker were left alone.
-- **End CTA:** the end card shows "Helped? Tap these 👇" with LIKE and SUBSCRIBE buttons that get tapped and turn into
-  LIKED / SUBSCRIBED. Shorts need `end_len` ≥ 3 s so both taps land.
+- **End CTA:** the end card shows "Helped? Tap these 👇" with LIKE and SUBSCRIBE buttons that get tapped and light up;
+  the labels always stay LIKE and SUBSCRIBE (owner: "it's not supposed to be liked"). Shorts need `end_len` ≥ 3 s so both taps land.
 - **Retention scripting:** every script opens with the payoff promise in the first 5 s ("stay to the end for X") and
   then delivers that exact X in the last 15 s. Only promise what is really at the end: no fake teases. Put an open
   loop at each section break ("but that's not the worst part…") and re-hook every ~60 s in long-form.
