@@ -26,7 +26,9 @@ hero    - composer for the strongest covers: a darkened/blurred backdrop, 1-2 cu
 """
 import html as H, json, os, subprocess, sys
 
-FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,800;0,900;1,900&family=Archivo+Black&family=Oswald:wght@700&family=JetBrains+Mono:wght@500;700&family=Special+Elite&display=swap">'
+# Pricedown Black (Typodermic, Ray Larabie): the GTA-style title font. Kept outside the public repo at
+# /root/.thumbkit/fonts/PricedownBl-Regular.ttf (its licence covers use in our images, not sharing the file).
+FONTS = '<style>@font-face{font-family:Pricedown;src:url("file:///root/.thumbkit/fonts/PricedownBl-Regular.ttf")}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,800;0,900;1,900&family=Archivo+Black&family=Oswald:wght@700&family=JetBrains+Mono:wght@500;700&family=Special+Elite&display=swap">'
 BASE = """* { margin:0; padding:0; box-sizing:border-box; }
 :root { --night:#150a2e; --pink:#ff3fbf; --sun:#ffb347; --cyan:#1fd6ff; --red:#ff4d6d; }
 body { width:%(W)dpx; height:%(H)dpx; overflow:hidden; position:relative; font-family:Poppins,sans-serif; background:#0b0716; color:#fff; }
@@ -451,8 +453,8 @@ def poster(t, W, H, folder):
 /* Title style #3 (owner picked it, Dec 2026): Archivo Black, solid pink, hard sky-blue drop, dark halo; subtitle Oswald in
    sky blue. Sits at the bottom, on the side away from the hero ("title_side": "left" | "right"), above the wordmark. */
 #title {{ position:absolute; {t.get('title_side','left')}:{60 if tall else 44}px; bottom:{t.get('title_bottom', 400 if tall else 110)}px;
-          text-align:{t.get('title_side','left')}; max-width:{W - (120 if tall else 88)}px; font-family:'Archivo Black'; text-transform:uppercase;
-          font-size:{t.get('title_size', 110 if tall else 84)}px; line-height:.98; color:{'#1fd6ff' if t.get('title_flip') else '#ff3fbf'};
+          text-align:{t.get('title_side','left')}; max-width:{W - (120 if tall else 88)}px; font-family:{"Pricedown" if t.get('title_font','pricedown')=='pricedown' else "'Archivo Black'"}; text-transform:{'none' if t.get('title_font','pricedown')=='pricedown' else 'uppercase'};
+          font-size:{int(t.get('title_size', 110 if tall else 84) * (1.45 if t.get('title_font','pricedown')=='pricedown' else 1))}px; line-height:{'.86' if t.get('title_font','pricedown')=='pricedown' else '.98'}; -webkit-text-stroke:{(4 if tall else 3) if t.get('title_font','pricedown')=='pricedown' else 0}px #150a2e; paint-order:stroke fill; color:{'#1fd6ff' if t.get('title_flip') else '#ff3fbf'};
           text-shadow:{6 if tall else 5}px {6 if tall else 5}px 0 {'#ff3fbf' if t.get('title_flip') else '#1fd6ff'}, 0 0 24px rgba(21,10,46,.85); }}
 #title .ln {{ display:block; }}
 #title .sub {{ display:block; margin-top:{16 if tall else 12}px; font-family:'Oswald'; font-weight:700; letter-spacing:.1em;
