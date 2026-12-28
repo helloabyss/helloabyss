@@ -1,0 +1,116 @@
+{
+ "slug": "shouldve-left",
+ "focus_x": 960,
+ "layout": "full",
+ "source_ranges": [
+  [
+   2613.8,
+   2616.8,
+   1,
+   1
+  ],
+  [
+   2310,
+   2318,
+   1.5,
+   1
+  ],
+  [
+   2418,
+   2430,
+   1.6,
+   1
+  ],
+  [
+   2457,
+   2462,
+   1,
+   1
+  ],
+  [
+   2545,
+   2565,
+   3,
+   1
+  ],
+  [
+   2576,
+   2600,
+   3,
+   1
+  ],
+  [
+   2602,
+   2613,
+   2,
+   1
+  ],
+  [
+   2613,
+   2617,
+   1,
+   1
+  ]
+ ],
+ "caps": [
+  {
+   "a": 0,
+   "b": 3,
+   "pos": "low",
+   "size": "huge",
+   "kick": "GTA 6 \u00b7 Chapter 3",
+   "text": "Should've left.",
+   "fx": "slam"
+  },
+  {
+   "a": 3,
+   "b": 8.3,
+   "pos": "top",
+   "kick": "2 minutes earlier",
+   "text": "Back door. Snap gun."
+  },
+  {
+   "a": 8.3,
+   "b": 15.8,
+   "pos": "top",
+   "text": "Safe code from the office"
+  },
+  {
+   "a": 15.8,
+   "b": 20.8,
+   "pos": "top",
+   "text": "+$2,790. <span class=\"r\">Zero stars.</span>"
+  },
+  {
+   "a": 20.8,
+   "b": 27.5,
+   "pos": "top",
+   "text": "\u2026then the showroom"
+  },
+  {
+   "a": 27.5,
+   "b": 35.5,
+   "pos": "top",
+   "text": "Four stars."
+  },
+  {
+   "a": 35.5,
+   "b": 41,
+   "pos": "top",
+   "text": "Out the back\u2026"
+  }
+ ],
+ "end": {
+  "a": 41.3,
+  "h": "Would YOU<br><span>have left?</span>",
+  "k": "Late to Vice"
+ },
+ "segments": [
+  [
+   0,
+   45.183,
+   1,
+   1
+  ]
+ ]
+}

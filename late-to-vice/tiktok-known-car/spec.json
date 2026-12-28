@@ -1,0 +1,135 @@
+{
+ "slug": "known-car",
+ "focus_x": 960,
+ "layout": "full",
+ "source_ranges": [
+  [
+   1791.8,
+   1794.8,
+   1,
+   1
+  ],
+  [
+   1677,
+   1684,
+   1.4,
+   1
+  ],
+  [
+   1697,
+   1700.5,
+   1,
+   1
+  ],
+  [
+   1708,
+   1716,
+   2,
+   1
+  ],
+  [
+   1724,
+   1730,
+   1.5,
+   1
+  ],
+  [
+   1750,
+   1754,
+   1,
+   1
+  ],
+  [
+   1784.5,
+   1787,
+   1,
+   1,
+   "split[a][b];[a]boxblur=20:2,eq=brightness=-0.12[bg];[b]crop=360:130:1560:0,scale=860:-1:flags=lanczos,unsharp=5:5:0.8[h];[bg][h]overlay=(W-w)/2:(H-h)/2"
+  ],
+  [
+   1758,
+   1780,
+   3,
+   1
+  ],
+  [
+   1786,
+   1791.8,
+   1.5,
+   1
+  ],
+  [
+   1791.8,
+   1795,
+   1,
+   1
+  ]
+ ],
+ "caps": [
+  {
+   "a": 0,
+   "b": 3,
+   "pos": "low",
+   "size": "huge",
+   "kick": "GTA 6 \u00b7 Chapter 3",
+   "text": "They knew the car.",
+   "fx": "slam"
+  },
+  {
+   "a": 3,
+   "b": 8,
+   "pos": "top",
+   "kick": "2 minutes earlier",
+   "text": "Jewelry store, front door"
+  },
+  {
+   "a": 8,
+   "b": 11.5,
+   "pos": "top",
+   "text": "Crime reported."
+  },
+  {
+   "a": 11.5,
+   "b": 15.5,
+   "pos": "top",
+   "text": "Out the <span class=\"r\">front</span> door\u2026"
+  },
+  {
+   "a": 15.5,
+   "b": 19.5,
+   "pos": "top",
+   "text": "Cops already outside"
+  },
+  {
+   "a": 19.5,
+   "b": 23.5,
+   "pos": "top",
+   "text": "Getaway car: right there"
+  },
+  {
+   "a": 23.5,
+   "b": 26,
+   "pos": "low",
+   "text": "That icon = <span class=\"r\">your car</span>"
+  },
+  {
+   "a": 26,
+   "b": 37,
+   "pos": "top",
+   "text": "Four stars."
+  }
+ ],
+ "end": {
+  "a": 37.5,
+  "h": "Where would YOU<br><span>park it?</span>",
+  "k": "Late to Vice"
+ },
+ "segments": [
+  [
+   0,
+   40.51,
+   1,
+   1
+  ]
+ ]
+}
