@@ -19,9 +19,9 @@ F3 = json.load(open("fix3_cuts.json"))
 f3 = [("fix3.mp3", F3[k], F3[k+1]) for k in range(7)]
 src = src[:23] + f3[0:4] + [f3[4], src[24], src[25], f3[5], src[27], f3[6], src[29], src[30]]
 assert len(src) == 35
-gap = {i: 1.3 for i in range(35)}
-gap.update({1: 1.8, 5: 4.0, 6: 3.5, 8: 2.0, 12: 3.0, 15: 3.0, 18: 2.5, 20: 4.0, 21: 7.0, 22: 4.0, 23: 1.5, 24: 3.0, 25: 2.5, 26: 2.0, 34: 6.0})
-lead = 2.5
+gap = {i: 0.35 for i in range(35)}   # owner, Dec 2026: "gaps and dead air time" -> no breathing pauses
+gap.update({34: 1.5})
+lead = 0.3
 def sil(n, s): run("ffmpeg","-y","-loglevel","error","-f","lavfi","-i","anullsrc=r=48000:cl=stereo","-t",str(s),"-c:a","pcm_s16le",n)
 pieces=["g_lead.wav"]; sil("g_lead.wav", lead); t=lead; starts=[]
 for i,(f,a,b) in enumerate(src):
