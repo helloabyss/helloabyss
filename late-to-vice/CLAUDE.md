@@ -135,6 +135,14 @@ movie-poster still, and the whole shelf should read as one premium set:
   above the LATE TO VICE wordmark, on the side away from the hero (`tools/thumbkit.py` `"title": "LINE|LINE"`,
   `"subtitle"`, `"title_side": "left"|"right"`). 2–4 words, never over a face or the subject; stack onto more lines rather
   than run into them. No gradients on type. The title must match the video.
+- **Heist and place videos: the title is the location** (owner, Dec 2026), e.g. "VICTORIA LEE JEWELER",
+  "GIBSON BROTHERS BANK", and the picture shows that place clearly: the storefront with its own sign, the building
+  in daylight. Never a dark interior where you can't tell where you are. Brighten night frames hard.
+- **Shorts covers:** pick the single clearest frame of the payoff moment (the blast, the police car and getaway car,
+  both locations stacked top and bottom). If the moment is wide, keep it whole in a band across the middle over a
+  blurred copy of itself and put the title on the blur, never on a face. Flipped title colours (`"title_flip": true`:
+  sky-blue title, pink shadow and subtitle) when the picture is red or pink. Remove stray game markers and HUD.
+  **No sun rays, ever** (owner, Dec 2026); they are off in `tools/posterfx.py`.
 - **No words, or one elegant name.** (Superseded for titles by title style #3 above; still no extra clutter.) Default is no text at all. If the subject needs naming, one small premium title set
   into the sky like a logo (thin wide-tracked caps, e.g. "LUCIA'S GROWLER", "ADB M350"), never a shouty hook.
 - **No goofiness:** no arrows, circles, emojis, stickers, price tags, rubber stamps, receipts or tilted cards. (The old
