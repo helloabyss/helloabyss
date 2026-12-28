@@ -34,7 +34,7 @@ Late to Vice: late to the game, early to the chaos.
 ```
 gta 6 car customization guide, gta 6 car customization, gta 6 car mods guide, gta 6 how to customize car, gta 6 car mod shop, gta 6 car mods, gta 6, gta vi, gta 6 euroform, gta 6 vice auto customs, gta 6 pay n spray, gta 6 respray, gta 6 nitrous, gta 6 underglow, gta 6 tips, gta 6 beginner tips, gta 6 guide, late to vice
 ```
-**Thumbnail:** Edit thumbnail → Test & compare → upload all three: `thumbnail.jpg` (DON'T OVERPAY), `thumbnail-b.jpg` (SAME CAR before/after), `thumbnail-c.jpg` (COPS KNOW YOUR CAR?). YouTube picks the winner by watch time.
+**Thumbnail:** Edit thumbnail → Test & compare → upload all three: `thumbnail.jpg` (black Growler with bronze wheels outside Black Eagle, photo mode), `thumbnail-b.jpg` (gold wheel close-up), `thumbnail-c.jpg` (green Growler in the Euroform garage). All say CAR MODS GUIDE.
 **Pinned comment:**
 ```
 What's the most you've spent on one car so far? I couldn't afford the $28,055 Elite build yet 😅

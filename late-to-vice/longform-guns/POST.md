@@ -33,7 +33,7 @@ Late to Vice: late to the game, early to the chaos.
 ```
 gta 6 weapons explained, gta 6 best guns to buy, gta 6 weapon stats, gta 6 gun shop, gta 6 weapon mods, gta 6 weapon attachments, gta 6 guns, gta 6 best guns early, gta 6 weapons guide, gta 6 iron and oak, gta 6 suppressor, gta 6 tips, gta 6, gta vi, late to vice
 ```
-**Thumbnail:** Test & Compare with all three: `thumbnail.jpg` ($54,568 ON GUNS), `thumbnail-b.jpg` ($10,000 MISTAKE?), `thumbnail-c.jpg` (READ THIS FIRST)
+**Thumbnail:** Test & Compare with both: `thumbnail.jpg` (the $10,000 ADB M350, close-up), `thumbnail-b.jpg` (Lucia in the gun store)
 **Pinned comment:**
 ```
 Which gun gave you the most for your money? I'll test the top answer for the next video.
@@ -70,4 +70,4 @@ Which gun gave you the most for your money? I'll test the top answer for the nex
 
 ## Before you post
 - [ ] **I watched the whole video with sound and every row in Claims to check is right**
-- [ ] Thumbnail Test & Compare set up with all three
+- [ ] Thumbnail Test & Compare set up with both
