@@ -197,6 +197,13 @@ and HUD icons, prompts and game text get a zoomed crop so they read on a phone. 
 Built into the long-form `build.py` (`P(t, len)` = punch-in, `S(...)` = push, crops for HUD/text). Check a frame
 sheet before delivering: no shot should look like a static stream capture.
 
+
+## Narration voice (owner, Dec 2026: "Keep original Liam")
+
+Every narrated video uses ElevenLabs **Liam** (`TX3LPaxmHKxFdv7VOQHJ`, model `eleven_v4`), one take. No cloning (it is a
+real voice actor's licensed voice) and no switching to the free Kokoro voices. To keep the credit cost down: get the script
+right before voicing, voice it once, and fix mistakes by re-voicing only the paragraph that changed.
+
 ## House style for videos
 
 - Brand: night `#150a2e`, pink `#ff3fbf`, sun `#ffb347`, cyan `#1fd6ff`; Poppins 900 italic + JetBrains Mono.
