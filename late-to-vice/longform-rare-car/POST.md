@@ -1,7 +1,7 @@
 # Posting package: GTA 6 Rare Cars in Port Gellhorn — the Grotti RSX with a tracker (long-form)
 
 **Files:** `late-to-vice-rare-car-1080p.mp4` (upload this) · `thumbnail.jpg` · `thumbnail-b.jpg` · `thumbnail-c.jpg`
-**Length:** 9:18 · 1920×1080 · Liam (ElevenLabs) narration over game audio
+**Length:** 8:13 · 1920×1080 · Liam (ElevenLabs) narration over game audio
 **Source:** Twitch VOD 2969753656 (26 Dec), 0:02–0:28 (run 1) and 0:59–1:05 (run 2); timestamps below are VOD time
 
 ## YouTube
@@ -17,16 +17,16 @@ GTA 6 rare cars in Port Gellhorn: a Grotti RSX race car on Randy's wishlist, str
 
 Chapters:
 0:00 The car with a tracker
-0:35 Where it is
-1:16 The find
-2:10 The tracker
-3:29 How it went wrong
-4:25 What the icons mean
-5:48 Round two
-7:07 The route
-7:23 My three mistakes
-7:44 Is it worth it?
-8:10 Next time
+0:30 Where it is
+1:09 The find
+1:54 The tracker
+3:07 How it went wrong
+3:57 What the icons mean
+5:03 Round two
+6:12 The route
+6:28 My three mistakes
+6:48 Is it worth it?
+7:13 Next time
 
 Everything shown is from my own game. Prices may differ in yours.
 Late to Vice: late to the game, early to the chaos.

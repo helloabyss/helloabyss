@@ -13,7 +13,7 @@ Search phrases: "gta 6 money making chapter 3", "gta 6 money making", "gta 6 mon
 
 **Description:**
 ```
-GTA 6 money making in Chapter 3, settled with real numbers: I logged every payout across five streams and who was playing for each one. Cars, jewelry, a job, one $13,725 car sale and one $14,790 race car that never got paid. Plus the twist: do Jason and Lucia share money? My footage says yes, but their gear isn't shared. No story spoilers.
+GTA 6 money making in Chapter 3, settled with real numbers: I logged every payout and who I was playing for each one. Cars, jewelry, a job, one $13,725 car sale and one $14,790 race car that never got paid. Plus the twist: do Jason and Lucia share money? In my game, yes, but their gear isn't shared. No story spoilers.
 
 Chapters:
 0:00 Who earns more?
@@ -39,7 +39,7 @@ gta 6 money making chapter 3, gta 6 money making, gta 6 money making tips, gta 6
 **End screen / cards:** link the rare-car video at 2:49 (the narration says "I made a whole video on it")
 **Pinned comment:**
 ```
-Final count: Lucia $57,005, Jason $33,750. Think I miscounted one? Drop the timestamp and I'll check it.
+Final count: Lucia $57,005, Jason $33,750. Think I miscounted one? Call me out.
 ```
 
 ## Claims to check

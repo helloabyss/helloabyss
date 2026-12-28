@@ -32,12 +32,16 @@ def snap(t):
     c=[(a,b) for a,b in SIL if t-0.9<=b<=t+0.25]
     return round((c[-1][0]+c[-1][1])/2,3) if c else round(t-0.08,3)
 rc=[0.0]+[snap(t) for t in A[1:]]+[dur("vo-raw.mp3")]
-gap={i:1.3 for i in range(len(A))}
-gap.update({1:2.0, 6:3.0, 7:2.5, 10:3.0, 11:2.0, 18:2.0, 20:2.5, 21:2.0, 22:2.0, 24:3.0, 26:2.0, 29:2.0, 30:5.0})
+# owner, Dec 2026: "gaps and dead air" -> tight pauses; "script as if me the gamer was talking" -> 11 paragraphs re-voiced
+FIXED=[0,2,6,7,9,17,20,24,26,29,30]; FC=json.load(open("fix-gamer_cuts.json"))
+src={i:("vo-raw.mp3",rc[i],rc[i+1]) for i in range(len(A))}
+for k,i in enumerate(FIXED): src[i]=("fix-gamer.mp3",FC[k],FC[k+1])
+gap={i:0.35 for i in range(len(A))}; gap[len(A)-1]=1.5
 def sil(n,s): run("ffmpeg","-nostdin","-y","-loglevel","error","-f","lavfi","-i","anullsrc=r=48000:cl=stereo","-t",str(s),"-c:a","pcm_s16le",n)
-pieces=["g_lead.wav"]; sil("g_lead.wav",2.0); t=2.0; starts=[]
+pieces=["g_lead.wav"]; sil("g_lead.wav",0.3); t=0.3; starts=[]
 for i in range(len(A)):
-    run("ffmpeg","-nostdin","-y","-loglevel","error","-ss",f"{rc[i]}","-to",f"{rc[i+1]}","-i","vo-raw.mp3","-ar","48000","-ac","2","-c:a","pcm_s16le",f"s{i:02d}.wav")
+    f,x,y=src[i]
+    run("ffmpeg","-nostdin","-y","-loglevel","error","-ss",f"{x}","-to",f"{y}","-i",f,"-ar","48000","-ac","2","-c:a","pcm_s16le",f"s{i:02d}.wav")
     starts.append(t if i else 0.0); t+=dur(f"s{i:02d}.wav"); pieces.append(f"s{i:02d}.wav")
     sil(f"g{i:02d}.wav",gap[i]); pieces.append(f"g{i:02d}.wav"); t+=gap[i]
 open("l.txt","w").write("".join(f"file '{p}'\n" for p in pieces))
