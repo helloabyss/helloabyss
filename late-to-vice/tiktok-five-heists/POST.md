@@ -7,7 +7,7 @@
 ## TikTok
 **Caption** (paste as-is):
 ```
-5 heists in GTA 6. 5 times WASTED 💀 2 banks, a jewelry store twice, and one very patient plan. Which one would YOU survive? 👇 #GTA6 #GTAVI #GTA6Funny #GTA6Fails #GTA6Clips #LateToVice
+5 heists in GTA 6. 5 times WASTED 💀 3 banks, a jewelry store twice, and one very patient plan. Which one would YOU survive? 👇 #GTA6 #GTAVI #GTA6Funny #GTA6Fails #GTA6Clips #LateToVice
 ```
 **Cover:** Edit cover → Upload `thumbnail.jpg` (or post the `-cover-frame` MP4 and pick frame 1)
 **Pinned comment:**
