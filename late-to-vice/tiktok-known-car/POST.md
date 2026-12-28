@@ -1,7 +1,7 @@
 # Posting package: They knew the car
 
 **Files:** `late-to-vice-known-car.mp4` · `late-to-vice-known-car-cover-frame.mp4` · `thumbnail.jpg`
-**Length:** 40ss · 1080×1920 · game audio
+**Length:** 40ss · narrated by Liam, spoken like/subscribe ending · 1080×1920 · game audio
 **Source:** Twitch VOD 2970006822 (27 Dec)
 
 ## TikTok

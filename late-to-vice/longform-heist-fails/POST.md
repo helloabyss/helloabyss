@@ -35,7 +35,7 @@ Late to Vice: late to the game, early to the chaos.
 ```
 gta 6 robbery tips, gta 6 robbery tips chapter 3, gta 6 robbery tips no spoilers, gta 6 bank robbery tips, gta 6 jewelry store robbery, gta 6 bank robbery, gta 6 heist tips, gta 6 jewelry store robbery stealth, gta 6 wasted, gta 6 wanted level, gta 6 cops, gta 6 tips, gta 6, gta vi, late to vice
 ```
-**Thumbnail:** Test & Compare → `thumbnail.jpg` (showroom), `thumbnail-b.jpg` (guard in the doorway), `thumbnail-c.jpg` (police car + Growler at night)
+**Thumbnail:** Test & Compare → `thumbnail.jpg` (Victoria Lee Jeweler storefront), `thumbnail-b.jpg` (Gibson Brothers Bank by day), `thumbnail-c.jpg` (Victoria Lee at night, "Out the front door")
 **End screen / cards:** link the "GTA 6 Cops Explained" video at 6:48 (the narration says "linked up top")
 **Pinned comment:**
 ```
