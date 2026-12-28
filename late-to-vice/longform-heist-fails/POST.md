@@ -1,7 +1,7 @@
 # Posting package: GTA 6 Robbery Tips: 5 Heists, 5 Wasted (long-form)
 
 **Files:** `late-to-vice-heist-fails-1080p.mp4` (upload this; the full-bitrate master is too big to send) · `thumbnail.jpg` · `thumbnail-b.jpg` · `thumbnail-c.jpg`
-**Length:** 8:16 · 1920×1080 · Liam (ElevenLabs) narration over game audio
+**Length:** 8:17 · 1920×1080 · Liam (ElevenLabs) narration over game audio
 **Source:** Twitch VOD 2970006822 (27 Dec), timestamps below are VOD time
 
 ## YouTube
@@ -18,14 +18,14 @@ GTA 6 robbery tips from five failed heists: three bank jobs and two jewelry stor
 Chapters:
 0:00 5 heists, 5 wasted
 0:37 Read the map card first
-1:23 Heist 1: The back rooms
-2:21 Heist 2: Front door, front car
+1:22 Heist 1: The back rooms
+2:20 Heist 2: Front door, front car
 3:27 Heist 3: The greedy exit
-4:37 Heist 4: Out the front
-5:31 Heist 5: Seen in the lobby
-6:22 The pattern
-6:36 What the wanted-star icons mean
-7:18 The checklist
+4:49 Heist 4: Out the front
+5:46 Heist 5: Seen in the lobby
+6:35 The pattern
+6:48 What the wanted-star icons mean
+7:27 The checklist
 
 Everything shown is from my own game. Payouts and prices may differ in yours.
 Late to Vice: late to the game, early to the chaos.
@@ -36,7 +36,7 @@ Late to Vice: late to the game, early to the chaos.
 gta 6 robbery tips, gta 6 robbery tips chapter 3, gta 6 robbery tips no spoilers, gta 6 bank robbery tips, gta 6 jewelry store robbery, gta 6 bank robbery, gta 6 heist tips, gta 6 jewelry store robbery stealth, gta 6 wasted, gta 6 wanted level, gta 6 cops, gta 6 tips, gta 6, gta vi, late to vice
 ```
 **Thumbnail:** Test & Compare → `thumbnail.jpg` (showroom), `thumbnail-b.jpg` (guard in the doorway), `thumbnail-c.jpg` (police car + Growler at night)
-**End screen / cards:** link the "GTA 6 Cops Explained" video at 6:36 (the narration says "linked up top")
+**End screen / cards:** link the "GTA 6 Cops Explained" video at 6:48 (the narration says "linked up top")
 **Pinned comment:**
 ```
 Which mistake would you have made? I'm going back to Victoria Lee next stream with the checklist. Bet I find a new way to get wasted.
