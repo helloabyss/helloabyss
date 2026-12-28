@@ -243,6 +243,9 @@ Every Short gets Liam narration by default (ElevenLabs `TX3LPaxmHKxFdv7VOQHJ`, e
 owner asks for a no-voice cut. Write it as the gamer talking, witty and short (about 2.5 words a second), with the
 payoff promise in the first 5 s. Use the take's word timings to place each line on its shot, with the game sound
 ducked to about 28% under the voice. Captions stay as on-screen keywords and don't need to match the voice word for word.
+- **The narrator says the call to action** (owner, Dec 2026), on every Short and long video. The last line is
+  "If this helped, hit like, and subscribe for more." Time it so "like" and "subscribe" land as the on-screen buttons
+  get tapped: put the end card's `a` about 0.6 s before "like" is said.
 
 ## House style for videos
 
