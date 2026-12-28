@@ -13,6 +13,10 @@ STILLS = (CARD, BIKE)
 PUNCH = "PUNCH"   # impact: fast zoom 1.0 -> 1.18 in 0.35 s, then a slow drift
 def S(t, ln, z=None): return (t - OFF, ln, "AUTO", z)
 def P(t, ln): return (t - OFF, ln, "AUTO", PUNCH)
+RUN2 = 1591.079  # run 2 (stream 3540-3920) is appended after rare_all.mp4
+def S2(t, ln, z=None): return (RUN2 + t - 3540, ln, "AUTO", z)
+def P2(t, ln): return (RUN2 + t - 3540, ln, "AUTO", PUNCH)
+RCARD = "crop=960:540:780:260"
 _n = [0]
 def motion(length, kind):
     """Zoom expression for zoompan (per output frame 'on', 30 fps). Owner, Dec 2026: 'be creative in longs with zoom'."""
@@ -45,12 +49,16 @@ PARAS = [
     (None, [S(1530, 3), S(1545, 4), P(1550, 30)]),
     (None, [S(1560, 3), S(1580, 3), S(1615, 3), S(1650, 3), S(1700, 3), S(1712, 30)]),
     (None, [P(1719, 30)]),
+    ("Round two", [S2(3584, 3), S2(3608, 3), S2(3614, 3), S2(3640, 3), P2(3662, 3), S2(3700, 30)]),
+    (None, [S2(3740, 3), S2(3760, 3), P2(3770, 30, ) if False else P2(3770, 30)]),
+    (None, [S2(3796, 3), S2(3800, 30, RCARD)]),
+    (None, [S2(3840, 3), S2(3860, 4), S2(3875, 30)]),
     (None, [S(770, 3), S(850, 3), S(1472, 3), S(1557, 3), S(1722, 30)]),
     ("The route", [S(215, 4, CARD), S(245, 4, CARD), S(700, 3), S(725, 3), S(1055, 30, CARD)]),
     ("My three mistakes", [P(1184, 4), S(1336, 5, PNS), S(1440, 5, HUD), S(1488, 30)]),
-    ("Is it worth it?", [S(800, 4), S(808, 4, TAG), S(1100, 30)]),
+    ("Is it worth it?", [S2(3800, 5, RCARD), S(808, 4, TAG), S2(3860, 30)]),
     ("Next time", [S(745, 3), S(905, 3, CARD), S(1122, 3, HUD), S(1336, 3, PNS), S(1184, 30)]),
-    (None, [S(1310, 4), S(1100, 30)]),
+    (None, [S2(3770, 5, PNS), S(1310, 4), S(1100, 30)]),
     (None, [S(808, 5, TAG), S(800, 30)]),
     (None, [S(816, 4), S(1096, 30)]),
 ]

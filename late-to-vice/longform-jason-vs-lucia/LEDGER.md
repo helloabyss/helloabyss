@@ -27,11 +27,16 @@ $9,158 → 5:33:45 Jason $9,058, $100 spent between), so **money is shared**, ge
 | 15 | 6h | 4:02:46 | Randy | car | $13,725 | Lucia | owner confirmed |
 | 16 | 6h | 4:08:46 | Burned Man | job payout | $12,500 | Jason | in the apartment |
 | 17 | 11-min (2969129465) | 0:00:06 | Yasmani | jewelry | $7,020 | Jason | the disguise test right after is Jason |
+| 18 | 5h (2969753656) | 2:32:46 | Watkins Auto Parts | white sedan, "Commission" | $2,235 | Lucia | "Bucked You +$2,235 Commission" on her phone |
+| 19 | 5h | 2:57:37 | Randy | Coquette D10 | $8,005 **check** | Lucia | "Coquette D10 → Randy", Randy: "Ah! Thank you sir!"; amount from balance $17,579 (2:46:50) → $25,584 (2:58:52), no payout text seen |
+| — | 5h | 0:13–0:28, 0:59–1:05 | Randy (never reached) | Grotti RSX, sell value $14,790 | $0 | Jason | tracker; Wasted at 0:28:42; parked and abandoned at 1:04:20 |
 
 ## Running score (confirmed rows only)
-- **Lucia:** $46,765 from 8 payouts (rows 1, 2, 4, 9, 10, 11, 12, 15)
+- **Lucia:** $57,005 from 10 payouts (rows 1, 2, 4, 9, 10, 11, 12, 15, 18, 19)
 - **Jason:** $33,750 from 6 payouts (rows 6, 7, 8, 14, 16, 17)
-- **Unconfirmed:** $10,005 (rows 3, 5, 13). Even if all three were Jason's, Lucia still wins ($46,765 vs $43,755).
+- **Unconfirmed:** $10,005 (rows 3, 5, 13). Even if all three were Jason's, Lucia still wins ($57,005 vs $43,755).
+- **Jason's near miss:** the $14,790 RSX would have been the biggest payout in the ledger. He tried twice and earned $0.
+- Also in the 5h stream, unexplained: the balance jumps $3,142 → $17,687 between 2:25 and 2:32 (only $2,235 of it is the Watkins commission), and $22,099 → $36,052 between 3:05 and 4:38. Ask the owner what those were before counting them.
 
 The 72-min stream has spending only, no payouts. Between the 6h and 11-min streams the balance
 rose $2,850 more than row 17 explains (money earned off-stream).
