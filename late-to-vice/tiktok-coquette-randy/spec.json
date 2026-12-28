@@ -122,5 +122,14 @@
   "h": "Sell it or<br><span>keep it?</span>",
   "k": "Late to Vice",
   "a": 46.33
- }
+ },
+ "segments": [
+  [
+   0,
+   50.52,
+   1,
+   1
+  ]
+ ],
+ "grade": "null"
 }

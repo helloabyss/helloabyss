@@ -1,0 +1,98 @@
+{
+ "slug": "bike-wasted",
+ "focus_x": 960,
+ "layout": "full",
+ "source_ranges": [
+  [
+   49.0,
+   52.5,
+   1,
+   1
+  ],
+  [
+   52.5,
+   58.5,
+   1.5,
+   1
+  ],
+  [
+   61.0,
+   64.0,
+   1,
+   1
+  ],
+  [
+   100.0,
+   112.0,
+   3,
+   1
+  ],
+  [
+   150.0,
+   158.0,
+   2,
+   1
+  ],
+  [
+   158.0,
+   163.0,
+   1,
+   1
+  ],
+  [
+   163.0,
+   167.0,
+   1,
+   1
+  ]
+ ],
+ "caps": [
+  {
+   "pos": "low",
+   "size": "huge",
+   "kick": "GTA 6 \u00b7 Chapter 3",
+   "text": "Hit by a pickup.",
+   "fx": "slam",
+   "a": 0.0,
+   "b": 3.5
+  },
+  {
+   "pos": "top",
+   "text": "Gets up. Shakes it off.",
+   "a": 3.5,
+   "b": 7.5
+  },
+  {
+   "pos": "top",
+   "text": "Bike's fine. Jason's fine.",
+   "a": 7.5,
+   "b": 10.5
+  },
+  {
+   "pos": "top",
+   "text": "Back on the highway",
+   "a": 10.5,
+   "b": 14.5
+  },
+  {
+   "pos": "top",
+   "text": "Little shortcut\u2026",
+   "a": 18.5,
+   "b": 23.5
+  }
+ ],
+ "end": {
+  "h": "How did he<br><span>even die?</span>",
+  "k": "Late to Vice",
+  "a": 24.0
+ },
+ "segments": [
+  [
+   0,
+   27.663,
+   1,
+   1
+  ]
+ ],
+ "grade": "null"
+}

@@ -1,0 +1,95 @@
+{
+ "slug": "heli-wasted",
+ "focus_x": 960,
+ "layout": "full",
+ "source_ranges": [
+  [
+   48.5,
+   52.5,
+   1,
+   1
+  ],
+  [
+   55.0,
+   59.0,
+   1,
+   1
+  ],
+  [
+   59.0,
+   63.0,
+   1,
+   1
+  ],
+  [
+   83.0,
+   87.0,
+   1,
+   1
+  ],
+  [
+   100.0,
+   130.0,
+   3,
+   1
+  ],
+  [
+   203.0,
+   219.0,
+   2,
+   1
+  ],
+  [
+   219.0,
+   227.0,
+   1,
+   1
+  ]
+ ],
+ "caps": [
+  {
+   "pos": "low",
+   "size": "huge",
+   "kick": "GTA 6 \u00b7 Chapter 3",
+   "text": "Shortcut.",
+   "fx": "slam",
+   "a": 0.0,
+   "b": 4.0
+  },
+  {
+   "pos": "top",
+   "text": "Upside down in a quarry",
+   "a": 4.0,
+   "b": 8.0
+  },
+  {
+   "pos": "top",
+   "text": "Jason climbs out\u2026",
+   "a": 8.0,
+   "b": 12.0
+  },
+  {
+   "pos": "top",
+   "text": "\u2026and THIS shows up",
+   "a": 12.0,
+   "b": 16.0
+  },
+  {
+   "pos": "top",
+   "text": "Cops in the grass",
+   "a": 16.0,
+   "b": 26.0
+  },
+  {
+   "pos": "top",
+   "text": "Pistol vs helicopter",
+   "a": 26.0,
+   "b": 34.0
+  }
+ ],
+ "end": {
+  "h": "Run, hide<br><span>or fight?</span>",
+  "k": "Late to Vice",
+  "a": 38.5
+ }
+}

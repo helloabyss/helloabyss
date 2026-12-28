@@ -1,0 +1,113 @@
+{
+ "slug": "tracker-rsx",
+ "focus_x": 960,
+ "layout": "full",
+ "source_ranges": [
+  [
+   1186.0,
+   1191.0,
+   1,
+   1
+  ],
+  [
+   765.0,
+   770.0,
+   1.25,
+   1
+  ],
+  [
+   790.0,
+   795.0,
+   1,
+   1
+  ],
+  [
+   826.0,
+   832.0,
+   1,
+   1
+  ],
+  [
+   974.0,
+   980.0,
+   1,
+   1
+  ],
+  [
+   1112.0,
+   1124.0,
+   2,
+   1
+  ],
+  [
+   1816.0,
+   1822.0,
+   1,
+   1
+  ],
+  [
+   1848.0,
+   1854.0,
+   1,
+   1
+  ]
+ ],
+ "caps": [
+  {
+   "pos": "low",
+   "size": "huge",
+   "kick": "GTA 6 \u00b7 Chapter 3",
+   "text": "Refused.",
+   "fx": "slam",
+   "a": 0.0,
+   "b": 5.0
+  },
+  {
+   "pos": "low",
+   "text": "The map warned me",
+   "a": 5.0,
+   "b": 9.0
+  },
+  {
+   "pos": "top",
+   "text": "Rare Grotti RSX, far up north",
+   "a": 9.0,
+   "b": 14.0
+  },
+  {
+   "pos": "top",
+   "text": "Off the flatbed\u2026",
+   "a": 14.0,
+   "b": 20.0
+  },
+  {
+   "pos": "low",
+   "text": "Crime reported. For <span class=\"r\">driving it.</span>",
+   "a": 20.0,
+   "b": 26.0
+  },
+  {
+   "pos": "top",
+   "text": "Smoking. Cops on me.",
+   "a": 26.0,
+   "b": 32.0
+  },
+  {
+   "pos": "low",
+   "text": "Round two: <span class=\"r\">it has a tracker</span>",
+   "a": 32.0,
+   "b": 38.0
+  },
+  {
+   "pos": "low",
+   "text": "And Randy still wants it",
+   "a": 38.0,
+   "b": 44.0
+  }
+ ],
+ "end": {
+  "h": "Would you<br><span>risk it?</span>",
+  "k": "Late to Vice",
+  "a": 40.5
+ }
+}
