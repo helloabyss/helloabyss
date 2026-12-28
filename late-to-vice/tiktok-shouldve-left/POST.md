@@ -1,7 +1,7 @@
 # Posting package: Should've left (the clean safe job)
 
 **Files:** `late-to-vice-shouldve-left.mp4` · `late-to-vice-shouldve-left-cover-frame.mp4` · `thumbnail.jpg`
-**Length:** 48ss · narrated by Liam, spoken like/subscribe ending · 1080×1920 · game audio
+**Length:** 48s · narrated by Liam, spoken like/subscribe ending · 1080×1920 · game audio
 **Source:** Twitch VOD 2970006822 (27 Dec)
 
 ## TikTok

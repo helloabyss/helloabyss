@@ -1,7 +1,7 @@
 # Posting package: 5 heists, 5 WASTED
 
 **Files:** `late-to-vice-five-heists.mp4` · `late-to-vice-five-heists-cover-frame.mp4` · `thumbnail.jpg`
-**Length:** 54ss · narrated by Liam, spoken like/subscribe ending · 1080×1920 · game audio
+**Length:** 55s · narrated by Liam, spoken like/subscribe ending · 1080×1920 · game audio
 **Source:** Twitch VOD 2970006822 (27 Dec)
 
 ## TikTok
