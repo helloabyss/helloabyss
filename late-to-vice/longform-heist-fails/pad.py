@@ -1,11 +1,18 @@
 """Pad the raw VO into heist-vo.mp3 (cold open, breaths, holds after each WASTED) and write cuts.json.
-Paragraph 15 and 18 come from fix1.mp3 (the corrected $2,790 lines)."""
+Paragraph 15 comes from fix2.mp3 (sticky bomb, $2,790) and 18 from fix1.mp3."""
 import subprocess, json, glob, os
 def run(*a): subprocess.run(list(a),check=True)
 def dur(f): return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",f]))
-cuts=[0.0, 12.0, 31.2, 44.7, 66.4, 74.5, 92.0, 110.9, 125.0, 127.5, 144.9, 152.6, 169.8, 175.8, 187.6, 204.2, 222.1, 237.1, 240.0, 252.4, 266.6, 281.1, 294.5, 301.4, 320.3, 333.0, 338.9, 347.6, 360.2, 380.0, 400.9, 420.7, 435.5, dur('heist-vo-raw.mp3')]
+import re as _re
+_A=json.load(open("starts_audio.json"))   # paragraph first-word times in heist-vo-raw.mp3 (pocketsphinx alignment)
+_o=subprocess.run(["ffmpeg","-i","heist-vo-raw.mp3","-af","silencedetect=n=-40dB:d=0.12","-f","null","-"],capture_output=True,text=True).stderr
+_S=[(float(a),float(b)) for a,b in _re.findall(r"silence_start: ([\d.]+)[\s\S]*?silence_end: ([\d.]+)",_o)]
+def _snap(t):
+    c=[(a,b) for a,b in _S if t-0.9<=b<=t+0.25]
+    return round((c[-1][0]+c[-1][1])/2,3) if c else round(t-0.08,3)
+cuts=[0.0]+[_snap(t) for t in _A[1:]]+[dur("heist-vo-raw.mp3")]
 src={i:("heist-vo-raw.mp3",cuts[i],cuts[i+1]) for i in range(len(cuts)-1)}
-src[15]=("fix1.mp3",0.0,20.9); src[18]=("fix1.mp3",20.95,dur("fix1.mp3"))
+src[15]=("fix2.mp3",0.0,dur("fix2.mp3")); src[18]=("fix1.mp3",20.95,dur("fix1.mp3"))
 n=len(src); gap={i:0.7 for i in range(n)}
 for i in (6,12,17,21,25): gap[i]=3.0
 gap[n-1]=3.5; lead=5.0

@@ -1,7 +1,7 @@
 # Posting package: GTA 6 Robbery Tips: 5 Heists, 5 Wasted (long-form)
 
 **Files:** `late-to-vice-heist-fails-1080p.mp4` (upload this; the full-bitrate master is too big to send) · `thumbnail.jpg` · `thumbnail-b.jpg` · `thumbnail-c.jpg`
-**Length:** 8:04 · 1920×1080 · Liam (ElevenLabs) narration over game audio
+**Length:** 8:16 · 1920×1080 · Liam (ElevenLabs) narration over game audio
 **Source:** Twitch VOD 2970006822 (27 Dec), timestamps below are VOD time
 
 ## YouTube
@@ -33,7 +33,7 @@ Late to Vice: late to the game, early to the chaos.
 ```
 **Tags:**
 ```
-gta 6 robbery tips, gta 6 robbery tips chapter 3, gta 6 robbery tips no spoilers, gta 6 bank robbery tips, gta 6 jewelry store robbery, gta 6 bank robbery, gta 6 heist tips, gta 6 jewelry store safe code, gta 6 wasted, gta 6 wanted level, gta 6 cops, gta 6 tips, gta 6, gta vi, late to vice
+gta 6 robbery tips, gta 6 robbery tips chapter 3, gta 6 robbery tips no spoilers, gta 6 bank robbery tips, gta 6 jewelry store robbery, gta 6 bank robbery, gta 6 heist tips, gta 6 jewelry store robbery stealth, gta 6 wasted, gta 6 wanted level, gta 6 cops, gta 6 tips, gta 6, gta vi, late to vice
 ```
 **Thumbnail:** Test & Compare → `thumbnail.jpg` (showroom), `thumbnail-b.jpg` (guard in the doorway), `thumbnail-c.jpg` (police car + Growler at night)
 **End screen / cards:** link the "GTA 6 Cops Explained" video at 6:36 (the narration says "linked up top")
@@ -61,7 +61,8 @@ Which mistake would you have made? I'm going back to Victoria Lee next stream wi
 | 0:29:39 | Engine damaged | toast |
 | 0:29:54 | WASTED | WASTED |
 | 0:38:30 | Back door, employees only, snap gun | EMPLOYEES ONLY sign, lock-pick prompt |
-| 0:39:54–0:40:24 | Code found in the office, entered on the keypad | picks up a note, ENTER CODE prompt, keypad (**check** the code came from that note) |
+| 0:40:24–0:40:40 | No code: keypad guess got nowhere | keypad tried, safe stays shut (you confirmed: no code found) |
+| 0:40:43–0:40:53 | Sticky bomb: plant explosive, step back, detonate | PLANT EXPLOSIVE prompt, DETONATE 0:40:46, blast 0:40:51 |
 | 0:40:59 | Safe gave two pieces, $2,790 in the bag, zero stars | +$1,050, +$1,740, bag $2,790, no stars |
 | 0:42:42–0:43:20 | Showroom, stars back, 3 then 4, shootout at the front door | 3★ 0:43:00, 4★ 0:43:15 |
 | 0:43:36 | WASTED out the back by the car | WASTED |

@@ -9,8 +9,8 @@ FONT = "/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-ExtraBoldItalic.t
 E, V, P = MID, DAY, DAY   # Euroform (night garage), Vice Auto, Pay 'n' Spray
 HUD = "crop=480:270:1440:0,scale=1920:1080:flags=lanczos,unsharp=5:5:0.8"
 CARD = "crop=960:540:700:280,scale=1920:1080:flags=lanczos,unsharp=5:5:0.6"
-def G(t):  # night stretch of the stream (respawn -> morning) gets the night grade
-    return NIGHT if 1455 < t < 2650 else DAY
+def G(t):  # graded per shot in clip() from its measured brightness (tools/autograde.py)
+    return "AUTO"
 def S(t, ln, z=None): return (t, ln, G(t), z)
 PARAS = [
     (None, [S(1447.5, 2), S(1792.5, 2), S(2614.5, 2), S(3198.5, 2), S(3672.5, 3), S(1650, 30)]),
@@ -28,10 +28,10 @@ PARAS = [
     (None, [S(1779, 4), S(1787, 30)]),
     (None, [S(1752, 3), S(1666, 4, HUD), S(1650, 30)]),
     ("Heist 3: The greedy exit", [S(2290, 3), S(2310, 4), S(2346, 3), S(2352, 3), S(2394, 30)]),
-    (None, [S(2412, 3), S(2424, 5), S(2460, 30)]),
+    (None, [S(2416, 2.5), S(2427, 3), S(2443.5, 3), S(2447, 3.5), S(2451.5, 3), S(2455.5, 30)]),
     (None, [S(2472, 3), S(2550, 3), S(2562, 4), S(2580, 3), S(2586, 30)]),
     (None, [S(2606, 4), S(2610, 30)]),
-    (None, [S(2424, 4), S(2460, 30)]),
+    (None, [S(2447, 3.5), S(2451.5, 3), S(2456, 30)]),
     ("Heist 4: Out the front", [S(3020, 3), S(3040, 4), S(3068, 4), S(3104, 3), S(3108, 30)]),
     (None, [S(3124, 3), S(3128, 4), S(3146, 4), S(3156, 30)]),
     (None, [S(3172, 3), S(3176, 4), S(3194, 4, HUD), S(3190, 3), S(3195, 30)]),
@@ -61,6 +61,10 @@ def split_points(vo, paras_text):
     return cuts + [total]
 
 def clip(vod, work, name, start, length, grade, vf_extra=""):
+    if grade == "AUTO":
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+        from autograde import grade_for
+        grade = grade_for(vod, start + min(length / 2, 1.5))
     if vf_extra == CARD:   # the map is only open briefly: hold the card as a still for the whole shot
         png = os.path.join(work, name + "_still.png"); out = os.path.join(work, name + ".mp4")
         run("ffmpeg", "-y", "-loglevel", "error", "-ss", f"{start:.2f}", "-i", vod, "-frames:v", "1", png)

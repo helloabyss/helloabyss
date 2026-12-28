@@ -195,6 +195,11 @@ minutes, say so before scripting and suggest what to record.
 - **Smaller captions** (owner, Dec 2026): caption text 54px, "huge" hooks 78px, kicker 24px, sub-line 30px (cut again after "Captions are too big")
   (set in `tools/clip_template_full.html`). Don't go back up to the old 92/150px.
 - **Nothing too dark** (owner, Dec 2026). Grade gameplay up (`clipkit.DEFAULT_GRADE`, gamma ~1.55 for
+  **But never a blanket lift** (owner, Dec 2026: "the videos are not clear, they all have a tint"). The old fixed grade
+  (gamma 1.55 on every shot) washed out bright shots into a milky haze. Grade **per shot from its measured brightness** with
+  `tools/autograde.py` (`grade_for(video, t)`): dark night shots get lifted, well-lit and daylight shots are left alone.
+  Long-form builds pass `"AUTO"` per shot; Shorts get it baked into each source range when the source is cut. The stream
+  footage itself is clean, so if a render looks hazy, the grade is the cause.
   night footage) and keep the blurred fill bright.
 - Keep text out of TikTok's UI: padding 200px top / 150px right / 330px bottom.
 - Hook in the first second, a comment prompt at the end, and an end that loops back into the start.

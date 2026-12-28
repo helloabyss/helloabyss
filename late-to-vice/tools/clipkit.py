@@ -19,7 +19,7 @@ Layouts:
 import html, json, os, subprocess, sys
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_GRADE = "eq=gamma=1.55:brightness=0.04:contrast=1.1:saturation=1.22"  # night footage needs real lift
+DEFAULT_GRADE = "eq=gamma=1.07:saturation=1.04"  # mild; grade dark shots per shot with tools/autograde.py, never a blanket night lift
 
 
 def frame_h(spec):

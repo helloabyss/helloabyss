@@ -16,14 +16,20 @@
    1
   ],
   [
-   2418,
+   2424,
    2430,
-   1.6,
+   1.5,
    1
   ],
   [
-   2457,
-   2462,
+   2443.5,
+   2453.5,
+   1.5,
+   1
+  ],
+  [
+   2455.5,
+   2460.5,
    1,
    1
   ],
@@ -71,37 +77,43 @@
   },
   {
    "a": 8.3,
-   "b": 15.8,
+   "b": 12.3,
    "pos": "top",
-   "text": "Safe code from the office"
+   "text": "No code\u2026"
   },
   {
-   "a": 15.8,
-   "b": 20.8,
+   "a": 12.3,
+   "b": 19,
+   "pos": "top",
+   "text": "\u2026so: <span class=\"r\">sticky bomb</span>"
+  },
+  {
+   "a": 19,
+   "b": 24,
    "pos": "top",
    "text": "+$2,790. <span class=\"r\">Zero stars.</span>"
   },
   {
-   "a": 20.8,
-   "b": 27.5,
+   "a": 24,
+   "b": 30.6,
    "pos": "top",
    "text": "\u2026then the showroom"
   },
   {
-   "a": 27.5,
-   "b": 35.5,
+   "a": 30.6,
+   "b": 38.6,
    "pos": "top",
    "text": "Four stars."
   },
   {
-   "a": 35.5,
-   "b": 41,
+   "a": 38.6,
+   "b": 44,
    "pos": "top",
    "text": "Out the back\u2026"
   }
  ],
  "end": {
-  "a": 41.3,
+  "a": 44.4,
   "h": "Would YOU<br><span>have left?</span>",
   "k": "Late to Vice"
  },
