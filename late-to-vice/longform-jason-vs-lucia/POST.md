@@ -35,7 +35,7 @@ Late to Vice: late to the game, early to the chaos.
 ```
 gta 6 money making chapter 3, gta 6 money making, gta 6 money making tips, gta 6 money making early game, gta 6 jason and lucia, gta 6 sell cars to randy, gta 6 sell cars, gta 6 shared weapons, gta 6 jewelry store robbery, gta 6 randy's wishlist, gta 6 tips, gta 6, gta vi, late to vice
 ```
-**Thumbnail:** Test & Compare → `thumbnail.jpg` (Lucia in Randy's Grotti garage), `thumbnail-b.jpg` (Lucia between the green and yellow cars), `thumbnail-c.jpg` (Lucia walking into Randy's showroom)
+**Thumbnail:** Test & Compare → `thumbnail.jpg` (Lucia at sunset with the red Schafter, photo mode), `thumbnail-b.jpg` (Lucia between the green and yellow cars), `thumbnail-c.jpg` (Lucia walking into Randy's showroom)
 **End screen / cards:** link the rare-car video at 2:49 (the narration says "I made a whole video on it")
 **Pinned comment:**
 ```
