@@ -8,3 +8,4 @@ late-to-vice/**/*-sub-*.png
 # long-form renders are too big for git (send with SendUserFile)
 late-to-vice/longform-*/*.mp4
 __pycache__/
+late-to-vice/voice-test/my-clone-*
