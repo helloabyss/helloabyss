@@ -52,8 +52,8 @@ html,body { width:1080px; height:1920px; overflow:hidden; background:transparent
 <div class="ev top" data-a="7.9" data-b="10.7"><div class="cap">…then an SUV</div></div>
 <div class="ev top" data-a="10.7" data-b="15.7"><div class="cap">Then I missed the turn.</div></div>
 <div class="ev low" data-a="15.7" data-b="17.2" data-fx="slam"><div class="cap huge">Engine destroyed.</div></div>
-<div class="ev top" data-a="17.2" data-b="24.4"><div class="kick">Jason</div><div class="cap">Good news: the cop doesn't have it. <span class="r">Bad news: neither do we.</span></div></div>
-<div class="ev top" data-a="24.4" data-b="30.3"><div class="kick">Randy</div><div class="cap">“I guess you better <span class="r">source us another!</span>”</div></div>
+<div class="ev top" data-a="17.2" data-b="24.4"><div class="cap">Jason texts Randy…</div></div>
+<div class="ev top" data-a="24.4" data-b="30.3"><div class="cap">Randy's reply:</div></div>
 <img id="logo" src="file:///root/.thumbkit/gta6-logo.png" alt="">
 <div id="end"><img src="../assets/sticker-e.png" alt=""><div class="h">Send this to the friend<br><span>who'd do this.</span></div>
 <div id="helpful">Helped? Tap these 👇</div>
@@ -62,7 +62,7 @@ html,body { width:1080px; height:1920px; overflow:hidden; background:transparent
 <div class="k">Late to Vice</div></div>
 <div id="tap"></div>
 <script>
-const DURATION = 33.950, END_AT = 30.300;
+const DURATION = 33.960, END_AT = 30.300;
 window.DURATION = DURATION;
 const ease = x => 1 - Math.pow(1 - Math.min(Math.max(x,0),1), 3);
 const evs = [...document.querySelectorAll('[data-a]')];
