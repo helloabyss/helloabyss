@@ -7,55 +7,64 @@
    3289.0,
    3291.4,
    1,
-   1
+   1,
+   "unsharp=5:5:0.7:5:5:0.0"
   ],
   [
    2984.0,
    2986.0,
    1,
-   1
+   1,
+   "unsharp=5:5:0.7:5:5:0.0"
   ],
   [
    3083.8,
    3085.8,
    1,
-   1
+   1,
+   "unsharp=5:5:0.7:5:5:0.0"
   ],
   [
    3093.5,
    3095.5,
    1,
-   1
+   1,
+   "unsharp=5:5:0.7:5:5:0.0"
   ],
   [
    3248.7,
    3251.5,
    1,
-   1
+   1,
+   "unsharp=5:5:0.7:5:5:0.0"
   ],
   [
    3287.5,
    3292.5,
    1,
-   1
+   1,
+   "unsharp=5:5:0.7:5:5:0.0"
   ],
   [
    3295.5,
    3297.0,
    1,
-   1
+   1,
+   "unsharp=5:5:0.7:5:5:0.0"
   ],
   [
-   3480.8,
-   3488.0,
+   3478.3,
+   3485.5,
    1,
-   1
+   1,
+   "split[a][b];[a]boxblur=18:2,eq=brightness=-0.18:saturation=0.8[bg];[b]crop=430:350:1470:720,scale=817:665:flags=lanczos,unsharp=5:5:1.0[t];[bg][t]overlay=(W-w)/2:250"
   ],
   [
    3523.8,
    3528.0,
    1,
-   1
+   1,
+   "split[a][b];[a]boxblur=18:2,eq=brightness=-0.18:saturation=0.8[bg];[b]crop=430:350:1470:720,scale=817:665:flags=lanczos,unsharp=5:5:1.0[t];[bg][t]overlay=(W-w)/2:250"
   ]
  ],
  "caps": [
@@ -111,15 +120,13 @@
    "a": 17.2,
    "b": 24.4,
    "pos": "top",
-   "kick": "Jason",
-   "text": "Good news: the cop doesn't have it. <span class=\"r\">Bad news: neither do we.</span>"
+   "text": "Jason texts Randy\u2026"
   },
   {
    "a": 24.4,
    "b": 30.3,
    "pos": "top",
-   "kick": "Randy",
-   "text": "\u201cI guess you better <span class=\"r\">source us another!</span>\u201d"
+   "text": "Randy's reply:"
   }
  ],
  "end": {
@@ -130,7 +137,7 @@
  "segments": [
   [
    0,
-   33.95,
+   29.283,
    1,
    1
   ]
