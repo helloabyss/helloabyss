@@ -199,6 +199,17 @@ to be **sent to a friend**, not just watched.
    "would you risk it?").
 5. **Loop:** the last frame cuts back into the first, so it replays and the replay counts.
 
+**Scan every VOD for shareable moments (owner, 29 Dec 2026).** Before pitching from a stream,
+log every moment someone would *send to a friend*, not just the useful ones, in the VOD's
+SLATE file under a "Shareable moments" table (timestamp, what happens, which share trigger,
+Short idea). Look for:
+- **Funny:** fails, crashes, bad timing, ragdolls, NPC reactions, Jason/Lucia/Randy lines and
+  texts, deadpan game messages ("Engine destroyed"), anything you laughed at.
+- **Unbelievable:** near-misses, lucky escapes, physics chaos, "how did that work?".
+- **Interesting:** hidden details, things guides get wrong, surprising prices or payouts.
+- **Relatable:** "we've all done this" mistakes, overconfidence before a disaster.
+Rank them; the top 3 become Shorts before any guide Short from the same VOD.
+
 **Length and pace:** Shorts 15–30s by default (35s max). A new beat, cut or caption change at least
 every 2–3s. If a beat doesn't make you laugh, gasp or learn something, cut it.
 
