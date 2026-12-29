@@ -174,6 +174,16 @@ movie-poster still, and the whole shelf should read as one premium set:
   people or vehicles in a clean shot, and a cut-out that loses any part of the subject is rejected.
 
 
+
+## No colour grading, clean graphics (owner, 29 Dec 2026)
+
+"No color grading. Want graphics to look clean." Footage goes out **as the game renders it**:
+no autograde, no brightening, no saturation, no haze or tint (spec `"nograde": true`, clipkit
+`"grade": "null"`). Light sharpening to undo the vertical-crop softness is allowed. Graphics are
+**clean**: flat captions, the end card and buttons, the logo drop; no glows, light leaks, sun
+rays, lens flares or gradients on new work. Covers: real frames, cropped and zoomed, no posterfx
+colour effects (a brightness lift only if the frame is genuinely too dark to read).
+
 ## Grab them in the first 15 seconds, then make it shareable (owner, 29 Dec 2026: "thousands of views and nine shares is bad. Fix this")
 
 Views without shares means people watch and scroll on. Every Short and long-form is now built

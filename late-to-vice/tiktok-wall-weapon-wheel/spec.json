@@ -1,0 +1,115 @@
+{
+ "slug": "wall-weapon-wheel",
+ "focus_x": 960,
+ "layout": "full",
+ "nograde": true,
+ "source_ranges": [
+  [
+   1124.5,
+   1128.5,
+   1,
+   1,
+   "unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   1028.5,
+   1032.5,
+   1,
+   1,
+   "unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   1038.5,
+   1042.5,
+   1,
+   1,
+   "unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   1044.0,
+   1051.0,
+   1.3,
+   1,
+   "unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   1094.8,
+   1098.4,
+   1,
+   1,
+   "unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   1103.0,
+   1107.8,
+   1,
+   1,
+   "unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   1138.0,
+   1142.0,
+   1,
+   1,
+   "unsharp=5:5:0.7:5:5:0.0"
+  ]
+ ],
+ "caps": [
+  {
+   "a": 0,
+   "b": 4.0,
+   "pos": "low",
+   "size": "huge",
+   "kick": "GTA 6 \u00b7 Randy's Wish List",
+   "text": "Parked on <span class=\"r\">a wall.</span>",
+   "fx": "slam"
+  },
+  {
+   "a": 4.0,
+   "b": 8.0,
+   "pos": "top",
+   "kick": "2 minutes earlier",
+   "text": "A clean getaway."
+  },
+  {
+   "a": 8.0,
+   "b": 12.0,
+   "pos": "top",
+   "text": "Crime reported. <span class=\"r\">10 seconds.</span>"
+  },
+  {
+   "a": 12.0,
+   "b": 17.4,
+   "pos": "top",
+   "text": "One beautiful minute\u2026"
+  },
+  {
+   "a": 18.4,
+   "b": 21.0,
+   "pos": "low",
+   "size": "huge",
+   "text": "The wall.",
+   "fx": "slam"
+  },
+  {
+   "a": 21.0,
+   "b": 25.8,
+   "pos": "top",
+   "text": "Weapon wheel. <span class=\"r\">8 seconds.</span>"
+  }
+ ],
+ "end": {
+  "a": 29.9,
+  "h": "Send this to the friend<br><span>who'd open the wheel.</span>",
+  "k": "Late to Vice"
+ },
+ "segments": [
+  [
+   0,
+   29.917,
+   1,
+   1
+  ]
+ ],
+ "grade": "null"
+}
