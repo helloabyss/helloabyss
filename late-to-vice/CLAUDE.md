@@ -305,6 +305,29 @@ Voice each beat as its own HeyGen call with the owner's clone, then join and fin
 - Liam (ElevenLabs) remains available but is no longer the default once the owner approves
   the clone's sound.
 
+
+## Narrator persona: the stoic commentator (owner, 29 Dec 2026)
+
+"I want to sound like a stoic commentator that occasionally gets excited and loves dark humor."
+
+**Writing:**
+- Default register is **calm, dry, unbothered**: short declarative sentences, reporting chaos like
+  a nature documentary or a coroner's report. Understatement over hype ("The car is now a boat.").
+- **Dark humor**, aimed at the game's chaos and the narrator's own bad decisions: wrecked cars,
+  doomed plans, NPC misfortune, the inevitability of WASTED. Never at real people, real tragedies,
+  real groups, or anything that mocks real violence victims. Punch at the situation, not people.
+- **Excitement is rare and earned**: one or two bursts per Short, on the genuinely big moment
+  (the steal, the near-escape, the payout). The contrast is the joke and the hook.
+- Keep the share line in the same voice ("Send this to the friend who'd make the same decision.").
+
+**Delivery (replaces the earlier excited-hook map):**
+- **Default lines:** `[deadpan, dry humor]` or `[calm]`, normal speed (0.95–1.0). No speed-ups.
+- **Dark punchlines:** `[deadpan, dry humor]` or `[sarcastic]`, with a beat of silence before them.
+- **Bursts:** `[excited]` or `[barely containing excitement]` on one short line, then straight back
+  to calm on the next.
+- **CTA:** `[calm]` or `[deadpan, dry humor]`, never warm or salesy.
+- Clarity first: normal speed, light EQ only (no de-esser), don't trim word edges.
+
 ## Shorts are narrated (owner, Dec 2026: "I thought the short would have been narrated")
 
 Every Short gets Liam narration by default (ElevenLabs `TX3LPaxmHKxFdv7VOQHJ`, eleven_v4, one take), unless the
