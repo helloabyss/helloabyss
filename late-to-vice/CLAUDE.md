@@ -250,6 +250,15 @@ say something they would not say on the channel.
   gitignored); scratchpad only.
 - HeyGen clone: "Late to Vice narrator", voice_id `4b1a58b6342f49999b40b664035668f3`
   (about 1 HeyGen credit per generation so far).
+**Delivery map (owner, 29 Dec: "exciting parts excited, then back to regular, like Liam starts").**
+Voice each beat as its own HeyGen call with the owner's clone, then join and finish:
+- **Hook** (first line + the "stay to the end" promise): `[excited]`, speed 1.08.
+- **Explaining / story beats:** no tag, `expressivenessBoost` 0.8, normal speed.
+- **Punchlines and payoffs:** `[trying not to laugh]` or `[excited]`, speed 1.05.
+- **CTA:** `[warm]` "If this helped, hit like, and subscribe for more."
+- Join: trim each piece's edge silence, cap inner pauses at 0.3s, 0.4s between beats, then the
+  "sharp" chain (highpass 80, -2.5dB at 300Hz, +2.5dB at 3.5kHz, +2dB shelf at 9kHz, de-ess,
+  3:1 compression, loudnorm -16 LUFS). Reference sample: `voice-test/my-clone-4-excited-then-regular.mp3`.
 - Liam (ElevenLabs) remains available but is no longer the default once the owner approves
   the clone's sound.
 
