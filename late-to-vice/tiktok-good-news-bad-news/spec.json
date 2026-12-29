@@ -1,0 +1,139 @@
+{
+ "slug": "good-news-bad-news",
+ "focus_x": 960,
+ "layout": "full",
+ "source_ranges": [
+  [
+   3289.0,
+   3291.4,
+   1,
+   1
+  ],
+  [
+   2984.0,
+   2986.0,
+   1,
+   1
+  ],
+  [
+   3083.8,
+   3085.8,
+   1,
+   1
+  ],
+  [
+   3093.5,
+   3095.5,
+   1,
+   1
+  ],
+  [
+   3248.7,
+   3251.5,
+   1,
+   1
+  ],
+  [
+   3287.5,
+   3292.5,
+   1,
+   1
+  ],
+  [
+   3295.5,
+   3297.0,
+   1,
+   1
+  ],
+  [
+   3480.8,
+   3488.0,
+   1,
+   1
+  ],
+  [
+   3523.8,
+   3528.0,
+   1,
+   1
+  ]
+ ],
+ "caps": [
+  {
+   "a": 0,
+   "b": 2.4,
+   "pos": "low",
+   "size": "huge",
+   "kick": "GTA 6 \u00b7 Randy's Wish List",
+   "text": "I stole it from <span class=\"r\">the cops.</span>",
+   "fx": "slam"
+  },
+  {
+   "a": 2.4,
+   "b": 4.4,
+   "pos": "top",
+   "kick": "Crosstown police garage",
+   "text": "How long did it last?"
+  },
+  {
+   "a": 4.4,
+   "b": 6.4,
+   "pos": "top",
+   "text": "Out the gate\u2026"
+  },
+  {
+   "a": 6.4,
+   "b": 7.9,
+   "pos": "top",
+   "text": "Crime reported. <span class=\"r\">6 seconds.</span>"
+  },
+  {
+   "a": 7.9,
+   "b": 10.7,
+   "pos": "top",
+   "text": "\u2026then an SUV"
+  },
+  {
+   "a": 10.7,
+   "b": 15.7,
+   "pos": "top",
+   "text": "Then I missed the turn."
+  },
+  {
+   "a": 15.7,
+   "b": 17.2,
+   "pos": "low",
+   "size": "huge",
+   "text": "Engine destroyed.",
+   "fx": "slam"
+  },
+  {
+   "a": 17.2,
+   "b": 24.4,
+   "pos": "top",
+   "kick": "Jason",
+   "text": "Good news: the cop doesn't have it. <span class=\"r\">Bad news: neither do we.</span>"
+  },
+  {
+   "a": 24.4,
+   "b": 30.3,
+   "pos": "top",
+   "kick": "Randy",
+   "text": "\u201cI guess you better <span class=\"r\">source us another!</span>\u201d"
+  }
+ ],
+ "end": {
+  "a": 30.3,
+  "h": "Send this to the friend<br><span>who'd do this.</span>",
+  "k": "Late to Vice"
+ },
+ "segments": [
+  [
+   0,
+   33.95,
+   1,
+   1
+  ]
+ ],
+ "grade": "null"
+}
