@@ -1,6 +1,6 @@
 # Posting package: For once, no wall (Randy's Vigero)
 
-**Files:** `late-to-vice-no-wall.mp4` · `late-to-vice-no-wall-cover-frame.mp4` · `thumbnail.jpg` (A) · `thumbnail-b.jpg` · `thumbnail-c.jpg`
+**Files:** `late-to-vice-no-wall.mp4` · `late-to-vice-no-wall-cover-frame.mp4` · `thumbnail.jpg` (1080×1920, picked) · `thumbnail-16x9.jpg` (1280×720, for YouTube Studio) · `thumbnail-b.jpg` · `thumbnail-c.jpg`
 **Length:** 29s · cold open on the carjack in slow-mo, zooms on every shot, callbacks to attempt 1 and 2 · 1080×1920 · owner's voice (one natural take) over game audio ducked to 28%, no colour grade
 **Share trigger:** "Send this to the friend who still thinks I can't drive" (relatable + series loop with "Parked on a wall" and "Good news, bad news")
 **Search phrases:** gta 6 vigero zx convertible · gta 6 randy's wishlist · gta 6 clean getaway
