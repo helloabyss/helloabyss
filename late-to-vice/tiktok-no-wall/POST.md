@@ -49,6 +49,7 @@ After a canal and a wall, this is the first car that actually made it 😭 What 
 | 0:15 | "No police / No canal / No wall" cut back to last time | Infernus attempt 1: cop at the wall (VOD 18:45), the wall hit (18:16); attempt 2: the canal (54:50) |
 | 0:15 | No police (this time) | No wanted stars top-right in sampled HUD frames 19:40–23:45 (7 frames; stars sit top-right, as in the canal shot) — **check** while watching |
 | 0:18 | "Randy even said it was in great condition" | VOD 24:04 subtitle: "Perfect. This is great condition." |
+| Cover | Randy: "Perfect. This is great condition." over the carjack | Randy's line is real (subtitle, VOD 24:04), set in a message card; cover B uses his real "Bucked You $10,100" notification (VOD 24:08) |
 | — | Who drove | Lucia (gets out of the driver's door at Randy's, VOD 23:50) — the voice says "I", no name |
 
 ## Before you post
