@@ -1,0 +1,204 @@
+{
+ "slug": "no-wall",
+ "focus_x": 960,
+ "layout": "full",
+ "nograde": true,
+ "source_ranges": [
+  [
+   1448.0,
+   1451.2,
+   1,
+   1,
+   "unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   1428.2,
+   1430.5,
+   1,
+   1,
+   "unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   1164.0,
+   1165.5,
+   1,
+   1,
+   "unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   1165.2,
+   1166.0,
+   1,
+   1,
+   "unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   1169.8,
+   1172.1,
+   1,
+   1,
+   "unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   1172.1,
+   1173.9,
+   1,
+   1,
+   "unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   1173.9,
+   1176.1,
+   1,
+   1,
+   "unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   1250.0,
+   1252.6,
+   2,
+   1,
+   "unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   1300.0,
+   1300.9,
+   1,
+   1,
+   "unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   1395.0,
+   1395.9,
+   1,
+   1,
+   "unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   1319.6,
+   1320.6,
+   1,
+   1,
+   "unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   1443.8,
+   1446.0,
+   1,
+   1,
+   "unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   1430.0,
+   1432.0,
+   1,
+   1,
+   "unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   1436.0,
+   1442.8,
+   1,
+   1,
+   "unsharp=5:5:0.7:5:5:0.0"
+  ]
+ ],
+ "caps": [
+  {
+   "a": 0,
+   "b": 3.2,
+   "pos": "low",
+   "size": "huge",
+   "kick": "GTA 6 \u00b7 Randy's Wish List",
+   "text": "Randy paid <span class=\"r\">$10,100.</span>",
+   "fx": "slam"
+  },
+  {
+   "a": 3.2,
+   "b": 5.5,
+   "pos": "top",
+   "text": "Nothing on fire."
+  },
+  {
+   "a": 5.5,
+   "b": 7.0,
+   "pos": "top",
+   "kick": "Earlier that night",
+   "text": "Here's how."
+  },
+  {
+   "a": 7.0,
+   "b": 10.1,
+   "pos": "top",
+   "text": "A Vigero. <span class=\"r\">Cruising.</span>"
+  },
+  {
+   "a": 10.1,
+   "b": 11.9,
+   "pos": "top",
+   "text": "Randy wanted it."
+  },
+  {
+   "a": 11.9,
+   "b": 14.1,
+   "pos": "top",
+   "text": "The owner <span class=\"r\">didn't get a vote.</span>"
+  },
+  {
+   "a": 14.1,
+   "b": 15.4,
+   "pos": "top",
+   "text": "Across town."
+  },
+  {
+   "a": 15.4,
+   "b": 16.3,
+   "pos": "low",
+   "size": "huge",
+   "text": "No police.",
+   "fx": "slam"
+  },
+  {
+   "a": 16.3,
+   "b": 17.2,
+   "pos": "low",
+   "size": "huge",
+   "text": "No canal.",
+   "fx": "slam"
+  },
+  {
+   "a": 17.2,
+   "b": 18.2,
+   "pos": "low",
+   "size": "huge",
+   "text": "No <span class=\"r\">wall.</span>",
+   "fx": "slam"
+  },
+  {
+   "a": 18.2,
+   "b": 20.4,
+   "pos": "top",
+   "text": "\u201cGreat condition.\u201d"
+  },
+  {
+   "a": 20.4,
+   "b": 22.4,
+   "pos": "top",
+   "text": "Who is <span class=\"r\">this driver?</span>"
+  }
+ ],
+ "end": {
+  "a": 24.1,
+  "h": "Send this to the friend<br><span>who thinks I can't drive.</span>",
+  "k": "Late to Vice"
+ },
+ "segments": [
+  [
+   0,
+   29.4,
+   1,
+   1
+  ]
+ ],
+ "grade": "null"
+}

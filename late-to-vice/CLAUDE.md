@@ -338,6 +338,26 @@ Voice each beat as its own HeyGen call with the owner's clone, then join and fin
 - **CTA:** `[calm]` or `[deadpan, dry humor]`, never warm or salesy.
 - Clarity first: normal speed, light EQ only (no de-esser), don't trim word edges.
 
+
+## Narration: one natural take, checked word by word (owner, 29 Dec 2026: "seems unnatural" … "perfect the narration or I will scrap it")
+
+The owner picked **the natural one-take** voice for Shorts and long-form. This replaces the
+line-by-line delivery map and the per-line tags in the persona section.
+
+- **One HeyGen call per Short** (per section in long-form), owner's clone
+  `4b1a58b6342f49999b40b664035668f3`, `expressivenessBoost` 0.8, normal speed, **no style tags**.
+  Never voice line by line and stitch: every line restarts at the same pitch and it sounds robotic.
+- **Write it the way the owner talks to a friend:** full sentences with commas, not caption
+  fragments. Keep the stoic, dry, dark-humour persona in the words, not in tags.
+- **Keep the take whole:** no trimming of word edges, no pause squeezing, no speed change.
+  Light EQ only (highpass 80, -1.5dB @280Hz, +1.5dB @3kHz, loudnorm -16). Cut the pictures to
+  the voice, never the voice to the pictures.
+- **Every narration line is a claim:** frame-check it before voicing (who drove, parked or moving,
+  stars or no stars, distances). Fix the script, then voice it.
+- **Word-by-word check before cutting:** run `tools/voqa.py` (faster-whisper small.en) on the take; every
+  word must transcribe as written, with no meaning-flipping mishearings ("can't" vs "can"). Re-voice
+  anything that fails. Ask for approval of the voice in the chat reply.
+
 ## Shorts are narrated (owner, Dec 2026: "I thought the short would have been narrated")
 
 Every Short gets Liam narration by default (ElevenLabs `TX3LPaxmHKxFdv7VOQHJ`, eleven_v4, one take), unless the
