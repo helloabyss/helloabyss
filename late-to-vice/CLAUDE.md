@@ -173,6 +173,38 @@ movie-poster still, and the whole shelf should read as one premium set:
 - Build with `python3 tools/thumbkit.py <folder>` (`"style": "hero"`, `"size": "long"` for 1280×720); cut-outs only of
   people or vehicles in a clean shot, and a cut-out that loses any part of the subject is rejected.
 
+
+## Grab them in the first 15 seconds, then make it shareable (owner, 29 Dec 2026: "thousands of views and nine shares is bad. Fix this")
+
+Views without shares means people watch and scroll on. Every Short and long-form is now built
+to be **sent to a friend**, not just watched.
+
+**The first 15 seconds (all videos):**
+- **0–1s:** the most dramatic or funniest frame, already moving. No logo-first, no setup, no
+  "hey guys". The logo drop plays *over* the action, never before it.
+- **1–3s:** one spoken hook line with stakes or a question ("I stole a car from the cops. It
+  lasted ninety seconds."). Caption it big.
+- **By 15s:** the first payoff lands (a crash, a number, a reveal) *and* a bigger one is promised
+  ("…and Randy's reply is the best part").
+- Long-form: the first 15s is a cold open of the best moment, then the title beat.
+
+**Share triggers (every Short has at least one, named in POST.md):**
+1. **"Send this to the friend who…"**: relatable fails ("…drives like this", "…always says
+   'trust me, I've got a plan'"). Spoken in the CTA and in the caption.
+2. **Funny first, useful second.** The fail, the deadpan text from Randy, Jason's reaction.
+   A tip people *save*; a laugh people *send*.
+3. **"Nobody tells you this":** a secret only our footage shows, phrased so sharing it makes
+   the sharer look smart.
+4. **Debate:** a this-or-that people argue about in comments and tag friends into (Jason vs Lucia,
+   "would you risk it?").
+5. **Loop:** the last frame cuts back into the first, so it replays and the replay counts.
+
+**Length and pace:** Shorts 15–30s by default (35s max). A new beat, cut or caption change at least
+every 2–3s. If a beat doesn't make you laugh, gasp or learn something, cut it.
+
+**CTA for Shorts:** swap "subscribe for more" for the share line when the Short is funny:
+"Send this to the friend who'd do the same thing. And subscribe, I do this every week."
+
 ## How to cut a Short (owner, Dec 2026: "the hook, the allure")
 
 The bike-fail Short is the model. Tip Shorts that opened on a dealer or a menu were too slow.
