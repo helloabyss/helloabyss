@@ -1,7 +1,7 @@
 # Good news, bad news: Randy's Infernus (Short)
 
 **Status:** ready for your watch-through. Not approved until you reply "watched".
-**Length:** ~34s, narrated in the owner's own cloned voice (HeyGen "Late to Vice narrator"), excited hook, regular story, deadpan punchlines, share CTA. 6 HeyGen credits.
+**Length:** 35s, narrated in the owner's own cloned voice (HeyGen "Late to Vice narrator"), excited hook, regular story, deadpan punchlines, share CTA; normal speed for clear words. 11 HeyGen credits (two takes). Jason's text and Randy's reply are shown big on screen, straight from the game.
 **Source:** Twitch VOD 2971935088 (29 Dec), attempt 2 at Randy's Pegassi Infernus.
 **Share trigger:** funny fail + "Send this to the friend who'd do this" (spoken and in the caption). Debate hook in the pinned comment.
 **Cover:** `thumbnail.jpg` (canal splash, white Pricedown "GOOD NEWS / BAD NEWS"), or post `late-to-vice-good-news-bad-news-cover-frame.mp4` and pick frame 1.
