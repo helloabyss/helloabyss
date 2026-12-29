@@ -237,6 +237,22 @@ right before voicing, voice it once, and fix mistakes by re-voicing only the par
   loop at each section break ("but that's not the worst part…") and re-hook every ~60 s in long-form.
 
 
+
+## The owner's voice clone (owner consent, 29 Dec 2026)
+
+The owner gave permission to clone **their own voice** for one purpose only: narration for
+**Late to Vice videos** (Shorts, long-form, trailers and their CTAs). Not for anything else:
+no other channels, ads, calls, messages, demos or third parties, and never to make the owner
+say something they would not say on the channel.
+
+- Source: the owner's own recording (29 Dec, the "Late to Vice script" read). Keep the raw
+  recording and every clone sample **out of the public repo** (`voice-test/my-clone-*` is
+  gitignored); scratchpad only.
+- HeyGen clone: "Late to Vice narrator", voice_id `4b1a58b6342f49999b40b664035668f3`
+  (about 1 HeyGen credit per generation so far).
+- Liam (ElevenLabs) remains available but is no longer the default once the owner approves
+  the clone's sound.
+
 ## Shorts are narrated (owner, Dec 2026: "I thought the short would have been narrated")
 
 Every Short gets Liam narration by default (ElevenLabs `TX3LPaxmHKxFdv7VOQHJ`, eleven_v4, one take), unless the
