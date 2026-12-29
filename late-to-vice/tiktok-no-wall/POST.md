@@ -1,7 +1,7 @@
 # Posting package: For once, no wall (Randy's Vigero)
 
-**Files:** `late-to-vice-no-wall.mp4` · `late-to-vice-no-wall-cover-frame.mp4` · `thumbnail.jpg`
-**Length:** 29s · 1080×1920 · owner's voice (one natural take) over game audio ducked to 28%, no colour grade
+**Files:** `late-to-vice-no-wall.mp4` · `late-to-vice-no-wall-cover-frame.mp4` · `thumbnail.jpg` (A) · `thumbnail-b.jpg` · `thumbnail-c.jpg`
+**Length:** 29s · cold open on the carjack in slow-mo, zooms on every shot, callbacks to attempt 1 and 2 · 1080×1920 · owner's voice (one natural take) over game audio ducked to 28%, no colour grade
 **Share trigger:** "Send this to the friend who still thinks I can't drive" (relatable + series loop with "Parked on a wall" and "Good news, bad news")
 **Search phrases:** gta 6 vigero zx convertible · gta 6 randy's wishlist · gta 6 clean getaway
 
@@ -46,7 +46,8 @@ After a canal and a wall, this is the first car that actually made it 😭 What 
 | 0:10 | Randy wanted it | VOD 20:30 map card: "Randy · Interested in Declasse Vigero ZX Convertible" |
 | 0:12 | The owner didn't get a vote | VOD 19:33–19:37: Lucia pulls the driver out, driver on the ground |
 | 0:14 | Drove it across town | 1.20 mi to Randy on the compass (VOD 20:40) |
-| 0:15 | No police | No wanted stars in sampled HUD frames 19:40–23:45 (7 frames) — **check** while watching |
+| 0:15 | "No police / No canal / No wall" cut back to last time | Infernus attempt 1: cop at the wall (VOD 18:45), the wall hit (18:16); attempt 2: the canal (54:50) |
+| 0:15 | No police (this time) | No wanted stars top-right in sampled HUD frames 19:40–23:45 (7 frames; stars sit top-right, as in the canal shot) — **check** while watching |
 | 0:18 | "Randy even said it was in great condition" | VOD 24:04 subtitle: "Perfect. This is great condition." |
 | — | Who drove | Lucia (gets out of the driver's door at Randy's, VOD 23:50) — the voice says "I", no name |
 

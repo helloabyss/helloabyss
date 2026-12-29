@@ -226,6 +226,26 @@ every 2–3s. If a beat doesn't make you laugh, gasp or learn something, cut it.
 **CTA for Shorts:** swap "subscribe for more" for the share line when the Short is funny:
 "Send this to the friend who'd do the same thing. And subscribe, I do this every week."
 
+
+## Be different: no lazy cuts, no lazy covers (owner, 29 Dec 2026: "It's lazy. Zoom in, get angles … it blends with every other video out there")
+
+**Shorts edit:**
+- **Every shot moves.** A push-in, pull-out or punch-in on every gameplay shot (`scale=…:eval=frame` + fixed
+  `crop`, never `zoompan` at 4K: far too slow). Centre the zoom on the subject so it survives the 4:5 crop.
+- **Slow-mo the money moment** (0.5x): the carjack, the crash, the blast. Use it twice: as the 1-second cold
+  open, then again in the story.
+- **Zoom into game text** so it reads on a phone (Randy's "Bucked You $10,100", stars, prompts).
+- **Callbacks to our own fails:** a series video cuts back to the canal, the wall, the cop from earlier
+  attempts ("No canal." over last time's canal). Our footage history is the thing nobody else has.
+- **No filler shots:** a random road shot under a line is a failure. Every line gets the shot that proves it.
+
+**Covers (Shorts):**
+- **Full-bleed, zoomed action frame**, upscaled (FSRCNN) and sharpened: the frame where something is
+  happening (a person mid-move, the crash, the reveal). The "wide frame in a band over its own blur" layout is
+  retired as the default: it reads as lazy.
+- **Strip every HUD element** from the crop: compass, distance markers, waypoint icons, subtitles, minimap.
+- **Offer 3 options** with different ideas (action / before-and-after split / hero shot) and let the owner pick.
+
 ## How to cut a Short (owner, Dec 2026: "the hook, the allure")
 
 The bike-fail Short is the model. Tip Shorts that opened on a dealer or a menu were too slow.
