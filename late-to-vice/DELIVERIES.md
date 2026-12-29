@@ -53,5 +53,6 @@ Status key: ✅ delivered, waiting for your "watched" · 🔄 being made · ⏳ 
 `tiktok-mud-racing`, `tiktok-jason-landing`, `tiktok-money-glitch`, `tiktok-glitch-patched`, `tiktok-getaway`,
 `tiktok-hidden-tips`, `tiktok-side-quests`, `tiktok-trackers`, `tiktok-tips-explainer`, `tiktok-ch1-explainer`,
 `tiktok-ch3-money`. All delivered.
+| Parked on a wall: Randy's Infernus attempt 1 (36s, Short, stoic voice) | `tiktok-wall-weapon-wheel/` | ✅ sent 29 Dec | awaiting "watched" |
 | Good news, bad news: Randy's Infernus (35s, Short, owner's voice) | `tiktok-good-news-bad-news/` | ✅ sent 29 Dec | ✅ approved, posting (owner: "Using it") |
 | Rare car: where to find it + the tracker (33s, Short) | `tiktok-rare-car-find/` | ✅ sent 28 Dec, map pin, logo drop-in, like/subscribe buttons | awaiting "watched" |

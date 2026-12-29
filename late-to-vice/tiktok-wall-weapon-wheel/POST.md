@@ -1,7 +1,7 @@
 # Parked on a wall: Randy's Infernus, attempt 1 (Short)
 
 **Status:** ready for your watch-through. Not approved until you reply "watched".
-**Length:** ~35s, the owner's cloned voice in the stoic-commentator persona (calm and dry, one burst of excitement, deadpan dark punchlines). No colour grading; light sharpening only. 8 HeyGen credits.
+**Length:** 36s, the owner's cloned voice in the stoic-commentator persona (calm and dry, one burst of excitement, deadpan dark punchlines). No colour grading; light sharpening only. 8 HeyGen credits.
 **Source:** Twitch VOD 2971935088 (29 Dec), first attempt at Randy's Pegassi Infernus (night).
 **Share trigger:** relatable fail ("Send this to the friend who'd open the weapon wheel"); series hook "attempt two is worse" points to the Good news, bad news Short.
 **Cover:** `thumbnail.jpg` (the Infernus wedged on the wall with a cop walking up, white Pricedown "PARKED ON A WALL"), or post the `-cover-frame` MP4 and pick frame 1.
