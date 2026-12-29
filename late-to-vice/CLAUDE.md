@@ -239,6 +239,14 @@ every 2–3s. If a beat doesn't make you laugh, gasp or learn something, cut it.
   attempts ("No canal." over last time's canal). Our footage history is the thing nobody else has.
 - **No filler shots:** a random road shot under a line is a failure. Every line gets the shot that proves it.
 
+
+**Cover style that works: "the message over the moment"** (owner picked it, 29 Dec 2026, after rejecting
+three title covers). A real line from the game (Randy, Jason, Lucia, a game notification), set in a
+notification-style card with the speaker's in-game avatar, over the full-bleed zoomed frame it contradicts
+(Randy: "Perfect. This is great condition." over the carjack). Irony at shelf size, no poster title.
+Build with `node tools/msgcover.js plate.png avatar.png "Randy" "Perfect.<br>This is great condition." out.jpg`.
+The line must really be said in the video; note in Claims when a subtitle line is set as a card.
+
 **Covers (Shorts):**
 - **Full-bleed, zoomed action frame**, upscaled (FSRCNN) and sharpened: the frame where something is
   happening (a person mid-move, the crash, the reveal). The "wide frame in a band over its own blur" layout is
