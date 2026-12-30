@@ -131,6 +131,12 @@ build the title from what people actually type into YouTube search.
 - Record the phrases used under the title in `POST.md` ("Search phrases:") so they can be checked later
   against YouTube Studio's search traffic.
 
+
+**"How to" + a killer thumbnail is the formula (owner, 30 Dec 2026).** Every tutorial long-form and how-to Short
+title starts with the searched phrase in "GTA 6 How to …" form (e.g. "GTA 6 How to Break Into the Police Station
+Undetected"), checked against `tools/yt_suggest.py`. The title answers the search; the thumbnail sells the click.
+Never ship one without the other: no how-to title on a weak cover, no killer cover on a title nobody searches.
+
 ## Thumbnails are the door (standing rule from the owner, Dec 2026)
 
 **The look: "hero poster", for Shorts and long-form alike** (owner, Dec 2026, pointing at the Shorts shelf of
