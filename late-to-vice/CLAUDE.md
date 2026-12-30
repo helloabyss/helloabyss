@@ -100,6 +100,18 @@ called it out. Two halves: Claude checks the claims, the owner watches the video
 The `## Before you post` section of every POST.md starts with this box, in bold, above the others:
 `- [ ] **I watched the whole video with sound and every row in Claims to check is right**`
 
+
+## Socials in every description (owner, 30 Dec 2026)
+
+Every YouTube description (Shorts and long-form) and every TikTok caption ends with the owner's handles:
+```
+🎮 Live on Twitch: https://www.twitch.tv/vicetroybillion
+📱 TikTok: https://www.tiktok.com/@latetovice
+```
+Always full `https://` links: YouTube only makes those clickable. TikTok captions don't make links clickable,
+so on TikTok write "Twitch: vicetroybillion" (the viewer is already on TikTok). Put it in POST.md and in the chat
+paste-ins, every time.
+
 ## Titles are written for search (standing rule from the owner, Dec 2026)
 
 Before writing any YouTube title, run `python3 tools/yt_suggest.py "gta 6 <topic>"` (add `-x` for more) and

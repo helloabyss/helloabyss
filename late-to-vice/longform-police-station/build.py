@@ -59,43 +59,49 @@ def label(text, top=False):
 # ("V", para, title, shots) narrated   |   ("G", caption, shots) game sound only
 T = [
  ("G", None, [S(1094.8, 2.6, "punch"), S(1138.6, 3.2, "push"), S(690.0, 2.5, "punch"), S(3288.6, 5.0, "punch", 0.5)]),          # cold open
- ("V", 0, None, [S(3083.8, 3), S(3093.5, 3, "hud"), S(366, 4), S(676, 3), S(1095.5, 3, "punch"), S(3289.0, 30)]),
+ ("V", 0, None, [S(3083.8, 3), S(3093.5, 3, "hud"), S(2826, 4), S(686, 3), S(1124, 30)]),
  ("V", 1, "Randy's Wish List", [S(56, 9, "card"), S(170, 4), S(200, 4), S(240, 30)]),
  ("V", 2, "The front door", [S(288, 4), S(296, 4), S(304, 30)]),
  ("V", 3, "The way in", [S(364, 5), S(376, 5), S(388, 4), S(416, 3), S(446, 4), S(470, 4), S(550, 4), S(580, 30, "card")]),
  ("V", 4, "Attempt one", [S(602, 7, "card"), S(622, 30)]),
  ("V", 5, None, [S(636, 4), S(648, 4), S(660, 4), S(672, 30)]),
- ("G", "Attempt one: busted", [S(680, 17.0)]),
+ ("G", "Attempt one: busted", [S(680, 14.0)]),
  ("V", 6, "Attempt two: night", [S(822, 3), S(860, 3), S(900, 30)]),
- ("V", 7, None, [S(1000, 3), S(1028.5, 3), S(1038.5, 3, "hud"), S(1046, 4), S(1060, 3), S(1094.8, 2.5, "punch"), S(1103, 30)]),
+ ("V", 7, None, [S(1000, 3), S(1028.5, 3), S(1038.5, 3, "punch"), S(1046, 4), S(1060, 3), S(1094.8, 2.5, "punch"), S(1103, 30)]),
  ("G", "Attempt two: wasted", [S(1121, 21.0)]),
  ("V", 8, "The consolation prize", [S(1173.9, 2.6, "push", 0.5), S(1165.2, 3), S(1250, 3), S(1443.8, 30)]),
  ("G", None, [S(1448.3, 2.0, "pop"), S(1426.2, 2.5), S(1430.0, 3.5)]),
  ("V", 9, "Dress for the job", [S(1950, 3), S(1900, 3), S(2000, 3), S(2100, 3), S(2250, 3), S(2400, 30)]),
  ("V", 10, "Attempt three: sunset", [S(2801, 3), S(2822, 4), S(2855, 3, "punch"), S(2880, 4), S(2900, 3), S(2934, 3), S(2955, 4), S(2969, 30)]),
  ("G", "Level 8", [S(2960, 15.0)]),
- ("V", 11, None, [S(3083.8, 3), S(3093.5, 3, "hud"), S(3100, 3), S(3248.7, 3), S(3287.5, 5), S(3478.3, 7, "text"), S(3523.8, 30, "text")]),
- ("G", "Attempt three: the canal", [S(3286.0, 14.0), S(3478.3, 7.2, "text"), S(3523.8, 4.2, "text")]),
- ("V", 12, "The pattern", [S(370, 2), S(690, 2), S(1140, 2), S(3290, 2), S(3093.5, 30, "hud")]),
- ("V", 13, "Why they always know", [S(3083.8, 4), S(3093.5, 4, "hud"), S(1038.5, 4, "hud"), S(3105, 4), S(3150, 30)]),
- ("V", 14, "What the guides skip", [S(366, 5), S(674, 5), S(296, 4), S(3084, 30)]),
- ("V", 15, "The route", [S(56, 4, "card"), S(292, 3), S(366, 4), S(2880, 4), S(2955, 3), S(2969, 30)]),
+ ("V", (11, "a"), None, [S(3083.8, 3), S(3093.5, 3, "hud"), S(3104, 30)]),
+ ("G", "The chase", [S(3176, 30.0)]),
+ ("V", (11, "b"), None, [S(3248.7, 3), S(3287.5, 4, "punch"), S(3478.3, 7.2, "text"), S(3523.8, 30, "text")]),
+ ("V", 12, "The pattern", [S(384, 1.7), S(860, 1.7), S(2958, 1.7), S(640, 1.7), S(1000, 1.7), S(3080, 30)]),
+ ("V", 13, "Why they always know", [S(3110, 4), S(3122, 4), S(3134, 4), S(3146, 4), S(3158, 30)]),
+ ("V", 14, "What the guides skip", [S(380, 5), S(684, 5), S(302, 4), S(3088, 30)]),
+ ("V", 15, "The route", [S(300, 3), S(2830, 4), S(2905, 4), S(2940, 3), S(2972, 30)]),
  ("G", "The route in 30 seconds", [S(290, 6, "push", 2), S(364, 6, "push", 2), S(2840, 6, "push", 2), S(2878, 6, "push", 2), S(2955, 6, "push", 2)]),
- ("V", 16, "Four mistakes", [S(676, 3.5), S(1038.5, 3.5, "hud"), S(1095, 3.5, "punch"), S(3289, 30)]),
- ("V", 17, "Is it worth it?", [S(1095.5, 3.6), S(1448.3, 4, "pop"), S(3290, 2.5), S(3523.8, 4, "text"), S(1426.2, 3.5), S(1430.0, 30)]),
+ ("V", 16, "Four mistakes", [S(668, 3.5), S(1052, 3.5), S(1097, 3.5, "punch"), S(3285, 30)]),
+ ("V", 17, "Is it worth it?", [S(1099, 3.6), S(3236, 3), S(1436, 4), S(1438, 30)]),
 ]
 ROUTE_CAPS = ["1. Skip the front booth", "2. Yellow lift, side of the building", "3. Stairs, then the elevator",
               "4. Level 7, 8 or 9", "5. Clone the key, plan the exit"]
 
 def main(vod, vo, work, out):
     os.makedirs(work, exist_ok=True)
-    starts = json.load(open(os.path.join(HERE, "para_starts.json"))) + [dur(vo)]
+    ps = json.load(open(os.path.join(HERE, "para_starts.json"))); starts = ps["paras"] + [dur(vo)]
+    def span(p):
+        if isinstance(p, tuple):
+            k, h = p
+            return (starts[k], ps["split11"]) if h == "a" else (ps["split11"], starts[k + 1])
+        return starts[p], starts[p + 1]
     pieces = []
     for i, item in enumerate(T):
         piece = os.path.join(work, f"t{i:02d}.mp4")
         if item[0] == "V":
             _, p, title, shots = item
-            need = starts[p + 1] - starts[p]; gv = 0.16
+            a0, b0 = span(p); need = b0 - a0; gv = 0.16
         else:
             _, title, shots = item
             need = sum(s[1] for s in shots); gv = 0.9
@@ -124,7 +130,7 @@ def main(vod, vo, work, out):
     for p, item, need in pieces:
         real = dur(p)
         if item[0] == "V":
-            a, b = starts[item[1]], starts[item[1] + 1]
+            a, b = span(item[1])
             segs.append(f"[1:a]atrim={a:.3f}:{b:.3f},asetpts=N/SR/TB,apad=whole_dur={real:.3f}[s{len(segs)}]")
         else:
             segs.append(f"anullsrc=r=48000:cl=mono,atrim=0:{real:.3f}[s{len(segs)}]")

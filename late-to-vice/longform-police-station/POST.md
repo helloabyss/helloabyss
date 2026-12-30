@@ -1,7 +1,7 @@
 # Posting package: GTA 6 Police Station Infernus (long-form)
 
 **Files:** `late-to-vice-police-station-1080p.mp4` (upload this; too big for git) · `thumbnail.jpg` (A) · `thumbnail-b.jpg` (B) · `thumbnail-c.jpg` (C)
-**Length:** 8:02 · 1920×1080 · owner-clone narration (4 one-take sections) + game sound on the big moments · mid-roll ads unlock at 8:00
+**Length:** 8:02 (tightened 30 Dec) · 1920×1080 · owner-clone narration (4 one-take sections) + game sound on the big moments · mid-roll ads unlock at 8:00
 **Search phrases:** gta 6 police station infernus · gta 6 infernus police garage · gta 6 pegassi infernus crosstown police station · pegassi infernus gta 6 police station code · gta 6 undetected
 
 ## YouTube
@@ -20,13 +20,13 @@ Chapters:
 1:15 The way in
 1:48 Attempt one
 2:17 Attempt one: busted
-2:34 Attempt two: night
-3:03 Attempt two: wasted
-3:24 The consolation prize
-3:47 Dress for the job
-4:05 Attempt three: sunset
-4:32 Level 8
-5:10 Attempt three: the canal
+2:31 Attempt two: night
+2:59 Attempt two: wasted
+3:20 The consolation prize
+3:43 Dress for the job
+4:01 Attempt three: sunset
+4:28 Level 8
+4:52 The chase
 5:36 The pattern
 5:47 Why they always know
 6:14 What the guides skip
@@ -37,6 +37,8 @@ Chapters:
 
 The code (5270), the level (7) and the tracker are from the guides; test them in your game.
 Late to Vice: late to the game, early to the chaos.
+🎮 Live on Twitch: https://www.twitch.tv/vicetroybillion
+📱 TikTok: https://www.tiktok.com/@latetovice
 #GTA6 #GTAVI #GTA6Tips
 ```
 **Tags:**
