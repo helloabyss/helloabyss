@@ -313,6 +313,16 @@ real voice actor's licensed voice) and no switching to the free Kokoro voices. T
 right before voicing, voice it once, and fix mistakes by re-voicing only the paragraph that changed.
 
 
+
+## Two versions of every Short: TikTok and YouTube (owner, 30 Dec 2026: "TikTokers don't subscribe lol")
+
+Every Short ships twice:
+- **YouTube version** (`<name>.mp4`): LIKE + SUBSCRIBE buttons, narrator says "subscribe".
+- **TikTok version** (`<name>-tiktok.mp4`): LIKE + FOLLOW buttons, narrator says "follow" (e.g. "Follow for part two").
+  Render with `CLIP_PLATFORM=tiktok python3 tools/clipkit.py ...`; put a TikTok end card in `end.h_tiktok` if the
+  wording differs. Re-voice only the CTA line in the owner's clone and splice it in at the same spot; the rest of the take stays.
+- Each version gets its own `-cover-frame` MP4. POST.md says which file goes where.
+
 ## GTA VI logo, end-of-video buttons and retention (owner, Dec 2026)
 
 - **Logo intro on every video: it drops down** (owner, Dec 2026: "animate it dropping down in intros"): the GTA VI logo

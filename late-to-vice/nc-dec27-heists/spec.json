@@ -1,0 +1,40 @@
+{
+ "vod": "/tmp/claude-0/s/280785235028/scratchpad/tw6/vod.mp4",
+ "sections": [
+  [
+   "Gearing up: the gun shop",
+   480,
+   560
+  ],
+  [
+   "Heist outfits",
+   940,
+   1070
+  ],
+  [
+   "Heist 1: the back rooms",
+   1195,
+   1475
+  ],
+  [
+   "Heist 2: front door, front car",
+   1645,
+   1800
+  ],
+  [
+   "Heist 3: the greedy exit",
+   2285,
+   2620
+  ],
+  [
+   "Heist 4: out the front",
+   3015,
+   3205
+  ],
+  [
+   "Heist 5: seen in the lobby",
+   3535,
+   3680
+  ]
+ ]
+}

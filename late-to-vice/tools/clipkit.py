@@ -98,6 +98,11 @@ def build_full_overlay(folder, spec):
     for g in spec.get("badges", []):
         items.append(f'<div class="badge {g.get("cls", "")}" data-a="{g["a"]}" data-b="{g["b"]}">{g["text"]}</div>')
     end = spec.get("end", {"h": "Rate it<br><span>1 to 10</span>", "k": "Late to Vice"})
+    # Two versions of every Short (owner, 30 Dec 2026: "TikTokers don't subscribe"):
+    # CLIP_PLATFORM=tiktok swaps the SUBSCRIBE button for FOLLOW and uses end["h_tiktok"] if given.
+    if os.environ.get("CLIP_PLATFORM", spec.get("platform", "youtube")) == "tiktok":
+        tpl = tpl.replace("<span>SUBSCRIBE</span>", "<span>FOLLOW</span>").replace("'SUBSCRIBE', 'SUBSCRIBED'", "'FOLLOW', 'FOLLOWING'")
+        end = dict(end, h=end.get("h_tiktok", end["h"]).replace("Subscribe", "Follow").replace("subscribe", "follow").replace("SUBSCRIBE", "FOLLOW"))
     out = (tpl.replace("__ITEMS__", "\n".join(items)).replace("__END_H__", end["h"]).replace("__END_K__", end.get("k", ""))
               .replace("__END_AT__", f'{end.get("a", max(dur - 1.7, 0)):.3f}').replace("__DURATION__", f"{dur:.3f}"))
     path = os.path.join(folder, "overlay.html")
