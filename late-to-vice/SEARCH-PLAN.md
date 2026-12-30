@@ -4,16 +4,9 @@ Source: YouTube autocomplete today (`tools/yt_suggest.py`), 13 seed phrases, ~19
 ordered by search volume, so phrases near the top of each list are the big ones. Filtered to what we can make in
 **Chapter 3** without spoiling later chapters (skipped: endings, "save Nicole/Raul", Randy final mission).
 
-## Tier 1: we already have footage, make it now
-| Search phrase | Video | Have |
-|---|---|---|
-| gta 6 randy's wishlist pegassi infernus / gta 6 randy pegassi infernus | ✅ police station long + no-commentary (post them) | done |
-| gta 6 where to find grotti itali rsx | Rare car long + Short ✅ | done |
-| gta 6 register car with advanced tracker / with tracker | Short: "Why you can't register the RSX" (tow-truck beep, Pay 'n' Spray refusal) | 26 Dec footage |
-| gta 6 where to find ocelot jugular | Short: "Jugular: where it is and why I got busted at the gate" | 29 Dec footage |
-| gta 6 randy coquette d10 | Short: Coquette D10 delivered +$8,005 (re-title the existing Short for search) | done, re-title |
-| gta 6 best clothing store / gta 6 clothes shop | No-commentary shopping ✅; Short: "$4,295 on clothes: what's worth it" | 29 Dec footage |
-| gta 6 how to lower criminal profile | Long: masks, clothes, car icon test (we have the appearance test) | partly; need 1 test |
+## Tier 1: retired
+Owner, 30 Dec: "No more shorts from these. I need new footage." The 24–29 Dec streams are finished: no more
+Shorts or long videos are cut from them. Everything below needs new footage.
 
 ## Tier 2: record next stream (big searches, Chapter 3-safe)
 | Search phrase | What to record | Video |
