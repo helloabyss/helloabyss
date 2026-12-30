@@ -15,7 +15,7 @@ Status key: ✅ delivered, waiting for your "watched" · 🔄 being made · ⏳ 
 | 5 heists, 5 wasted: why they failed (8:17) | Heist VOD (27 Dec) | ✅ | `longform-heist-fails/` |
 | GTA 6 rare car: the $14,790 RSX with a tracker (8:15) | **5h (26 Dec)** | ✅ | `longform-rare-car/` |
 | Jason vs Lucia: who earns more? (7:39) | all 5 streams, incl. **5h** | ✅ | `longform-jason-vs-lucia/` |
-| Police station job: Infernus, breaking in undetected (8:02) | Infernus VOD (29 Dec) | ✅ watched 30 Dec, cover A (wide lift) picked; ready to post | `longform-police-station/` |
+| Police station job: Infernus, breaking in undetected (8:02) | Infernus VOD (29 Dec) | ✅ watched 30 Dec (tightened cut approved 🍻), cover A (wide lift); ready to post | `longform-police-station/` |
 | Police explainer: cops remember your car (2:45) | 4h (24 Dec) | ✅ | `longform-police-remember/` |
 | No-commentary supercut (54 min) | 4h (24 Dec) | ✅ (sent in 9 parts) | `longform-ch3-crime-night/` |
 
