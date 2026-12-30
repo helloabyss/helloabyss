@@ -240,8 +240,10 @@ every 2–3s. If a beat doesn't make you laugh, gasp or learn something, cut it.
 - **No filler shots:** a random road shot under a line is a failure. Every line gets the shot that proves it.
 
 
-**Cover style that works: "the message over the moment"** (owner picked it, 29 Dec 2026, after rejecting
-three title covers). A real line from the game (Randy, Jason, Lucia, a game notification), set in a
+**Cover style that works for SHORTS: "the message over the moment"** (owner picked it, 29 Dec 2026, after rejecting
+three title covers). **Shorts only:** long-form covers keep the GTA-font (Pricedown) title, white with a hard
+**black** drop shadow and a dark outline, sky-blue Oswald subtitle, over a clean zoomed action frame
+(owner, 30 Dec: "This is a long", "What happened to our theme of the GTA font as title", "Black shadow on the font"). A real line from the game (Randy, Jason, Lucia, a game notification), set in a
 notification-style card with the speaker's in-game avatar, over the full-bleed zoomed frame it contradicts
 (Randy: "Perfect. This is great condition." over the carjack). Irony at shelf size, no poster title.
 Build with `node tools/msgcover.js plate.png avatar.png "Randy" "Perfect.<br>This is great condition." out.jpg`.

@@ -1,13 +1,13 @@
 # Posting package: GTA 6 Police Station Infernus (long-form)
 
-**Files:** `late-to-vice-police-station.mp4` (Drive / local only, too big for git) · `thumbnail.jpg` (A) · `thumbnail-b.jpg` (B) · `thumbnail-c.jpg` (C)
+**Files:** `late-to-vice-police-station-1080p.mp4` (upload this; too big for git) · `thumbnail.jpg` (A) · `thumbnail-b.jpg` (B) · `thumbnail-c.jpg` (C)
 **Length:** 8:02 · 1920×1080 · owner-clone narration (4 one-take sections) + game sound on the big moments · mid-roll ads unlock at 8:00
 **Search phrases:** gta 6 police station infernus · gta 6 infernus police garage · gta 6 pegassi infernus crosstown police station · pegassi infernus gta 6 police station code · gta 6 undetected
 
 ## YouTube
 **Title:**
 ```
-GTA 6 Police Station Infernus: How to Break In Undetected (Getting Out Is the Problem)
+GTA 6 Police Station Infernus: Breaking In Undetected (Getting Out Is the Problem)
 ```
 **Description:**
 ```
@@ -43,7 +43,7 @@ Late to Vice: late to the game, early to the chaos.
 ```
 gta 6 police station infernus, gta 6 infernus police garage, gta 6 pegassi infernus crosstown police station location, gta 6 pegassi infernus police station, pegassi infernus gta 6 police station code, gta 6 infernus location police station, gta 6 police garage code, gta 6 police parking, gta 6 randy's wish list, gta 6 undetected, gta 6 infernus, gta 6, gta vi, late to vice
 ```
-**Thumbnail:** Test & Compare → `thumbnail.jpg` (A: Randy "I guess you better source us another!" over the canal) · `thumbnail-b.jpg` (B: Wish List "Kept in police parking." over the Infernus in the garage) · `thumbnail-c.jpg` (C: Jason "good news…" over the canal)
+**Thumbnail:** Test & Compare → `thumbnail.jpg` (A: Jason and Lucia on the scissor lift, "BREAKING INTO THE POLICE STATION") · `thumbnail-b.jpg` (B: closer on the lift) · `thumbnail-c.jpg` (C: same shot, "No alarms · 3 attempts")
 **Pinned comment:**
 ```
 Three break-ins, zero alarms, three police welcomes on the way out. Has anyone actually delivered the Infernus to Randy? Drop your exit route 👇
@@ -67,7 +67,7 @@ Three break-ins, zero alarms, three police welcomes on the way out. Has anyone a
 | 51:24–51:34 | Out past the booth, crime reported within seconds | HUD frame |
 | 54:09–54:50 | SUV, canal | frames |
 | 58:02 / 58:45 | Jason's text; Randy "I guess you better source us another!" | phone frames |
-| covers | All three lines are real in-game texts/wish-list text, set as message cards | B uses the wish-list text with Randy's avatar |
+| covers | Jason and Lucia on the yellow scissor lift at the side of the station | 6:31–6:33 |
 | — | Code 5270, Level 7, Advanced Tracker | **check**: guides only (said so in the video) |
 
 ## Before you post
