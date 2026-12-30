@@ -43,7 +43,7 @@ Late to Vice: late to the game, early to the chaos.
 ```
 gta 6 police station infernus, gta 6 infernus police garage, gta 6 pegassi infernus crosstown police station location, gta 6 pegassi infernus police station, pegassi infernus gta 6 police station code, gta 6 infernus location police station, gta 6 police garage code, gta 6 police parking, gta 6 randy's wish list, gta 6 undetected, gta 6 infernus, gta 6, gta vi, late to vice
 ```
-**Thumbnail:** Test & Compare → `thumbnail.jpg` (A: Jason and Lucia on the scissor lift, "BREAKING INTO THE POLICE STATION") · `thumbnail-b.jpg` (B: closer on the lift) · `thumbnail-c.jpg` (C: same shot, "No alarms · 3 attempts")
+**Thumbnail:** Test & Compare → `thumbnail.jpg` (A: Jason and Lucia on the scissor lift, "POLICE STATION JOB") · `thumbnail-b.jpg` (B: closer on the lift) · `thumbnail-c.jpg` (C: same shot, "No alarms · 3 attempts")
 **Pinned comment:**
 ```
 Three break-ins, zero alarms, three police welcomes on the way out. Has anyone actually delivered the Infernus to Randy? Drop your exit route 👇
