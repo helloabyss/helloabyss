@@ -58,3 +58,7 @@ Status key: ✅ delivered, waiting for your "watched" · 🔄 being made · ⏳ 
 | For once, no wall: Randy's Vigero, +$10,100 (29s, Short, natural one-take voice) | `tiktok-no-wall/` | ✅ re-cut 29 Dec (zooms, slow-mo, callbacks; 3 new covers) | v1 watched; cover picked ("Perfect. This is great condition."); re-cut awaiting "watched" |
 | Good news, bad news: Randy's Infernus (35s, Short, owner's voice) | `tiktok-good-news-bad-news/` | ✅ sent 29 Dec | ✅ approved, posting (owner: "Using it") |
 | Rare car: where to find it + the tracker (33s, Short) | `tiktok-rare-car-find/` | ✅ sent 28 Dec, map pin, logo drop-in, like/subscribe buttons | awaiting "watched" |
+| No commentary: Shopping spree, $4,295 (9:26) | `nc-dec29-shopping/` | ✅ sent 30 Dec | awaiting "watched" |
+| No commentary: Police garage Infernus, full mission (22:55) | `nc-dec29-infernus/` | ✅ sent 30 Dec (720p preview) | awaiting "watched" |
+| No commentary: Jewelry heists, 5 attempts (20:49) | `nc-dec27-heists/` | ✅ sent 30 Dec (720p preview) | awaiting "watched" |
+| No commentary: Free roam, 26 Dec (33:55) | `nc-dec26-free-roam/` | ✅ sent 30 Dec (720p preview) | awaiting "watched" |
