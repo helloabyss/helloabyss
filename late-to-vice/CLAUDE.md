@@ -101,6 +101,8 @@ The `## Before you post` section of every POST.md starts with this box, in bold,
 `- [ ] **I watched the whole video with sound and every row in Claims to check is right**`
 
 
+**A fix that adds something is advertised** (owner, 31 Dec: "you could have updated the thumbnail to indicate the change … and the title"): when a re-cut adds what viewers asked for (a location, a missing step), the cover gets a visible tag for it (e.g. a "+ ROOF LOCATION" inset with a real frame) and the title gets the searched phrase for it ("… Location"), not just the video.
+
 ## Socials in every description (owner, 30 Dec 2026)
 
 Every YouTube description (Shorts and long-form) and every TikTok caption ends with the owner's handles:
