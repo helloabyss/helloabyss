@@ -59,7 +59,7 @@
    2132.769,
    1.0,
    1,
-   "fps=30,pad=1920:1920:0:420:black,scale=5760:5760:flags=lanczos,zoompan=z='(1920/1080)*(1.45+(1.6-1.45)*on/69)':x='min(max(0,470*3-iw/zoom/2),iw-iw/zoom)':y='min(max(1260,(780+420)*3-ih/zoom/2),4500-ih/zoom)':d=1:s=1080x1080:fps=30,unsharp=3:3:0.3:3:3:0.0"
+   "fps=30,pad=1920:1920:0:420:black,scale=5760:5760:flags=lanczos,zoompan=z='(1920/1080)*(1.15+(1.2-1.15)*on/69)':x='min(max(0,470*3-iw/zoom/2),iw-iw/zoom)':y='min(max(1260,(780+420)*3-ih/zoom/2),4500-ih/zoom)':d=1:s=1080x1080:fps=30,unsharp=3:3:0.3:3:3:0.0"
   ],
   [
    2131.5,
@@ -178,19 +178,6 @@
    "text": "<span class=\"r\">$26,000</span>"
   },
   {
-   "a": 6.11,
-   "b": 8.0,
-   "pos": "low",
-   "kick": "Register",
-   "text": "<span class=\"r\">$8,950</span>"
-  },
-  {
-   "a": 12.37,
-   "b": 14.55,
-   "pos": "low",
-   "text": "Bye, <span class=\"r\">unique name</span>"
-  },
-  {
    "a": 14.55,
    "b": 17.72,
    "pos": "low",
@@ -210,13 +197,6 @@
    "text": "<span class=\"g\">White.</span>"
   },
   {
-   "a": 19.36,
-   "b": 22.42,
-   "pos": "low",
-   "kick": "$16K bought",
-   "text": "<span class=\"g\">+0.2 speed</span>"
-  },
-  {
    "a": 22.42,
    "b": 23.15,
    "pos": "low",
@@ -228,5 +208,14 @@
   "h": "Worth it<br><span>or nah?</span>",
   "k": "Late to Vice"
  },
- "end_len": 3.0
+ "end_len": 3.0,
+ "segments": [
+  [
+   0,
+   29.3,
+   1,
+   1
+  ]
+ ],
+ "grade": "null"
 }

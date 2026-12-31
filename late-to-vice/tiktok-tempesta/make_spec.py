@@ -45,7 +45,7 @@ caps = [
  dict(a=18.15, b=19.8, pos="low", text='It\'s <span class="r">on fire</span>'),
  dict(a=21.8, b=22.85, pos="low", kick="The car was", text='<span class="r">RIGHT THERE</span>'),
  dict(a=22.85, b=24.95, pos="low", kick="Randy", text='<span class="r">Female dog behavior</span>'),
- dict(a=26.55, b=28.91, pos="low", kick="2 minutes later", text='Police <span class="r">finish the job</span>'),
+ dict(a=26.55, b=27.7, pos="low", kick="2 minutes later", text='Police <span class="r">finish the job</span>'),
 ]
 FR = 0.031
 ranges = []

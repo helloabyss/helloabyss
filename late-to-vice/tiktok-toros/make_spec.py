@@ -15,7 +15,7 @@ S = [  # vo window
  (2125.0, 1.20, 1790, 55, 2.60, 2.70, 1, "nolift"),             # 3.67 "spent $26,000": balance $35,641 ...
  (3070.0, 1.24, 1790, 55, 2.60, 2.70, 1, "flash nolift"),        #      ... balance $9,436
  (2250.0, 1.89, 330, 840, 1.60, 1.75, 1, "nolift"),             # 6.11 "registration $8,950"
- (2130.5, 2.30, 470, 780, 1.45, 1.60, 1, "nolift"),             # 8.00 "the game warns you": REGISTER AND CHANGE NAME?
+ (2130.5, 2.30, 470, 780, 1.15, 1.20, 1, "nolift"),             # 8.00 "the game warns you": REGISTER AND CHANGE NAME?
  (2131.5, 2.07, 1660, 470, 2.20, 2.35, 1, "nolift"),            # 10.30 "lose the unique name": CHARRED TOROS
  (2280.0, 1.09, 1660, 470, 2.00, 2.00, 1, "nolift"),            # 12.37 "now it's just Lucia's Toros": jump pair on the name
  (2280.6, 1.09, 1660, 455, 2.60, 2.60, 1, "flash nolift"),
@@ -34,12 +34,9 @@ caps = [
  dict(a=0, b=2.63, pos="low", size="huge", kick="GTA 6 · stolen from a gang", text='Lucia\'s <span class="g">Toros</span>', fx="slam"),
  dict(a=2.63, b=3.67, pos="low", kick="Cost", text='<span class="g">$0</span>'),
  dict(a=3.67, b=6.11, pos="low", kick="Then I spent", text='<span class="r">$26,000</span>'),
- dict(a=6.11, b=8.0, pos="low", kick="Register", text='<span class="r">$8,950</span>'),
- dict(a=12.37, b=14.55, pos="low", text='Bye, <span class="r">unique name</span>'),
  dict(a=14.55, b=17.72, pos="low", kick="Euroform", text='Engine + <span class="g">respray</span>'),
  dict(a=17.72, b=18.49, pos="low", text='<span class="g">Green?</span>'),
  dict(a=18.49, b=19.36, pos="low", text='<span class="g">White.</span>'),
- dict(a=19.36, b=22.42, pos="low", kick="$16K bought", text='<span class="g">+0.2 speed</span>'),
  dict(a=22.42, b=23.15, pos="low", text='Worth it.'),
 ]
 FR = 0.031

@@ -48,22 +48,19 @@ html,body { width:1080px; height:1920px; overflow:hidden; background:transparent
 <div class="ev low" data-a="0" data-b="2.63" data-fx="slam"><div class="kick">GTA 6 · stolen from a gang</div><div class="cap huge">Lucia's <span class="g">Toros</span></div></div>
 <div class="ev low" data-a="2.63" data-b="3.67"><div class="kick">Cost</div><div class="cap"><span class="g">$0</span></div></div>
 <div class="ev low" data-a="3.67" data-b="6.11"><div class="kick">Then I spent</div><div class="cap"><span class="r">$26,000</span></div></div>
-<div class="ev low" data-a="6.11" data-b="8.0"><div class="kick">Register</div><div class="cap"><span class="r">$8,950</span></div></div>
-<div class="ev low" data-a="12.37" data-b="14.55"><div class="cap">Bye, <span class="r">unique name</span></div></div>
 <div class="ev low" data-a="14.55" data-b="17.72"><div class="kick">Euroform</div><div class="cap">Engine + <span class="g">respray</span></div></div>
 <div class="ev low" data-a="17.72" data-b="18.49"><div class="cap"><span class="g">Green?</span></div></div>
 <div class="ev low" data-a="18.49" data-b="19.36"><div class="cap"><span class="g">White.</span></div></div>
-<div class="ev low" data-a="19.36" data-b="22.42"><div class="kick">$16K bought</div><div class="cap"><span class="g">+0.2 speed</span></div></div>
 <div class="ev low" data-a="22.42" data-b="23.15"><div class="cap">Worth it.</div></div>
 <img id="logo" src="file:///root/.thumbkit/gta6-logo.png" alt="">
 <div id="end"><img src="../assets/sticker-e.png" alt=""><div class="h">Worth it<br><span>or nah?</span></div>
 <div id="helpful">Helped? Tap these 👇</div>
 <div id="cta"><div class="btn like" id="b1"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M2 21h4V9H2v12zm20-11a2 2 0 0 0-2-2h-6.3l1-4.6v-.3c0-.4-.2-.8-.4-1.1L13.2 1 6.6 7.6C6.2 8 6 8.5 6 9v10a2 2 0 0 0 2 2h9c.8 0 1.5-.5 1.8-1.2l3-7.1c.1-.2.2-.5.2-.7v-2z"/></svg><span>LIKE</span></div>
-<div class="btn subs" id="b2"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11c0-3.1-1.6-5.6-4.5-6.3V4a1.5 1.5 0 0 0-3 0v.7C7.6 5.4 6 7.9 6 11v5l-2 2v1h16v-1l-2-2z"/></svg><span>SUBSCRIBE</span></div></div>
+<div class="btn subs" id="b2"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11c0-3.1-1.6-5.6-4.5-6.3V4a1.5 1.5 0 0 0-3 0v.7C7.6 5.4 6 7.9 6 11v5l-2 2v1h16v-1l-2-2z"/></svg><span>FOLLOW</span></div></div>
 <div class="k">Late to Vice</div></div>
 <div id="tap"></div>
 <script>
-const DURATION = 29.317, END_AT = 26.200;
+const DURATION = 29.300, END_AT = 26.200;
 window.DURATION = DURATION;
 const ease = x => 1 - Math.pow(1 - Math.min(Math.max(x,0),1), 3);
 const evs = [...document.querySelectorAll('[data-a]')];
@@ -109,7 +106,7 @@ window.render = function(t) {
     b.style.transform = `scale(${pop * squash * beat})`;
     b.style.boxShadow = k >= 0.05 ? `0 10px 0 rgba(0,0,0,.35), 0 0 0 6px var(--night), 0 0 ${30 + 25 * (beat - 1) / 0.06}px ${b.id === 'b1' ? 'rgba(255,63,191,.85)' : 'rgba(31,214,255,.85)'}` : '';
   };
-  press(b1, 0.7, 'LIKE', 'LIKED'); press(b2, 1.4, 'SUBSCRIBE', 'SUBSCRIBED');
+  press(b1, 0.7, 'LIKE', 'LIKED'); press(b2, 1.4, 'FOLLOW', 'FOLLOWING');
   if (tl > 0.35 && tl < 1.9) {
     const r1 = b1.getBoundingClientRect(), r2 = b2.getBoundingClientRect();
     const tgt = tl < 0.95 ? r1 : r2, from = tl < 0.95 ? null : r1;

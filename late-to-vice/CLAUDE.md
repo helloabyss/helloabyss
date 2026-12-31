@@ -281,7 +281,7 @@ The line must really be said in the video; note in Claims when a subtitle line i
 ## Editing is the priority (owner, 31 Dec 2026: "the edit is shaky" … "zooming in, jump cuts, all the video editing stuff" … "add little sound effects" … "make editing top priority")
 
 Think like a DaVinci Resolve / CapCut short-form editor, not a stream clipper. Every Short and long-form uses this toolkit:
-- **Jump cuts (punch-ins):** cut the same shot into 2-3 pieces at stepped static zooms (1.0 → 1.3 → 1.55) on the big beat.
+- **Jump cuts:** cut the same moment into 2-3 pieces, each reframed (crop moved) or punched in at most 1.1x, on the big beat.
   Static punches never wobble. Use them on crashes, reveals, reactions, payouts.
 - **Original quality, never choppy or pixelated** (owner, 31 Dec: "I would rather have no video than a choppy pixelated one").
   Shorts footage is shown **pixel for pixel**: a 1080x1080 crop of the 1080p stream (`tools/shortzoom.py`, clipkit

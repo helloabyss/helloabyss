@@ -253,7 +253,7 @@
   },
   {
    "a": 26.55,
-   "b": 28.91,
+   "b": 27.7,
    "pos": "low",
    "kick": "2 minutes later",
    "text": "Police <span class=\"r\">finish the job</span>"
@@ -264,5 +264,14 @@
   "h": "Would you<br><span>go back for it?</span>",
   "k": "Late to Vice"
  },
- "end_len": 3.0
+ "end_len": 3.0,
+ "segments": [
+  [
+   0,
+   35.133,
+   1,
+   1
+  ]
+ ],
+ "grade": "null"
 }
