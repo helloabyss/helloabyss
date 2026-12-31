@@ -310,6 +310,18 @@ Before scripting a how-to, list each step as "where + what" and find a frame for
 voice with a sidechain (not a flat 28% bed) and the voice is not pushed into a limiter. Keep VO lossless (WAV/PCM) after the
 HeyGen download; EQ: highpass 90, light presence (+2 dB @ 4.2 kHz, +1.5 dB shelf @ 9 kHz), loudnorm -16.
 
+
+## Raw clips: the second Shorts format (owner, 31 Dec 2026: "Yes make the raw clips")
+
+From a 10M-view GTA 6 clipper (notes in `VIRAL-SHORTS.md`): **8–20 s, game audio only, one text hook on screen the
+whole time, a hard cut on the payoff frame.** No narration, no end card, no spoken CTA (the subscribe ask goes in the
+pinned comment), so one file serves both apps. Build: `python3 tools/rawclip.py <folder>/clip.json`; folders `raw-<name>/`.
+- **Hook:** promises something without saying what ("Randy's going to love this car" over the drive that ends in a
+  crash). It must be honest about what happens.
+- **End on the payoff.** Not one second of walking over, looking around or reacting after it.
+- **Cut the middle:** speed up (2x) or cut everything between setup and payoff.
+- Same quality rules as every Short: pixel-for-pixel footage, no slow-mo, titled cover with no HUD in the crop.
+
 ## How to cut a Short (owner, Dec 2026: "the hook, the allure")
 
 The bike-fail Short is the model. Tip Shorts that opened on a dealer or a menu were too slow.

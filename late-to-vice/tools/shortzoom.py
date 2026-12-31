@@ -18,7 +18,7 @@ def luma(vod, t):
                                    "-vf", "scale=64:36,format=gray", "-f", "rawvideo", "-"])
     return float(np.frombuffer(raw, np.uint8).mean())
 def eff_speed(sp):
-    return 1.0
+    return sp if sp > 1 else 1.0   # speed-ups are fine (drop frames); slow-mo is not
 def zoom(vod, L, cx, cy, z0, z1, fx, t_mid, sp=1.0):
     text = "text" in fx or "nolift" in fx
     if not text:

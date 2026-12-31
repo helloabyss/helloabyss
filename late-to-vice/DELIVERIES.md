@@ -65,3 +65,9 @@ Status key: ✅ delivered, waiting for your "watched" · 🔄 being made · ⏳ 
 | Soda can money glitch, step by step (Short, YT + TikTok) | `tiktok-money-glitch/` (31 Dec version) | ✅ sent 31 Dec | awaiting "watched"; owner flagged missing roof-access step + shaky zoom |
 | Pegassi Tempesta: crashed one turn from Randy's (35s, YT + TikTok, jump cuts + SFX) | `tiktok-tempesta/` | ✅ sent 31 Dec | awaiting "watched" |
 | Lucia's Toros: $26,000 for +0.2 speed (29s, YT + TikTok) | `tiktok-toros/` | ✅ sent 31 Dec | awaiting "watched" |
+| Raw clip: Randy's going to love this car (Tempesta) | `raw-tempesta/` | ✅ sent 31 Dec | awaiting "watched" |
+| Raw clip: Clean getaway with Randy's Infernus | `raw-wall/` | ✅ sent 31 Dec | awaiting "watched" |
+| Raw clip: Smooth getaway incoming (canal) | `raw-canal/` | ✅ sent 31 Dec | awaiting "watched" |
+| Raw clip: Lucia's driving | `raw-bike/` | ✅ sent 31 Dec | awaiting "watched" |
+| Raw clip: I hope Rockstar doesn't patch this | `raw-glitch/` | ✅ sent 31 Dec | awaiting "watched" |
+| Raw clip: Robbing a jewelry store, calmly | `raw-jewelry/` | ✅ sent 31 Dec | awaiting "watched" |
