@@ -274,6 +274,33 @@ The line must really be said in the video; note in Claims when a subtitle line i
 - **Strip every HUD element** from the crop: compass, distance markers, waypoint icons, subtitles, minimap.
 - **Offer 3 options** with different ideas (action / before-and-after split / hero shot) and let the owner pick.
 
+
+## Editing is the priority (owner, 31 Dec 2026: "the edit is shaky" … "zooming in, jump cuts, all the video editing stuff" … "add little sound effects" … "make editing top priority")
+
+Think like a DaVinci Resolve / CapCut short-form editor, not a stream clipper. Every Short and long-form uses this toolkit:
+- **Jump cuts (punch-ins):** cut the same shot into 2-3 pieces at stepped static zooms (1.0 → 1.3 → 1.55) on the big beat.
+  Static punches never wobble. Use them on crashes, reveals, reactions, payouts.
+- **Smooth push-ins only on a 3x-upscaled canvas** (`zoompan` after `scale=3x`; see `tiktok-tempesta/make_spec.py` `zoom()`).
+  Plain `zoompan` snaps to whole pixels and shakes: never use it without the upscale. No `scale=…:eval=frame` + `crop` (frame size
+  changes mid-stream and the crop drifts).
+- **Speed ramps:** slow-mo (0.5x) into the hit, near-freeze (0.1x) on a game message ("Engine destroyed"), normal speed after.
+- **Impact flash** (2-4 white frames) and a **short deliberate shake** (under 0.25 s) on hits. Never shake anything else.
+- **Sound design on every cut:** `tools/addsfx.py` with `assets/sfx/` (whoosh on jump cuts and scene changes, impact on hits,
+  ding when a game message or money card appears, boom on WASTED/BUSTED, riser 1 s before a crash). SFX go on *after* the VO is
+  placed so they aren't ducked; keep them under the voice (whoosh ~0.35, impact ~0.75, ding ~0.4, boom ~0.8).
+- **Loop:** the last shot returns to the first image.
+- **Quality, never pixelated:** footage zoom capped at 1.6x; HUD/text crops may go higher. Final encodes CRF 18 or better.
+- **Dark shots get lightened** (owner: "if video is dark lighten it"): measured luma under ~52 on 0-255 (daylight game frames are
+  60-90) gets a clean gamma/brightness lift. Never WASTED/BUSTED screens or menus (`"nolift"`).
+
+**Tutorials show the route, not just the action** (owner: "you missed a big step, which is where to go up on the roof").
+Every how-to step that needs a place gets its own shot of *where*: the building from outside, the ladder or door, the map pin.
+Before scripting a how-to, list each step as "where + what" and find a frame for both.
+
+**Voice must be crisp** (owner: "my voice is not crisp and clear"). Mix with `tools/placevo2.py`: the game audio ducks under the
+voice with a sidechain (not a flat 28% bed) and the voice is not pushed into a limiter. Keep VO lossless (WAV/PCM) after the
+HeyGen download; EQ: highpass 90, light presence (+2 dB @ 4.2 kHz, +1.5 dB shelf @ 9 kHz), loudnorm -16.
+
 ## How to cut a Short (owner, Dec 2026: "the hook, the allure")
 
 The bike-fail Short is the model. Tip Shorts that opened on a dealer or a menu were too slow.
