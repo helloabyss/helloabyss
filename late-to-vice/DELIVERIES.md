@@ -62,3 +62,5 @@ Status key: ✅ delivered, waiting for your "watched" · 🔄 being made · ⏳ 
 | No commentary: Police garage Infernus, full mission (22:55) | `nc-dec29-infernus/` | ✅ sent 30 Dec (720p preview) | awaiting "watched" |
 | No commentary: Jewelry heists, 5 attempts (20:49) | `nc-dec27-heists/` | ✅ sent 30 Dec (720p preview) | awaiting "watched" |
 | No commentary: Free roam, 26 Dec (33:55) | `nc-dec26-free-roam/` | ✅ sent 30 Dec (720p preview) | awaiting "watched" |
+| Soda can money glitch, step by step (Short, YT + TikTok) | `tiktok-money-glitch/` (31 Dec version) | ✅ sent 31 Dec | awaiting "watched"; owner flagged missing roof-access step + shaky zoom |
+| Pegassi Tempesta: crashed one turn from Randy's (35s, YT + TikTok, jump cuts + SFX) | `tiktok-tempesta/` | ✅ sent 31 Dec | awaiting "watched" |
