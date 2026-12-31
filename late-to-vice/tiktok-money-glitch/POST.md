@@ -56,6 +56,8 @@ Did it 3 times on stream: +$245,640 total. Past ~$200K the bag starts going back
 | Total from 3 runs $245,640 | 95,160 + 12,060 + 138,420 | ✅ maths |
 | "Past ~$200K it reverses" | Owner's own test (not reached on this VOD; the drop on camera happened at $140,640) | ⚠️ owner's claim, said as "about" |
 | Sodas = energy drinks in the HUD | HUD "ENERGY DRINK (2/2)" | ✅ frames |
+| Cover: Jason on the roof with the bag, Lucia's text, $138,420 | Roof frame 1:20:33 (bag $138,420 in HUD); Lucia "soooo are you coming back or what? 😅" 1:19:26–1:19:40, set as a card; the big $138,420 is our type, not the game HUD | ✅ frames |
+| Narration says "Lucia" correctly | Re-voiced the 0:44 line on 31 Dec after "Luchia" was spotted; whisper reads "Lucia" | ✅ voqa |
 
 ## Before you post
 - [ ] I watched the whole video with sound and every row in Claims to check is right
