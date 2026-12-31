@@ -1,0 +1,290 @@
+{
+ "slug": "money-glitch",
+ "focus_x": 960,
+ "layout": "full",
+ "nograde": true,
+ "source_ranges": [
+  [
+   4925.8,
+   4928.119,
+   1,
+   1,
+   "fps=60,pad=2880:1620:0:0:black,zoompan=z='1.5*(1.35+(1.6-1.35)*on/(2.35*60))':x='1560-iw/zoom/2':y='min(max(0,600-ih/zoom/2),1080-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   4927.0,
+   4929.019,
+   1,
+   1,
+   "fps=60,pad=2880:1620:0:0:black,zoompan=z='1.5*(2.2+(2.45-2.2)*on/(2.05*60))':x='1770-iw/zoom/2':y='min(max(0,200-ih/zoom/2),1080-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   4657.0,
+   4660.569,
+   1,
+   1,
+   "fps=60,pad=2880:1620:0:0:black,zoompan=z='1.5*(1.15+(1.3-1.15)*on/(3.6*60))':x='1000-iw/zoom/2':y='min(max(0,560-ih/zoom/2),1080-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   4738.0,
+   4739.969,
+   1,
+   1,
+   "fps=60,pad=2880:1620:0:0:black,zoompan=z='1.5*(1.1+(1.2-1.1)*on/(2.0*60))':x='960-iw/zoom/2':y='min(max(0,540-ih/zoom/2),1080-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   4742.5,
+   4744.069,
+   1,
+   1,
+   "fps=60,pad=2880:1620:0:0:black,zoompan=z='1.5*(1.0+(1.15-1.0)*on/(1.6*60))':x='800-iw/zoom/2':y='min(max(0,560-ih/zoom/2),1080-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   4755.6,
+   4758.519,
+   1,
+   1,
+   "fps=60,pad=2880:1620:0:0:black,zoompan=z='1.5*(1.15+(1.3-1.15)*on/(2.95*60))':x='960-iw/zoom/2':y='min(max(0,640-ih/zoom/2),1080-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   4766.0,
+   4771.019,
+   1,
+   1,
+   "fps=60,pad=2880:1620:0:0:black,zoompan=z='1.5*(1.05+(1.3-1.05)*on/(5.05*60))':x='850-iw/zoom/2':y='min(max(0,560-ih/zoom/2),1080-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   4779.7,
+   4780.969,
+   1,
+   1,
+   "fps=60,pad=2880:1620:0:0:black,zoompan=z='1.5*(1.6+(2.2-1.6)*on/(1.3*60))':x='1770-iw/zoom/2':y='min(max(0,200-ih/zoom/2),1080-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   4781.0,
+   4782.269,
+   1,
+   1,
+   "fps=60,pad=2880:1620:0:0:black,zoompan=z='1.5*(2.2+(2.45-2.2)*on/(1.3*60))':x='1770-iw/zoom/2':y='min(max(0,200-ih/zoom/2),1080-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   4800.0,
+   4801.219,
+   1,
+   1,
+   "fps=60,pad=2880:1620:0:0:black,zoompan=z='1.5*(2.2+(2.45-2.2)*on/(1.25*60))':x='1770-iw/zoom/2':y='min(max(0,200-ih/zoom/2),1080-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   4831.0,
+   4833.019,
+   1,
+   1,
+   "fps=60,pad=2880:1620:0:0:black,zoompan=z='1.5*(2.2+(2.55-2.2)*on/(2.05*60))':x='1770-iw/zoom/2':y='min(max(0,200-ih/zoom/2),1080-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   4902.5,
+   4903.719,
+   1,
+   1,
+   "fps=60,pad=2880:1620:0:0:black,zoompan=z='1.5*(1.0+(1.1-1.0)*on/(1.25*60))':x='960-iw/zoom/2':y='min(max(0,560-ih/zoom/2),1080-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   4921.5,
+   4925.819,
+   1,
+   1,
+   "fps=60,pad=2880:1620:0:0:black,zoompan=z='1.5*(1.0+(1.35-1.0)*on/(4.35*60))':x='1250-iw/zoom/2':y='min(max(0,560-ih/zoom/2),1080-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   1660.0,
+   1662.169,
+   1,
+   1,
+   "fps=60,pad=2880:1620:0:0:black,zoompan=z='1.5*(1.0+(1.1-1.0)*on/(2.2*60))':x='900-iw/zoom/2':y='min(max(0,560-ih/zoom/2),1080-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   1672.0,
+   1676.219,
+   1,
+   1,
+   "fps=60,pad=2880:1620:0:0:black,zoompan=z='1.5*(1.8+(2.4-1.8)*on/(4.25*60))':x='1770-iw/zoom/2':y='min(max(0,200-ih/zoom/2),1080-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   1700.0,
+   1702.519,
+   1,
+   1,
+   "fps=60,pad=2880:1620:0:0:black,zoompan=z='1.5*(2.2+(2.45-2.2)*on/(2.55*60))':x='1770-iw/zoom/2':y='min(max(0,200-ih/zoom/2),1080-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   1674.0,
+   1675.969,
+   1,
+   1,
+   "fps=60,pad=2880:1620:0:0:black,zoompan=z='1.5*(2.2+(2.45-2.2)*on/(2.0*60))':x='1770-iw/zoom/2':y='min(max(0,200-ih/zoom/2),1080-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   1705.0,
+   1706.419,
+   1,
+   1,
+   "fps=60,pad=2880:1620:0:0:black,zoompan=z='1.5*(2.2+(2.5-2.2)*on/(1.45*60))':x='1770-iw/zoom/2':y='min(max(0,200-ih/zoom/2),1080-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   4767.0,
+   4770.519,
+   1,
+   1,
+   "fps=60,pad=2880:1620:0:0:black,zoompan=z='1.5*(1.25+(1.45-1.25)*on/(3.55*60))':x='1690-iw/zoom/2':y='min(max(0,930-ih/zoom/2),1080-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   2891.0,
+   2893.369,
+   1,
+   1,
+   "fps=60,pad=2880:1620:0:0:black,zoompan=z='1.5*(1.35+(1.5-1.35)*on/(2.4*60))':x='790-iw/zoom/2':y='min(max(0,520-ih/zoom/2),1080-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   2934.5,
+   2935.469,
+   1,
+   1,
+   "fps=60,pad=2880:1620:0:0:black,zoompan=z='1.5*(2.2+(2.45-2.2)*on/(1.0*60))':x='1770-iw/zoom/2':y='min(max(0,200-ih/zoom/2),1080-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   4846.0,
+   4849.069,
+   1,
+   1,
+   "fps=60,pad=2880:1620:0:0:black,zoompan=z='1.5*(1.0+(1.15-1.0)*on/(3.1*60))':x='850-iw/zoom/2':y='min(max(0,560-ih/zoom/2),1080-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.7:5:5:0.0"
+  ],
+  [
+   4926.5,
+   4931.1,
+   1,
+   1,
+   "fps=60,pad=2880:1620:0:0:black,zoompan=z='1.5*(1.0+(1.15-1.0)*on/(4.6*60))':x='960-iw/zoom/2':y='min(max(0,540-ih/zoom/2),1080-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.7:5:5:0.0"
+  ]
+ ],
+ "caps": [
+  {
+   "a": 0,
+   "b": 2.35,
+   "pos": "low",
+   "size": "huge",
+   "kick": "GTA 6 \u00b7 still not patched",
+   "text": "Infinite <span class=\"g\">money glitch</span>",
+   "fx": "slam"
+  },
+  {
+   "a": 2.35,
+   "b": 4.4,
+   "pos": "low",
+   "text": "Done it <span class=\"g\">3 times</span>"
+  },
+  {
+   "a": 4.4,
+   "b": 8.0,
+   "pos": "top",
+   "kick": "Step 1",
+   "text": "Before Yasmani: <span class=\"g\">buy sodas</span>"
+  },
+  {
+   "a": 8.0,
+   "b": 11.6,
+   "pos": "top",
+   "kick": "Step 2",
+   "text": "Roof. <span class=\"g\">AC vent.</span>"
+  },
+  {
+   "a": 11.6,
+   "b": 14.55,
+   "pos": "top",
+   "kick": "Step 3",
+   "text": "Item wheel \u2192 <span class=\"g\">bag</span>"
+  },
+  {
+   "a": 14.55,
+   "b": 19.6,
+   "pos": "top",
+   "kick": "Step 4",
+   "text": "Drop. Pick up. <span class=\"g\">Repeat.</span>"
+  },
+  {
+   "a": 19.6,
+   "b": 25.5,
+   "pos": "low",
+   "kick": "Watch the bag",
+   "text": "<span class=\"g\">$13,680 \u2192 $138,420</span>"
+  },
+  {
+   "a": 25.5,
+   "b": 31.1,
+   "pos": "top",
+   "kick": "Yasmani paid",
+   "text": "<span class=\"g\">$138,420</span>"
+  },
+  {
+   "a": 31.1,
+   "b": 33.3,
+   "pos": "top",
+   "kick": "What the guides skip",
+   "text": "Don't get <span class=\"r\">greedy</span>"
+  },
+  {
+   "a": 33.3,
+   "b": 40.1,
+   "pos": "low",
+   "kick": "Warning",
+   "text": "Past ~$200K it <span class=\"r\">reverses</span>"
+  },
+  {
+   "a": 40.1,
+   "b": 43.55,
+   "pos": "low",
+   "kick": "My first run",
+   "text": "$140,640 \u2192 <span class=\"r\">$95,160</span>"
+  },
+  {
+   "a": 43.55,
+   "b": 47.1,
+   "pos": "top",
+   "kick": "Lucia texts?",
+   "text": "<span class=\"r\">Don't answer.</span>"
+  },
+  {
+   "a": 47.1,
+   "b": 50.5,
+   "pos": "top",
+   "kick": "I replied once",
+   "text": "Frozen at <span class=\"r\">$12,060</span>"
+  },
+  {
+   "a": 50.5,
+   "b": 53.6,
+   "pos": "top",
+   "kick": "3 runs",
+   "text": "<span class=\"g\">+$245,640</span>"
+  },
+  {
+   "a": 53.6,
+   "b": 55.4,
+   "pos": "top",
+   "text": "Save this <span class=\"g\">before the patch</span>"
+  }
+ ],
+ "end": {
+  "a": 55.8,
+  "h": "Save this<br><span>before the patch.</span>",
+  "k": "Late to Vice"
+ },
+ "segments": [
+  [
+   0,
+   58.283,
+   1,
+   1
+  ]
+ ],
+ "grade": "null"
+}

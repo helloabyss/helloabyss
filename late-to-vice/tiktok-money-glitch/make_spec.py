@@ -3,9 +3,11 @@ Each shot: (vod_a, length, cx, cy, z0, z1). cx,cy = point in the 1920x1080 frame
 import json
 U = "unsharp=5:5:0.7:5:5:0.0"
 def zoom(L, cx, cy, z0, z1):
-    z = f"({z0}+({z1}-{z0})*t/{L})"
-    return (f"pad=3840:2160:960:540:black,scale=w='trunc(3840*{z}/2)*2':h=-2:eval=frame:flags=bicubic,"
-            f"crop=1920:1080:'({cx}+960)*in_w/3840-960':'({cy}+540)*in_h/2160-540',{U}")
+    # zoompan on a 2880x1620 canvas (frame top-left, black pad right/bottom) so off-centre targets (the HUD
+    # balance) can sit in the portrait column; y is clamped to the frame. Zoom on the canvas = 1.5 x frame zoom.
+    z = f"1.5*({z0}+({z1}-{z0})*on/({L}*60))"
+    return (f"fps=60,pad=2880:1620:0:0:black,zoompan=z='{z}':x='{cx}-iw/zoom/2':"
+            f"y='min(max(0,{cy}-ih/zoom/2),1080-ih/zoom)':d=1:s=1920x1080:fps=60,{U}")
 BAL = (1770, 200, 2.2, 2.45)   # HUD balance, top right
 S = [  # vo window:
  (4925.8, 2.35, 1560, 600, 1.35, 1.6),   # 0.00 hook: Yasmani "Bucked you $138,420"
