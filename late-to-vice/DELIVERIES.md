@@ -71,3 +71,9 @@ Status key: ✅ delivered, waiting for your "watched" · 🔄 being made · ⏳ 
 | Raw clip: Lucia's driving | `raw-bike/` | ✅ sent 31 Dec | awaiting "watched" |
 | Raw clip: I hope Rockstar doesn't patch this | `raw-glitch/` | ✅ sent 31 Dec | awaiting "watched" |
 | Raw clip: Robbing a jewelry store, calmly | `raw-jewelry/` | ✅ sent 31 Dec | awaiting "watched" |
+| Raw clip: Meanwhile, on the GTA 6 police radio | `raw-npc-thong/` | ✅ sent 31 Dec | awaiting "watched" |
+| Raw clip: GTA 6 NPCs have no filter | `raw-npc-advice/` | ✅ sent 31 Dec | awaiting "watched" |
+| Raw clip: This GTA 6 NPC needs therapy | `raw-npc-dominate/` | ✅ sent 31 Dec | awaiting "watched" |
+| Raw clip: GTA 6 NPCs are unhinged | `raw-npc-daddies/` | ✅ sent 31 Dec | awaiting "watched" |
+| Raw clip: Escaping the police garage like a pro | `raw-busted/` | ✅ sent 31 Dec | awaiting "watched" |
+| Raw clip: Lucia came for their car | `raw-gang/` | ✅ sent 31 Dec | awaiting "watched" |

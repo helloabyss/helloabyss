@@ -37,11 +37,35 @@ html = f"""<html><head><link href="https://fonts.googleapis.com/css2?family=Inte
 js = f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage({{viewport:{{width:1080,height:1920}}}});
 await p.setContent({json.dumps(html)});await p.waitForTimeout(800);await p.screenshot({{path:{json.dumps(ov)},omitBackground:true}});await b.close();}})();"""
 open(f"{work}/ov.js", "w").write(js); subprocess.run(["node", f"{work}/ov.js"], check=True)
+# map VOD time -> output time through the shots
+offs = []; acc = 0.0
+for (a, L, cx, cy, z0, z1, sp0, fx) in c["shots"]:
+    sp = eff_speed(sp0); offs.append((a, a + L * sp, acc, sp)); acc += L
+def vt(t):
+    for a, b, o, sp in offs:
+        if a - 0.01 <= t <= b + 0.01: return o + (t - a) / sp
+    return None
+subs = []
+for k, (t0, t1, txt) in enumerate(c.get("subs", [])):
+    o0, o1 = vt(t0), vt(t1)
+    if o0 is None or o1 is None: print("sub outside shots:", txt); continue
+    sp_png = f"{work}/sub{k}.png"
+    sh = f"""<html><head><link href="https://fonts.googleapis.com/css2?family=Inter:wght@800&display=swap" rel="stylesheet">
+<style>body{{margin:0;width:1080px;height:1920px;background:transparent}}
+#s{{position:absolute;left:80px;right:80px;bottom:470px;text-align:center;font:800 54px/1.15 Inter;color:#fff;
+-webkit-text-stroke:10px #000;paint-order:stroke fill;text-wrap:balance}}</style></head><body><div id=s>{txt}</div></body></html>"""
+    jj = f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage({{viewport:{{width:1080,height:1920}}}});
+await p.setContent({json.dumps(sh)});await p.waitForTimeout(500);await p.screenshot({{path:{json.dumps(sp_png)},omitBackground:true}});await b.close();}})();"""
+    open(f"{work}/sub{k}.js", "w").write(jj); subprocess.run(["node", f"{work}/sub{k}.js"], check=True)
+    subs.append((sp_png, o0, o1))
 fc = ("[0:v]split[a][b];[a]scale=-2:1920,crop=1080:1920,boxblur=24:2,eq=brightness=-0.06:saturation=0.9[bg];"
-      "[bg][b]overlay=0:420[v1];[v1][1:v]overlay=0:0:shortest=1,format=yuv420p[v];"
+      "[bg][b]overlay=0:420[v1];[v1][1:v]overlay=0:0:shortest=1[v2];" +
+      "".join(f"[v{k+2}][{k+2}:v]overlay=0:0:enable='between(t,{o0:.2f},{o1:.2f})'[v{k+3}];" for k, (_, o0, o1) in enumerate(subs)) +
+      f"[v{len(subs)+2}]format=yuv420p[v];"
       "[0:a]loudnorm=I=-14:TP=-1.5:LRA=11[aout]")
 dsq = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f"{work}/sq.mov"]))
-subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", f"{work}/sq.mov", "-loop", "1", "-t", f"{dsq:.3f}", "-i", ov, "-filter_complex", fc,
+subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", f"{work}/sq.mov", "-loop", "1", "-t", f"{dsq:.3f}", "-i", ov,
+                *sum((["-loop", "1", "-t", f"{dsq:.3f}", "-i", p] for p, _, _ in subs), []), "-filter_complex", fc,
                 "-map", "[v]", "-map", "[aout]", "-t", f"{dsq:.3f}", "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-r", "30",
                 "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", out], check=True)
 d = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out]))
