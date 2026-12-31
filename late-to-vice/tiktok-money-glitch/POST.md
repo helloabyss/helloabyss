@@ -21,11 +21,11 @@ Did it 3 times on stream: +$245,640 total. Past ~$200K the bag starts going back
 ## YouTube Shorts
 Title:
 ```
-GTA 6 How to Do the Infinite Money Glitch After Patch (Yasmani Money Glitch) 💰 #shorts
+GTA 6 Soda Can Glitch: How to Do the Infinite Money Glitch After Patch 💰 #shorts
 ```
 Description:
 ```
-GTA 6 infinite money glitch after patch, step by step (Yasmani / soda can glitch). Tested 3 times on stream, 31 Dec:
+GTA 6 soda can glitch: the infinite money glitch after patch, step by step (Yasmani money glitch). Tested 3 times on stream, 31 Dec:
 1. Before handing the loot bag to Yasmani, buy some sodas.
 2. Go up to the roof of the building and find the AC vent.
 3. Open the item wheel and select the bag.
@@ -38,7 +38,7 @@ Glitches can be patched at any time. Save this.
 ```
 Tags:
 ```
-gta 6 money glitch after patch, gta 6 infinite money glitch, gta 6 infinite money glitch after patch, gta 6 yasmani money glitch, gta 6 money glitch, gta 6 money glitch solo, gta 6 money bag glitch, gta 6 infinite money bag glitch, gta 6 money glitch chapter 3, gta 6 how to make money, gta 6, gta vi, late to vice
+gta 6 soda can glitch, soda glitch gta 6, gta 6 money glitch after patch, gta 6 infinite money glitch, gta 6 infinite money glitch after patch, gta 6 yasmani money glitch, gta 6 money glitch, gta 6 money glitch solo, gta 6 money bag glitch, gta 6 infinite money bag glitch, gta 6 money glitch chapter 3, gta 6 how to make money, gta 6, gta vi, late to vice
 ```
 Pinned comment:
 ```
