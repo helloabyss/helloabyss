@@ -77,3 +77,6 @@ Status key: ✅ delivered, waiting for your "watched" · 🔄 being made · ⏳ 
 | Raw clip: GTA 6 NPCs are unhinged | `raw-npc-daddies/` | ✅ sent 31 Dec | awaiting "watched" |
 | Raw clip: Escaping the police garage like a pro | `raw-busted/` | ✅ sent 31 Dec | awaiting "watched" |
 | Raw clip: Lucia came for their car | `raw-gang/` | ✅ sent 31 Dec | awaiting "watched" |
+| Raw clip: Eavesdropping on a gang in GTA 6 | `raw-exorcist/` | ✅ sent 31 Dec | awaiting "watched" |
+| Raw clip: Jason and Lucia's most romantic moment | `raw-last-breath/` | ✅ sent 31 Dec | awaiting "watched" |
+| Raw clip: Wait, GTA 6 has Illuminati lore? | `raw-illuminati/` | ✅ sent 31 Dec | awaiting "watched" |
