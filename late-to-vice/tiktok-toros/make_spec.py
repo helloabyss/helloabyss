@@ -3,30 +3,12 @@ Each shot: (vod_a, out_len, cx, cy, z0, z1, speed, fx). cx,cy = frame point kept
 (z0 == z1: a static punch-in, used for jump cuts). fx: "flash" (white hit), "shake" (short impact shake), or both.
 Smooth zoom = zoompan on a 3x-upscaled canvas (no pixel-snapping wobble). Footage zoom capped at 1.6x (no pixelation);
 text/HUD crops may go higher. Dark shots get a clean brightness lift (measured), nothing else."""
-import json, subprocess
-import numpy as np
+import json, sys
+sys.path.insert(0, "/home/user/helloabyss/late-to-vice/tools")
+from shortzoom import zoom, eff_speed
 VOD = "/tmp/claude-0/s/280785235028/scratchpad/tw9/vod.mp4"
-U = "unsharp=5:5:0.6:5:5:0.0"
-K = 3
-def luma(t):
-    raw = subprocess.check_output(["ffmpeg", "-v", "error", "-ss", str(t), "-i", VOD, "-frames:v", "1",
-                                   "-vf", "scale=64:36,format=gray", "-f", "rawvideo", "-"])
-    return float(np.frombuffer(raw, np.uint8).mean())
-def zoom(L, cx, cy, z0, z1, fx, t_mid):
-    z = f"1.75*({z0}+({z1}-{z0})*on/({L}*60))"
-    sh = "+(18*sin(on*2.7)+10*sin(on*5.3))*lt(on,14)" if "shake" in fx else ""
-    shy = "+(12*cos(on*3.1))*lt(on,14)" if "shake" in fx else ""
-    vf = (f"fps=60,pad=3360:1620:480:0:black,scale={3360*K}:{1620*K}:flags=bicubic,"
-          f"zoompan=z='{z}':x='({cx}+480)*{K}-iw/zoom/2{sh}':"
-          f"y='min(max(0,{cy}*{K}-ih/zoom/2{shy}),{1080*K}-ih/zoom)':d=1:s=1920x1080:fps=60")
-    Y = luma(t_mid)
-    if Y < 52 and "nolift" not in fx:  # genuinely dark (daylight game frames measure 60-90): lift it cleanly
-        vf += f",eq=gamma={1.0 + (52 - Y) / 52 * 0.6 + 0.12:.2f}:brightness=0.02"
-    if "flash" in fx:
-        vf += ",eq=brightness='if(lt(t,0.06),0.45,if(lt(t,0.12),0.2,0))':eval=frame"
-    return vf + "," + U
 S = [  # vo window
- (3062.0, 0.90, 960, 560, 1.20, 1.20, 1, "flash"),        # 0.00 cold open: the finished white Toros
+ (3130.0, 0.90, 975, 560, 1.00, 1.00, 1, "flash"),        # 0.00 cold open: the finished white Toros
  (1772.0, 0.86, 960, 560, 1.05, 1.05, 1, ""),             # 0.90 "stole it from a gang": Lucia in the gunfight, jump pair
  (1773.0, 0.87, 960, 560, 1.35, 1.35, 1, "shake"),
  (1888.0, 1.04, 640, 620, 1.10, 1.25, 1, ""),             # 2.63 "cost me nothing": taking the yellow Charred Toros
@@ -44,9 +26,9 @@ S = [  # vo window
  (3060.0, 0.87, 1000, 600, 1.35, 1.35, 1, "flash"),       # 18.49 "No. White."
  (2251.0, 1.50, 1660, 520, 2.30, 2.40, 1, "nolift"),            # 19.36 "$16,000 bought me": speed 6.8 ...
  (2896.0, 1.56, 1660, 520, 2.30, 2.40, 1, "flash nolift"),       #       ... speed 7.0
- (3078.0, 0.73, 960, 600, 1.15, 1.15, 1, ""),             # 22.42 "Worth it."
- (3080.0, 2.75, 960, 620, 1.05, 1.25, 1, ""),             # 23.15 send this ...
- (3063.0, 3.30, 1000, 600, 1.10, 1.30, 1, ""),            # 25.90 CTA + end card, loops to the open
+ (3160.0, 0.73, 960, 560, 1.00, 1.00, 1, ""),             # 22.42 "Worth it."
+ (3134.0, 2.75, 950, 560, 1.00, 1.08, 1, ""),             # 23.15 send this ...
+ (3126.0, 3.30, 960, 560, 1.00, 1.08, 1, ""),            # 25.90 CTA + end card, loops to the open
 ]
 caps = [
  dict(a=0, b=2.63, pos="low", size="huge", kick="GTA 6 · stolen from a gang", text='Lucia\'s <span class="g">Toros</span>', fx="slam"),
@@ -62,11 +44,11 @@ caps = [
 ]
 FR = 0.031
 ranges = []
-for i, (a, L, cx, cy, z0, z1, sp, fx) in enumerate(S):
-    src = L * sp
-    ranges.append([a, round(a + src - (FR * sp if i < len(S) - 1 else 0), 3), sp, 1, zoom(src, cx, cy, z0, z1, fx, a + src / 2)])
+for i, (a, L, cx, cy, z0, z1, sp0, fx) in enumerate(S):
+    sp = eff_speed(sp0); src = 0.12 if sp0 < 0.3 else L
+    ranges.append([a, round(a + src - (FR * sp if i < len(S) - 1 else 0), 3), sp, 1, zoom(VOD, L, cx, cy, z0, z1, fx, a + src / 2, sp0)])
 tot = sum(x[1] for x in S)
-spec = dict(slug="toros", focus_x=960, layout="full", nograde=True, source_ranges=ranges, caps=caps,
+spec = dict(slug="toros", focus_x=960, layout="full", nograde=True, precropped=True, source_ranges=ranges, caps=caps,
             end=dict(a=round(tot - 3.0, 2), h='Worth it<br><span>or nah?</span>', k="Late to Vice"), end_len=3.0)
 json.dump(spec, open(__file__.replace("make_spec.py", "spec.json"), "w"), indent=1)
 print("total", round(tot, 2), "dark-lifted:", sum("gamma" in r[4] for r in ranges))

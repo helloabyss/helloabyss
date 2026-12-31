@@ -265,6 +265,9 @@ three title covers). **Shorts only:** long-form covers keep the GTA-font (Priced
 notification-style card with the speaker's in-game avatar, over the full-bleed zoomed frame it contradicts
 (Randy: "Perfect. This is great condition." over the carjack). Irony at shelf size, no poster title.
 Build with `node tools/msgcover.js plate.png avatar.png "Randy" "Perfect.<br>This is great condition." out.jpg`.
+**Every cover has a title** (owner, 31 Dec: "you keep leaving the title off the thumbnail"): the message card *plus* a
+Pricedown title (white, black outline and drop, sky-blue Oswald subtitle) with `node tools/covertitle.js in.jpg out.jpg
+"LINE|LINE" <top_px> "<subtitle>" <size> [1 = add logo + wordmark]`. Never over a face or the subject; never on the wordmark.
 The line must really be said in the video; note in Claims when a subtitle line is set as a card.
 
 **Covers (Shorts):**
@@ -280,16 +283,22 @@ The line must really be said in the video; note in Claims when a subtitle line i
 Think like a DaVinci Resolve / CapCut short-form editor, not a stream clipper. Every Short and long-form uses this toolkit:
 - **Jump cuts (punch-ins):** cut the same shot into 2-3 pieces at stepped static zooms (1.0 → 1.3 → 1.55) on the big beat.
   Static punches never wobble. Use them on crashes, reveals, reactions, payouts.
+- **Original quality, never choppy or pixelated** (owner, 31 Dec: "I would rather have no video than a choppy pixelated one").
+  Shorts footage is shown **pixel for pixel**: a 1080x1080 crop of the 1080p stream (`tools/shortzoom.py`, clipkit
+  `"precropped": true`), one pass from the VOD, no upscaling. Footage punch-ins max 1.1x; jump cuts reframe (move the crop)
+  instead of zooming. Only game text/HUD may be enlarged. **No slow-mo on footage** (30 fps stretched is choppy and frame
+  interpolation smears): use a crisp freeze-frame for emphasis. Before delivering, compare one output frame with the raw
+  stream frame side by side; if the output is softer, don't send it.
 - **Smooth push-ins only on a 3x-upscaled canvas** (`zoompan` after `scale=3x`; see `tiktok-tempesta/make_spec.py` `zoom()`).
   Plain `zoompan` snaps to whole pixels and shakes: never use it without the upscale. No `scale=…:eval=frame` + `crop` (frame size
   changes mid-stream and the crop drifts).
-- **Speed ramps:** slow-mo (0.5x) into the hit, near-freeze (0.1x) on a game message ("Engine destroyed"), normal speed after.
+- **Freeze-frames, not slow-mo:** freeze the hit or a game message ("Engine destroyed") for a beat, then normal speed.
 - **Impact flash** (2-4 white frames) and a **short deliberate shake** (under 0.25 s) on hits. Never shake anything else.
 - **Sound design on every cut:** `tools/addsfx.py` with `assets/sfx/` (whoosh on jump cuts and scene changes, impact on hits,
   ding when a game message or money card appears, boom on WASTED/BUSTED, riser 1 s before a crash). SFX go on *after* the VO is
   placed so they aren't ducked; keep them under the voice (whoosh ~0.35, impact ~0.75, ding ~0.4, boom ~0.8).
 - **Loop:** the last shot returns to the first image.
-- **Quality, never pixelated:** footage zoom capped at 1.6x; HUD/text crops may go higher. Final encodes CRF 18 or better.
+- **Quality:** intermediates CRF 12, finals CRF 17-18.
 - **Dark shots get lightened** (owner: "if video is dark lighten it"): measured luma under ~52 on 0-255 (daylight game frames are
   60-90) gets a clean gamma/brightness lift. Never WASTED/BUSTED screens or menus (`"nolift"`).
 

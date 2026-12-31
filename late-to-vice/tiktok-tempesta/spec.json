@@ -3,188 +3,189 @@
  "focus_x": 960,
  "layout": "full",
  "nograde": true,
+ "precropped": true,
  "source_ranges": [
   [
-   7634.5,
-   7634.934,
-   0.5,
+   7634.3,
+   7634.919,
+   1.0,
    1,
-   "fps=60,pad=3360:1620:480:0:black,scale=10080:4860:flags=bicubic,zoompan=z='1.75*(1.15+(1.15-1.15)*on/(0.45*60))':x='(900+480)*3-iw/zoom/2':y='min(max(0,560*3-ih/zoom/2),3240-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.6:5:5:0.0"
+   "fps=30,crop=1080:1080:420:0,unsharp=3:3:0.3:3:3:0.0"
   ],
   [
    7634.95,
-   7635.259,
-   0.5,
+   7635.569,
+   1.0,
    1,
-   "fps=60,pad=3360:1620:480:0:black,scale=10080:4860:flags=bicubic,zoompan=z='1.75*(1.4+(1.4-1.4)*on/(0.325*60))':x='(900+480)*3-iw/zoom/2+(18*sin(on*2.7)+10*sin(on*5.3))*lt(on,14)':y='min(max(0,590*3-ih/zoom/2+(12*cos(on*3.1))*lt(on,14)),3240-ih/zoom)':d=1:s=1920x1080:fps=60,eq=brightness='if(lt(t,0.06),0.45,if(lt(t,0.12),0.2,0))':eval=frame,unsharp=5:5:0.6:5:5:0.0"
+   "fps=30,crop=982:982:'min(max(409+(14*sin(n*2.7)+8*sin(n*5.3))*lt(t,0.25),0),938)':'min(max(69+(9*cos(n*3.1))*lt(t,0.25),0),98)':exact=1,scale=1080:1080:flags=lanczos,eq=brightness='if(lt(t,0.06),0.45,if(lt(t,0.12),0.2,0))':eval=frame,unsharp=3:3:0.3:3:3:0.0"
   ],
   [
-   7635.28,
-   7635.589,
-   0.5,
+   7635.6,
+   7636.469,
+   1.0,
    1,
-   "fps=60,pad=3360:1620:480:0:black,scale=10080:4860:flags=bicubic,zoompan=z='1.75*(1.6+(1.6-1.6)*on/(0.325*60))':x='(900+480)*3-iw/zoom/2':y='min(max(0,610*3-ih/zoom/2),3240-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.6:5:5:0.0"
+   "fps=30,crop=1080:1080:220:0,unsharp=3:3:0.3:3:3:0.0"
   ],
   [
    7250.5,
    7252.689,
+   1.0,
    1,
-   1,
-   "fps=60,pad=3360:1620:480:0:black,scale=10080:4860:flags=bicubic,zoompan=z='1.75*(1.55+(1.7-1.55)*on/(2.22*60))':x='(410+480)*3-iw/zoom/2':y='min(max(0,230*3-ih/zoom/2),3240-ih/zoom)':d=1:s=1920x1080:fps=60,eq=gamma=1.13:brightness=0.02,unsharp=5:5:0.6:5:5:0.0"
+   "fps=30,pad=1920:1920:0:420:black,scale=5760:5760:flags=lanczos,zoompan=z='(1920/1080)*(1.55+(1.7-1.55)*on/67)':x='min(max(0,410*3-iw/zoom/2),iw-iw/zoom)':y='min(max(1260,(230+420)*3-ih/zoom/2),4500-ih/zoom)':d=1:s=1080x1080:fps=30,eq=gamma=1.13:brightness=0.02,unsharp=3:3:0.3:3:3:0.0"
   ],
   [
    7633.0,
    7635.119,
+   1.0,
    1,
-   1,
-   "fps=60,pad=3360:1620:480:0:black,scale=10080:4860:flags=bicubic,zoompan=z='1.75*(1.1+(1.35-1.1)*on/(2.15*60))':x='(960+480)*3-iw/zoom/2':y='min(max(0,560*3-ih/zoom/2),3240-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.6:5:5:0.0"
+   "fps=30,crop=982:982:469:69:exact=1,scale=1080:1080:flags=lanczos,unsharp=3:3:0.3:3:3:0.0"
   ],
   [
    7227.0,
    7228.919,
+   1.0,
    1,
-   1,
-   "fps=60,pad=3360:1620:480:0:black,scale=10080:4860:flags=bicubic,zoompan=z='1.75*(1.15+(1.35-1.15)*on/(1.95*60))':x='(560+480)*3-iw/zoom/2':y='min(max(0,560*3-ih/zoom/2),3240-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.6:5:5:0.0"
+   "fps=30,crop=982:982:69:69:exact=1,scale=1080:1080:flags=lanczos,unsharp=3:3:0.3:3:3:0.0"
   ],
   [
    7258.0,
    7259.789,
+   1.0,
    1,
-   1,
-   "fps=60,pad=3360:1620:480:0:black,scale=10080:4860:flags=bicubic,zoompan=z='1.75*(1.3+(1.55-1.3)*on/(1.82*60))':x='(700+480)*3-iw/zoom/2':y='min(max(0,420*3-ih/zoom/2),3240-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.6:5:5:0.0"
+   "fps=30,crop=982:982:209:0:exact=1,scale=1080:1080:flags=lanczos,unsharp=3:3:0.3:3:3:0.0"
   ],
   [
    7380.0,
    7381.269,
+   1.0,
    1,
-   1,
-   "fps=60,pad=3360:1620:480:0:black,scale=10080:4860:flags=bicubic,zoompan=z='1.75*(1.1+(1.25-1.1)*on/(1.3*60))':x='(960+480)*3-iw/zoom/2':y='min(max(0,600*3-ih/zoom/2),3240-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.6:5:5:0.0"
+   "fps=30,crop=982:982:469:98:exact=1,scale=1080:1080:flags=lanczos,unsharp=3:3:0.3:3:3:0.0"
   ],
   [
    7442.0,
    7442.619,
+   1.0,
    1,
-   1,
-   "fps=60,pad=3360:1620:480:0:black,scale=10080:4860:flags=bicubic,zoompan=z='1.75*(1.1+(1.1-1.1)*on/(0.65*60))':x='(960+480)*3-iw/zoom/2':y='min(max(0,650*3-ih/zoom/2),3240-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.6:5:5:0.0"
+   "fps=30,crop=982:982:469:98:exact=1,scale=1080:1080:flags=lanczos,unsharp=3:3:0.3:3:3:0.0"
   ],
   [
    7442.65,
    7443.269,
+   1.0,
    1,
-   1,
-   "fps=60,pad=3360:1620:480:0:black,scale=10080:4860:flags=bicubic,zoompan=z='1.75*(1.45+(1.45-1.45)*on/(0.65*60))':x='(960+480)*3-iw/zoom/2':y='min(max(0,680*3-ih/zoom/2),3240-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.6:5:5:0.0"
+   "fps=30,crop=982:982:469:98:exact=1,scale=1080:1080:flags=lanczos,unsharp=3:3:0.3:3:3:0.0"
   ],
   [
    7627.4,
    7628.969,
+   1.0,
    1,
-   1,
-   "fps=60,pad=3360:1620:480:0:black,scale=10080:4860:flags=bicubic,zoompan=z='1.75*(1.0+(1.2-1.0)*on/(1.6*60))':x='(960+480)*3-iw/zoom/2':y='min(max(0,600*3-ih/zoom/2),3240-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.6:5:5:0.0"
+   "fps=30,pad=1920:1920:0:420:black,scale=5760:5760:flags=lanczos,zoompan=z='(1920/1080)*(1.0+(1.1-1.0)*on/48)':x='min(max(0,960*3-iw/zoom/2),iw-iw/zoom)':y='min(max(1260,(600+420)*3-ih/zoom/2),4500-ih/zoom)':d=1:s=1080x1080:fps=30,unsharp=3:3:0.3:3:3:0.0"
   ],
   [
-   7634.6,
-   7634.935,
-   0.5,
+   7634.35,
+   7634.919,
+   1.0,
    1,
-   "fps=60,pad=3360:1620:480:0:black,scale=10080:4860:flags=bicubic,zoompan=z='1.75*(1.0+(1.0-1.0)*on/(0.35*60))':x='(900+480)*3-iw/zoom/2':y='min(max(0,560*3-ih/zoom/2),3240-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.6:5:5:0.0"
+   "fps=30,crop=1080:1080:560:0,unsharp=3:3:0.3:3:3:0.0"
   ],
   [
    7634.95,
-   7635.234,
-   0.5,
+   7635.519,
+   1.0,
    1,
-   "fps=60,pad=3360:1620:480:0:black,scale=10080:4860:flags=bicubic,zoompan=z='1.75*(1.3+(1.3-1.3)*on/(0.3*60))':x='(900+480)*3-iw/zoom/2+(18*sin(on*2.7)+10*sin(on*5.3))*lt(on,14)':y='min(max(0,590*3-ih/zoom/2+(12*cos(on*3.1))*lt(on,14)),3240-ih/zoom)':d=1:s=1920x1080:fps=60,eq=brightness='if(lt(t,0.06),0.45,if(lt(t,0.12),0.2,0))':eval=frame,unsharp=5:5:0.6:5:5:0.0"
+   "fps=30,crop=982:982:'min(max(409+(14*sin(n*2.7)+8*sin(n*5.3))*lt(t,0.25),0),938)':'min(max(69+(9*cos(n*3.1))*lt(t,0.25),0),98)':exact=1,scale=1080:1080:flags=lanczos,eq=brightness='if(lt(t,0.06),0.45,if(lt(t,0.12),0.2,0))':eval=frame,unsharp=3:3:0.3:3:3:0.0"
   ],
   [
-   7635.25,
-   7635.534,
-   0.5,
+   7635.55,
+   7636.219,
+   1.0,
    1,
-   "fps=60,pad=3360:1620:480:0:black,scale=10080:4860:flags=bicubic,zoompan=z='1.75*(1.55+(1.55-1.55)*on/(0.3*60))':x='(900+480)*3-iw/zoom/2':y='min(max(0,610*3-ih/zoom/2),3240-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.6:5:5:0.0"
+   "fps=30,crop=1080:1080:360:0,unsharp=3:3:0.3:3:3:0.0"
   ],
   [
    7637.6,
-   7637.768,
-   0.1,
+   7637.689,
+   1.0,
    1,
-   "fps=60,pad=3360:1620:480:0:black,scale=10080:4860:flags=bicubic,zoompan=z='1.75*(1.45+(1.55-1.45)*on/(0.171*60))':x='(1690+480)*3-iw/zoom/2':y='min(max(0,420*3-ih/zoom/2),3240-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.6:5:5:0.0"
+   "fps=30,trim=end_frame=1,loop=loop=53:size=1:start=0,setpts=N/30/TB,pad=1920:1920:0:420:black,scale=5760:5760:flags=lanczos,zoompan=z='(1920/1080)*(1.45+(1.55-1.45)*on/51)':x='min(max(0,1690*3-iw/zoom/2),iw-iw/zoom)':y='min(max(1260,(420+420)*3-ih/zoom/2),4500-ih/zoom)':d=1:s=1080x1080:fps=30,unsharp=3:3:0.3:3:3:0.0"
   ],
   [
    7639.1,
-   7640.071,
-   0.6,
+   7640.719,
+   1.0,
    1,
-   "fps=60,pad=3360:1620:480:0:black,scale=10080:4860:flags=bicubic,zoompan=z='1.75*(1.3+(1.5-1.3)*on/(0.9899999999999999*60))':x='(930+480)*3-iw/zoom/2':y='min(max(0,690*3-ih/zoom/2),3240-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.6:5:5:0.0"
+   "fps=30,crop=982:982:439:98:exact=1,scale=1080:1080:flags=lanczos,unsharp=3:3:0.3:3:3:0.0"
   ],
   [
    7688.5,
    7690.469,
+   1.0,
    1,
-   1,
-   "fps=60,pad=3360:1620:480:0:black,scale=10080:4860:flags=bicubic,zoompan=z='1.75*(1.5+(1.62-1.5)*on/(2.0*60))':x='(300+480)*3-iw/zoom/2':y='min(max(0,340*3-ih/zoom/2),3240-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.6:5:5:0.0"
+   "fps=30,pad=1920:1920:0:420:black,scale=5760:5760:flags=lanczos,zoompan=z='(1920/1080)*(1.5+(1.62-1.5)*on/60)':x='min(max(0,300*3-iw/zoom/2),iw-iw/zoom)':y='min(max(1260,(340+420)*3-ih/zoom/2),4500-ih/zoom)':d=1:s=1080x1080:fps=30,unsharp=3:3:0.3:3:3:0.0"
   ],
   [
    7643.0,
    7644.019,
+   1.0,
    1,
-   1,
-   "fps=60,pad=3360:1620:480:0:black,scale=10080:4860:flags=bicubic,zoompan=z='1.75*(1.25+(1.25-1.25)*on/(1.05*60))':x='(760+480)*3-iw/zoom/2+(18*sin(on*2.7)+10*sin(on*5.3))*lt(on,14)':y='min(max(0,620*3-ih/zoom/2+(12*cos(on*3.1))*lt(on,14)),3240-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.6:5:5:0.0"
+   "fps=30,crop=982:982:'min(max(269+(14*sin(n*2.7)+8*sin(n*5.3))*lt(t,0.25),0),938)':'min(max(98+(9*cos(n*3.1))*lt(t,0.25),0),98)':exact=1,scale=1080:1080:flags=lanczos,unsharp=3:3:0.3:3:3:0.0"
   ],
   [
    7648.0,
    7650.069,
+   1.0,
    1,
-   1,
-   "fps=60,pad=3360:1620:480:0:black,scale=10080:4860:flags=bicubic,zoompan=z='1.75*(1.1+(1.3-1.1)*on/(2.1*60))':x='(960+480)*3-iw/zoom/2':y='min(max(0,520*3-ih/zoom/2),3240-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.6:5:5:0.0"
+   "fps=30,crop=982:982:469:29:exact=1,scale=1080:1080:flags=lanczos,unsharp=3:3:0.3:3:3:0.0"
   ],
   [
    7720.0,
    7720.769,
+   1.0,
    1,
-   1,
-   "fps=60,pad=3360:1620:480:0:black,scale=10080:4860:flags=bicubic,zoompan=z='1.75*(1.05+(1.05-1.05)*on/(0.8*60))':x='(960+480)*3-iw/zoom/2':y='min(max(0,560*3-ih/zoom/2),3240-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.6:5:5:0.0"
+   "fps=30,crop=1028:1028:446:46:exact=1,scale=1080:1080:flags=lanczos,unsharp=3:3:0.3:3:3:0.0"
   ],
   [
    7720.8,
    7721.569,
+   1.0,
    1,
-   1,
-   "fps=60,pad=3360:1620:480:0:black,scale=10080:4860:flags=bicubic,zoompan=z='1.75*(1.4+(1.4-1.4)*on/(0.8*60))':x='(960+480)*3-iw/zoom/2':y='min(max(0,560*3-ih/zoom/2),3240-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.6:5:5:0.0"
+   "fps=30,crop=982:982:469:69:exact=1,scale=1080:1080:flags=lanczos,unsharp=3:3:0.3:3:3:0.0"
   ],
   [
    7764.0,
    7765.169,
+   1.0,
    1,
-   1,
-   "fps=60,pad=3360:1620:480:0:black,scale=10080:4860:flags=bicubic,zoompan=z='1.75*(1.1+(1.3-1.1)*on/(1.2*60))':x='(1000+480)*3-iw/zoom/2':y='min(max(0,560*3-ih/zoom/2),3240-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.6:5:5:0.0"
+   "fps=30,crop=982:982:509:69:exact=1,scale=1080:1080:flags=lanczos,unsharp=3:3:0.3:3:3:0.0"
   ],
   [
    7799.6,
    7800.119,
+   1.0,
    1,
-   1,
-   "fps=60,pad=3360:1620:480:0:black,scale=10080:4860:flags=bicubic,zoompan=z='1.75*(1.0+(1.0-1.0)*on/(0.55*60))':x='(960+480)*3-iw/zoom/2':y='min(max(0,540*3-ih/zoom/2),3240-ih/zoom)':d=1:s=1920x1080:fps=60,eq=brightness='if(lt(t,0.06),0.45,if(lt(t,0.12),0.2,0))':eval=frame,unsharp=5:5:0.6:5:5:0.0"
+   "fps=30,crop=1080:1080:420:0,eq=brightness='if(lt(t,0.06),0.45,if(lt(t,0.12),0.2,0))':eval=frame,unsharp=3:3:0.3:3:3:0.0"
   ],
   [
    7800.15,
    7800.729,
+   1.0,
    1,
-   1,
-   "fps=60,pad=3360:1620:480:0:black,scale=10080:4860:flags=bicubic,zoompan=z='1.75*(1.3+(1.3-1.3)*on/(0.61*60))':x='(960+480)*3-iw/zoom/2':y='min(max(0,540*3-ih/zoom/2),3240-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.6:5:5:0.0"
+   "fps=30,crop=830:830:545:125:exact=1,scale=1080:1080:flags=lanczos,unsharp=3:3:0.3:3:3:0.0"
   ],
   [
    7800.7,
    7802.969,
+   1.0,
    1,
-   1,
-   "fps=60,pad=3360:1620:480:0:black,scale=10080:4860:flags=bicubic,zoompan=z='1.75*(1.15+(1.25-1.15)*on/(2.3*60))':x='(960+480)*3-iw/zoom/2':y='min(max(0,540*3-ih/zoom/2),3240-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.6:5:5:0.0"
+   "fps=30,pad=1920:1920:0:420:black,scale=5760:5760:flags=lanczos,zoompan=z='(1920/1080)*(1.15+(1.25-1.15)*on/69)':x='min(max(0,960*3-iw/zoom/2),iw-iw/zoom)':y='min(max(1260,(540+420)*3-ih/zoom/2),4500-ih/zoom)':d=1:s=1080x1080:fps=30,unsharp=3:3:0.3:3:3:0.0"
   ],
   [
    7639.2,
-   7641.05,
-   0.5,
+   7642.9,
+   1.0,
    1,
-   "fps=60,pad=3360:1620:480:0:black,scale=10080:4860:flags=bicubic,zoompan=z='1.75*(1.15+(1.45-1.15)*on/(1.85*60))':x='(930+480)*3-iw/zoom/2':y='min(max(0,690*3-ih/zoom/2),3240-ih/zoom)':d=1:s=1920x1080:fps=60,unsharp=5:5:0.6:5:5:0.0"
+   "fps=30,crop=982:982:439:98:exact=1,scale=1080:1080:flags=lanczos,unsharp=3:3:0.3:3:3:0.0"
   ]
  ],
  "caps": [
@@ -263,14 +264,5 @@
   "h": "Would you<br><span>go back for it?</span>",
   "k": "Late to Vice"
  },
- "end_len": 3.0,
- "segments": [
-  [
-   0,
-   35.633,
-   1,
-   1
-  ]
- ],
- "grade": "null"
+ "end_len": 3.0
 }

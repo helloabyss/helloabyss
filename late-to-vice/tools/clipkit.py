@@ -117,7 +117,10 @@ def cut_full(spec, src, out, dur):
     for i, g in enumerate(spec["segments"]):
         a, b, sp = g[:3]
         z = g[3] if len(g) > 3 else 1.0
-        parts.append(f"[0:v]trim={a}:{b},setpts=(PTS-STARTPTS)/{sp},fps=30,scale=1920:1080,crop=iw/{z}:ih/{z},scale=1920:1080,setsar=1[v{i}]")
+        if spec.get("precropped"):  # src is already the 1080x1350 feed, cut in one resample from the VOD: don't touch it
+            parts.append(f"[0:v]trim={a}:{b},setpts=(PTS-STARTPTS)/{sp},fps=30,setsar=1[v{i}]")
+        else:
+            parts.append(f"[0:v]trim={a}:{b},setpts=(PTS-STARTPTS)/{sp},fps=30,scale=1920:1080,crop=iw/{z}:ih/{z},scale=1920:1080,setsar=1[v{i}]")
         tempo = f"atempo={sp}" if sp >= 0.5 else f"atempo=0.5,atempo={sp / 0.5}"
         parts.append(f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,{tempo}[a{i}]")
         labels.append(f"[v{i}][a{i}]")
@@ -132,6 +135,10 @@ def cut_full(spec, src, out, dur):
         fx = min(max(int(spec.get("focus_x", 960)) - fw // 2, 0), 1920 - fw)
         parts.append(f"[fgs]crop={fw}:{fh}:{fx}:{(1080 - fh) // 2},scale=1080:608[fg]")
         parts.append(f"[bg][fg]overlay=0:{int(spec.get('fit_y', 656))},format=yuv420p[vout]")
+    elif spec.get("precropped"):
+        # 1080x1080 at native stream pixels, centred in the old 4:5 window (y 285-1635)
+        parts.append("[fgs]null[fg]")
+        parts.append("[bg][fg]overlay=0:420,format=yuv420p[vout]")
     else:
         parts.append(f"[fgs]crop=864:1080:{x}:0,scale=1080:1350[fg]")
         parts.append("[bg][fg]overlay=0:285,format=yuv420p[vout]")
