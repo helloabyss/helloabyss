@@ -1,4 +1,4 @@
-"""Money glitch Short (soda can / Yasmani), VOD 2973918626. Shots are cut to the one-take VO (vo.mp3, 55.4 s).
+"""Money glitch Short (soda can / Yasmani), VOD 2973918626. Shots are cut to the one-take VO (vo.mp3, 62.8 s; step 2 re-voiced 31 Dec with the location).
 Each shot: (vod_a, length, cx, cy, z0, z1). cx,cy = point in the 1920x1080 frame kept centred; z = zoom start/end."""
 import json
 U = "unsharp=5:5:0.7:5:5:0.0"
@@ -13,8 +13,12 @@ S = [  # vo window:
  (4925.8, 2.35, 1560, 600, 1.35, 1.6),   # 0.00 hook: Yasmani "Bucked you $138,420"
  (4927.0, 2.05, *BAL),                    # 2.35 cash $249,653
  (4657.0, 3.60, 1000, 560, 1.15, 1.3),    # 4.40 step 1 sodas
- (4738.0, 2.00, 960, 540, 1.1, 1.2),      # 8.00 step 2 ladder
- (4742.5, 1.60, 800, 560, 1.0, 1.15),     #      roof, AC vent
+ (4680.0, 2.00, 960, 540, 1.0, 1.08),     # 8.00 step 2: head to Little Cuba
+ (4729.4, 3.10, 1150, 500, 1.0, 1.08),    # 10.00 red & white shop, yellow awnings, by the overpass
+ (4733.0, 1.30, 1000, 540, 1.0, 1.05),    # 13.10 round the back
+ (4735.5, 1.60, 800, 500, 1.0, 1.06),     # 14.40 ladder next to the dumpster
+ (4738.0, 0.80, 960, 540, 1.0, 1.05),     # 16.00 climb
+ (4745.6, 0.85, 800, 640, 1.0, 1.06),     # 16.80 AC unit on the roof
  (4755.6, 2.95, 960, 640, 1.15, 1.3),     # 11.60 step 3 item wheel, stash bag
  (4766.0, 5.05, 850, 560, 1.05, 1.3),     # 14.55 step 4 drop / pick up
  (4779.7, 1.30, 1770, 200, 1.6, 2.2),     # 19.60 watch the bag
@@ -38,18 +42,21 @@ caps = [
  dict(a=0, b=2.35, pos="low", size="huge", kick="GTA 6 · still not patched", text='Infinite <span class="g">money glitch</span>', fx="slam"),
  dict(a=2.35, b=4.4, pos="low", text='Done it <span class="g">3 times</span>'),
  dict(a=4.4, b=8.0, pos="top", kick="Step 1", text="Before Yasmani: <span class=\"g\">buy sodas</span>"),
- dict(a=8.0, b=11.6, pos="top", kick="Step 2", text="Roof. <span class=\"g\">AC vent.</span>"),
- dict(a=11.6, b=14.55, pos="top", kick="Step 3", text="Item wheel → <span class=\"g\">bag</span>"),
- dict(a=14.55, b=19.6, pos="top", kick="Step 4", text="Drop. Pick up. <span class=\"g\">Repeat.</span>"),
- dict(a=19.6, b=25.5, pos="low", kick="Watch the bag", text='<span class="g">$13,680 → $138,420</span>'),
- dict(a=25.5, b=31.1, pos="top", kick="Yasmani paid", text='<span class="g">$138,420</span>'),
- dict(a=31.1, b=33.3, pos="top", kick="What the guides skip", text='Don\'t get <span class="r">greedy</span>'),
- dict(a=33.3, b=40.1, pos="low", kick="Warning", text='Past ~$200K it <span class="r">reverses</span>'),
- dict(a=40.1, b=43.55, pos="low", kick="My first run", text='$140,640 → <span class="r">$95,160</span>'),
- dict(a=43.55, b=47.1, pos="top", kick="Lucia texts?", text='<span class="r">Don\'t answer.</span>'),
- dict(a=47.1, b=50.5, pos="top", kick="I replied once", text='Frozen at <span class="r">$12,060</span>'),
- dict(a=50.5, b=53.6, pos="top", kick="3 runs", text='<span class="g">+$245,640</span>'),
- dict(a=53.6, b=55.4, pos="top", text='Save this <span class="g">before the patch</span>'),
+ dict(a=8.0, b=10.0, pos="top", kick="Step 2", text="Go to <span class=\"g\">Little Cuba</span>"),
+ dict(a=10.0, b=13.1, pos="top", kick="Step 2", text="Red & white shop, <span class=\"g\">yellow awnings</span>"),
+ dict(a=13.1, b=16.0, pos="top", kick="Step 2", text="Ladder <span class=\"g\">round the back</span>"),
+ dict(a=16.0, b=17.65, pos="top", kick="Step 2", text="Roof. <span class=\"g\">AC unit.</span>"),
+ dict(a=17.65, b=20.6, pos="top", kick="Step 3", text="Item wheel → <span class=\"g\">bag</span>"),
+ dict(a=20.6, b=25.65, pos="top", kick="Step 4", text="Drop. Pick up. <span class=\"g\">Repeat.</span>"),
+ dict(a=25.65, b=31.55, pos="low", kick="Watch the bag", text='<span class="g">$13,680 → $138,420</span>'),
+ dict(a=31.55, b=37.15, pos="top", kick="Yasmani paid", text='<span class="g">$138,420</span>'),
+ dict(a=37.15, b=39.35, pos="top", kick="What the guides skip", text='Don\'t get <span class="r">greedy</span>'),
+ dict(a=39.35, b=46.15, pos="low", kick="Warning", text='Past ~$200K it <span class="r">reverses</span>'),
+ dict(a=46.15, b=49.6, pos="low", kick="My first run", text='$140,640 → <span class="r">$95,160</span>'),
+ dict(a=49.6, b=53.15, pos="top", kick="Lucia texts?", text='<span class="r">Don\'t answer.</span>'),
+ dict(a=53.15, b=56.55, pos="top", kick="I replied once", text='Frozen at <span class="r">$12,060</span>'),
+ dict(a=56.55, b=59.65, pos="top", kick="3 runs", text='<span class="g">+$245,640</span>'),
+ dict(a=59.65, b=61.45, pos="top", text='Save this <span class="g">before the patch</span>'),
 ]
 FR = 0.031  # mksrc rounds each clip up ~1 frame; trim so the edit stays locked to the VO
 ranges = [[a, round(a + L - (FR if i < len(S) - 1 else 0), 3), 1, 1, zoom(L, cx, cy, z0, z1)] for i, (a, L, cx, cy, z0, z1) in enumerate(S)]
