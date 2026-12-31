@@ -1,0 +1,58 @@
+"""Money glitch Short (soda can / Yasmani), VOD 2973918626. Shots are cut to the one-take VO (vo.mp3, 55.4 s).
+Each shot: (vod_a, length, cx, cy, z0, z1). cx,cy = point in the 1920x1080 frame kept centred; z = zoom start/end."""
+import json
+U = "unsharp=5:5:0.7:5:5:0.0"
+def zoom(L, cx, cy, z0, z1):
+    z = f"({z0}+({z1}-{z0})*t/{L})"
+    return (f"pad=3840:2160:960:540:black,scale=w='trunc(3840*{z}/2)*2':h=-2:eval=frame:flags=bicubic,"
+            f"crop=1920:1080:'({cx}+960)*in_w/3840-960':'({cy}+540)*in_h/2160-540',{U}")
+BAL = (1770, 200, 2.2, 2.45)   # HUD balance, top right
+S = [  # vo window:
+ (4925.8, 2.35, 1560, 600, 1.35, 1.6),   # 0.00 hook: Yasmani "Bucked you $138,420"
+ (4927.0, 2.05, *BAL),                    # 2.35 cash $249,653
+ (4657.0, 3.60, 1000, 560, 1.15, 1.3),    # 4.40 step 1 sodas
+ (4738.0, 2.00, 960, 540, 1.1, 1.2),      # 8.00 step 2 ladder
+ (4742.5, 1.60, 800, 560, 1.0, 1.15),     #      roof, AC vent
+ (4755.6, 2.95, 960, 640, 1.15, 1.3),     # 11.60 step 3 item wheel, stash bag
+ (4766.0, 5.05, 850, 560, 1.05, 1.3),     # 14.55 step 4 drop / pick up
+ (4779.7, 1.30, 1770, 200, 1.6, 2.2),     # 19.60 watch the bag
+ (4781.0, 1.30, *BAL),                    # 20.90 $13,680
+ (4800.0, 1.25, *BAL),                    # 22.20 $68,400
+ (4831.0, 2.05, 1770, 200, 2.2, 2.55),     # 23.45 $138,420
+ (4902.5, 1.25, 960, 560, 1.0, 1.1),      # 25.50 to Yasmani
+ (4921.5, 4.35, 1250, 560, 1.0, 1.35),    # 26.75 he paid me
+ (1660.0, 2.20, 900, 560, 1.0, 1.1),      # 31.10 the part the guides skip (run 1, night)
+ (1672.0, 4.25, 1770, 200, 1.8, 2.4),     # 33.30 don't get greedy: 5,040 -> 140,640
+ (1700.0, 2.55, *BAL),                    # 37.55 it reverses
+ (1674.0, 2.00, *BAL),                    # 40.10 hit 140,640
+ (1705.0, 1.45, 1770, 200, 2.2, 2.5),     #       dropped to 95,160
+ (4767.0, 3.55, 1690, 930, 1.25, 1.45),     # 43.55 Lucia texts mid-ritual
+ (2891.0, 2.40, 790, 520, 1.35, 1.5),     # 47.10 I replied once
+ (2934.5, 1.00, *BAL),                    #       frozen at $12,060
+ (4846.0, 3.10, 850, 560, 1.0, 1.15),     # 50.50 three runs
+ (4926.5, 4.60, 960, 540, 1.0, 1.15),     # 53.60 save this + CTA + end card
+]
+caps = [
+ dict(a=0, b=2.35, pos="low", size="huge", kick="GTA 6 · still not patched", text='Infinite <span class="g">money glitch</span>', fx="slam"),
+ dict(a=2.35, b=4.4, pos="low", text='Done it <span class="g">3 times</span>'),
+ dict(a=4.4, b=8.0, pos="top", kick="Step 1", text="Before Yasmani: <span class=\"g\">buy sodas</span>"),
+ dict(a=8.0, b=11.6, pos="top", kick="Step 2", text="Roof. <span class=\"g\">AC vent.</span>"),
+ dict(a=11.6, b=14.55, pos="top", kick="Step 3", text="Item wheel → <span class=\"g\">bag</span>"),
+ dict(a=14.55, b=19.6, pos="top", kick="Step 4", text="Drop. Pick up. <span class=\"g\">Repeat.</span>"),
+ dict(a=19.6, b=25.5, pos="low", kick="Watch the bag", text='<span class="g">$13,680 → $138,420</span>'),
+ dict(a=25.5, b=31.1, pos="top", kick="Yasmani paid", text='<span class="g">$138,420</span>'),
+ dict(a=31.1, b=33.3, pos="top", kick="What the guides skip", text='Don\'t get <span class="r">greedy</span>'),
+ dict(a=33.3, b=40.1, pos="low", kick="Warning", text='Past ~$200K it <span class="r">reverses</span>'),
+ dict(a=40.1, b=43.55, pos="low", kick="My first run", text='$140,640 → <span class="r">$95,160</span>'),
+ dict(a=43.55, b=47.1, pos="top", kick="Lucia texts?", text='<span class="r">Don\'t answer.</span>'),
+ dict(a=47.1, b=50.5, pos="top", kick="I replied once", text='Frozen at <span class="r">$12,060</span>'),
+ dict(a=50.5, b=53.6, pos="top", kick="3 runs", text='<span class="g">+$245,640</span>'),
+ dict(a=53.6, b=55.4, pos="top", text='Save this <span class="g">before the patch</span>'),
+]
+FR = 0.031  # mksrc rounds each clip up ~1 frame; trim so the edit stays locked to the VO
+ranges = [[a, round(a + L - (FR if i < len(S) - 1 else 0), 3), 1, 1, zoom(L, cx, cy, z0, z1)] for i, (a, L, cx, cy, z0, z1) in enumerate(S)]
+tot = sum(L for _, L, *r in S)
+spec = dict(slug="money-glitch", focus_x=960, layout="full", nograde=True, source_ranges=ranges, caps=caps,
+            end=dict(a=round(tot - 2.4, 2), h='Save this<br><span>before the patch.</span>', k="Late to Vice"))
+json.dump(spec, open(__file__.replace("make_spec.py", "spec.json"), "w"), indent=1)
+print("total", round(tot, 2))

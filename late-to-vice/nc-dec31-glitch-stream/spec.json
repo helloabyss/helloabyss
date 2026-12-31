@@ -1,0 +1,65 @@
+{
+ "vod": "/tmp/claude-0/s/280785235028/scratchpad/tw8/vod.mp4",
+ "sections": [
+  [
+   "Night drive",
+   0,
+   340
+  ],
+  [
+   "Night robbery",
+   560,
+   780
+  ],
+  [
+   "Gas stop",
+   790,
+   850
+  ],
+  [
+   "Back on the road",
+   850,
+   1180
+  ],
+  [
+   "Money glitch: run 1",
+   1180,
+   1800
+  ],
+  [
+   "Jewelry store",
+   2070,
+   2420
+  ],
+  [
+   "Money glitch: run 2",
+   2730,
+   3030
+  ],
+  [
+   "Clothes shopping",
+   3290,
+   3860
+  ],
+  [
+   "The safe job",
+   4030,
+   4200
+  ],
+  [
+   "Stealing the SUV",
+   4250,
+   4620
+  ],
+  [
+   "Money glitch: run 3",
+   4620,
+   4950
+  ],
+  [
+   "Ride out",
+   4990,
+   5284
+  ]
+ ]
+}

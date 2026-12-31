@@ -1,44 +1,61 @@
-# Posting package: Stash bag money glitch (explainer)
+# GTA 6 Infinite Money Glitch After Patch: Soda Can + Yasmani (Short, ~58 s)
 
-**Files:** `late-to-vice-money-glitch.mp4` · `late-to-vice-money-glitch-cover-frame.mp4` · `thumbnail.jpg`
-**Length:** 38.5s · 1080×1920 · voiceover (ElevenLabs, Liam) over low game audio, -14 LUFS
-**Credit:** method from Paul Yorke (@oimatrixioYT on X), credited on screen and in the captions.
+**Source:** Twitch VOD 2973918626 (31 Dec). Three runs on stream: run 1 (19:40–30:00), run 2 (46:00–50:30, Lucia's
+text), run 3 (1:17:30–1:22:10, daylight, used for every step). Narrated in the owner's clone, one take, checked word by word.
+
+**Two versions (rule: TikTok vs YouTube):**
+- YouTube Shorts: `late-to-vice-money-glitch.mp4` (LIKE + SUBSCRIBE, "And subscribe for more.")
+- TikTok: `late-to-vice-money-glitch-tiktok.mp4` (LIKE + FOLLOW, "And follow for more.")
+- Covers: `thumbnail.jpg`, and each version's `-cover-frame` MP4 opens on it.
 
 ## TikTok
-**Caption** (paste as-is):
+Caption:
 ```
-GTA 6 stash bag money glitch, step by step 👇 $600 → $1,200 in one loop. Works on the latest update (Dec 2026), but glitches get patched, so use it while it lasts. Credit: Paul Yorke (@oimatrixioYT). Biggest stack you've hit? #GTA6 #GTAVI #GTA6Glitch #GTA6Money #GTA6Tips #LateToVice
+GTA 6 infinite money glitch still works after the patch 💰 Soda can + Yasmani, step by step. Don't get greedy and DON'T answer Lucia 😭 Save this before it's patched #GTA6 #GTAVI #GTA6MoneyGlitch #GTA6Tips #LateToVice
 ```
-**Cover:** Edit cover → Upload `thumbnail.jpg` (or post the `-cover-frame` MP4 and pick frame 1)
-**Pinned comment:**
+Pinned comment:
 ```
-The steps: grab a stash bag + crouch → hold L1 (LB on Xbox) → Items → select the bag → drop it → DON'T touch the left stick, turn the camera with the right stick → pick it back up → repeat. If a patch kills it, tell me and I'll update this.
+Did it 3 times on stream: +$245,640 total. Past ~$200K the bag starts going backwards. Did it work for you? 👇
 ```
 
 ## YouTube Shorts
-**Title** (under 100 chars):
+Title:
 ```
-GTA 6 Money Glitch: Stash Bag Doubles Every Loop (Step by Step) #shorts
+GTA 6 How to Do the Infinite Money Glitch After Patch (Yasmani Money Glitch) 💰 #shorts
 ```
-**Description:**
+Description:
 ```
-The stash bag glitch in 6 steps: crouch, weapon wheel, Items, drop, turn the camera (right stick only), pick up, repeat.
-Bag value went $600 → $1,200 per loop in our run. Worked on the latest update as of Dec 2026; glitches get patched.
-Method credit: Paul Yorke (@oimatrixioYT on X).
-#GTA6 #GTAVI #GTA6Glitch #shorts
+GTA 6 infinite money glitch after patch, step by step (Yasmani / soda can glitch). Tested 3 times on stream, 31 Dec:
+1. Before handing the loot bag to Yasmani, buy some sodas.
+2. Go up to the roof of the building and find the AC vent.
+3. Open the item wheel and select the bag.
+4. Drop the bag and pick it up. Repeat. Watch the bag value climb.
+What other guides skip: push the bag too far and the value goes backwards (past about $200K it reverses; my first run fell from $140,640 to $95,160). And if Lucia texts you mid-glitch, don't reply: it stops the glitch.
+Glitches can be patched at any time. Save this.
+🎮 Live on Twitch: https://www.twitch.tv/vicetroybillion
+📱 TikTok: https://www.tiktok.com/@latetovice
+#GTA6 #GTAVI #GTA6MoneyGlitch #shorts
 ```
-**Tags:**
+Tags:
 ```
-GTA 6, GTA VI, GTA 6 money glitch, GTA 6 glitch, GTA 6 stash bag, GTA 6 money, GTA 6 tips, GTA 6 tutorial, GTA 6 duplication glitch, Late to Vice
+gta 6 money glitch after patch, gta 6 infinite money glitch, gta 6 infinite money glitch after patch, gta 6 yasmani money glitch, gta 6 money glitch, gta 6 money glitch solo, gta 6 money bag glitch, gta 6 infinite money bag glitch, gta 6 money glitch chapter 3, gta 6 how to make money, gta 6, gta vi, late to vice
 ```
-**Thumbnail:** Edit thumbnail → `thumbnail.jpg` (or post the `-cover-frame` MP4)
-**Pinned comment:**
+Pinned comment:
 ```
-Steps: stash bag + crouch → hold L1/LB → Items → select bag → drop → don't touch the left stick, turn the camera with the right → pick up → repeat. Still working for you? Reply with your platform so others know.
+Did it 3 times on stream: +$245,640 total. Past ~$200K the bag starts going backwards. Did it work for you? 👇
 ```
 
+## Claims to check
+| Claim | Source | Checked |
+|---|---|---|
+| Works, done 3 times | VOD: Yasmani payouts at ~29:48, ~50:15, 1:22:06 | ✅ frames |
+| Run 3 bag $13,680 → $68,400 → $138,420 | HUD at 1:19:41, 1:20:00, 1:20:31 | ✅ frames |
+| Yasmani paid $138,420; cash $111,233 → $249,653 | Popup "Bucked You $138,420" 1:22:06; HUD 1:22:07 | ✅ frames |
+| Run 1 bag $140,640 → $95,160, paid $95,160; cash $8,242 → $103,402 | HUD 27:54, 28:25; 29:54 | ✅ frames |
+| Run 2 stopped at $12,060 after replying to Lucia; cash $103,402 → $115,462 | Lucia reply 48:12; HUD 48:55, 50:20 | ✅ frames |
+| Total from 3 runs $245,640 | 95,160 + 12,060 + 138,420 | ✅ maths |
+| "Past ~$200K it reverses" | Owner's own test (not reached on this VOD; the drop on camera happened at $140,640) | ⚠️ owner's claim, said as "about" |
+| Sodas = energy drinks in the HUD | HUD "ENERGY DRINK (2/2)" | ✅ frames |
+
 ## Before you post
-- [ ] Watched it once with sound
-- [ ] Cover set on both apps
-- [ ] Tried the glitch once more today. If it's patched, don't post; it would date the channel.
-- [ ] Drive: set "Money bag glitch .mp4" back to Restricted
+- [ ] I watched the whole video with sound and every row in Claims to check is right
