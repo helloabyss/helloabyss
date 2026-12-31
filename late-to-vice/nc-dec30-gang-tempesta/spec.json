@@ -1,0 +1,60 @@
+{
+ "vod": "/tmp/claude-0/s/280785235028/scratchpad/tw9/vod.mp4",
+ "sections": [
+  [
+   "Night robbery",
+   0,
+   570
+  ],
+  [
+   "Gun shop",
+   950,
+   1110
+  ],
+  [
+   "Gang robbery",
+   1570,
+   1890
+  ],
+  [
+   "Stealing the SUV",
+   1890,
+   2130
+  ],
+  [
+   "Register and first mods",
+   2130,
+   2310
+  ],
+  [
+   "Euroform: the full build",
+   2700,
+   3080
+  ],
+  [
+   "The garage raid",
+   3590,
+   5530
+  ],
+  [
+   "To Kelly County",
+   6000,
+   6360
+  ],
+  [
+   "Tallaloko Resort",
+   6360,
+   6600
+  ],
+  [
+   "Into the woods",
+   6600,
+   7200
+  ],
+  [
+   "Pegassi Tempesta: the drive to Randy",
+   7200,
+   7810
+  ]
+ ]
+}
