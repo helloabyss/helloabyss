@@ -1,7 +1,7 @@
 # Posting package (raw clip): Jason and Lucia's most romantic moment
 
 **Format:** raw clip: game audio only, one text hook, hard cut on the payoff, no narration, no end card.
-**Cover:** overhead shot of the white Toros as Lucia asks "Think that'll be us one day?" (VOD 1:38:19), title in Vice yellow.
+**Cover:** side view of the white Toros as Lucia says "I'll resuscitate you" (VOD 1:38:37), title in Vice yellow.
 **Files:** `late-to-vice-raw-last-breath.mp4` (same file for **both** apps) · `late-to-vice-raw-last-breath-cover-frame.mp4` · `thumbnail.jpg`
 **Source:** Twitch VOD 2973803796 (30 Dec)
 **Search phrases:** gta 6 jason and lucia, gta 6 lucia
