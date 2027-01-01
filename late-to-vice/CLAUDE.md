@@ -269,7 +269,7 @@ notification-style card with the speaker's in-game avatar, over the full-bleed z
 Build with `node tools/msgcover.js plate.png avatar.png "Randy" "Perfect.<br>This is great condition." out.jpg`.
 **Every cover has a title** (owner, 31 Dec: "you keep leaving the title off the thumbnail"): the message card *plus* a
 Pricedown title (white, black outline and drop, sky-blue Oswald subtitle) with `node tools/covertitle.js in.jpg out.jpg
-"LINE|LINE" <top_px> "<subtitle>" <size> [1 = add logo + wordmark]`. Never over a face or the subject; never on the wordmark.
+"LINE|LINE" <top_px> "<subtitle>" <size> [1 = add logo + wordmark] [title colour, e.g. "#ffb347" Vice yellow]`. Never over a face or the subject; never on the wordmark.
 The line must really be said in the video; note in Claims when a subtitle line is set as a card.
 
 **Covers (Shorts):**
