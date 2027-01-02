@@ -1,0 +1,4 @@
+file '/home/user/helloabyss/late-to-vice/raw-burn/late-to-vice-raw-burn.mp4.work/00.mp4'
+file '/home/user/helloabyss/late-to-vice/raw-burn/late-to-vice-raw-burn.mp4.work/01.mp4'
+file '/home/user/helloabyss/late-to-vice/raw-burn/late-to-vice-raw-burn.mp4.work/02.mp4'
+file '/home/user/helloabyss/late-to-vice/raw-burn/late-to-vice-raw-burn.mp4.work/03.mp4'

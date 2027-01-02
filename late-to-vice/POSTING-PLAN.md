@@ -25,6 +25,7 @@ gets its own push. Tick a row when posted, and log the numbers after 24-48 h.
 | 4 | I hope Rockstar doesn't patch this (after the full money glitch Short is up) | `raw-glitch` | [ ] |
 | 5 | Robbing a jewelry store, calmly | `raw-jewelry` | [ ] |
 | 5 | Lucia came for their car | `raw-gang` | [ ] |
+| 5 | This GTA 6 NPC has a business plan | `raw-burn` | [ ] |
 
 ## Illuminati follow-up
 - Reply to early comments; pin a debate question ("What else do you think Cal knows? 👀").
