@@ -16,6 +16,7 @@ gets its own push. Tick a row when posted, and log the numbers after 24-48 h.
 | 1 | Eavesdropping on a gang | `raw-exorcist` | [ ] |
 | 2 | This GTA 6 NPC needs therapy | `raw-npc-dominate` | [ ] |
 | 2 | Jason and Lucia's most romantic moment | `raw-last-breath` | [ ] |
+| 2b | Last breath, full conversation (post 1–2 days after #2, link it as #2's related video) | `raw-last-breath-full` | [ ] |
 | 2 | GTA 6 NPCs are unhinged | `raw-npc-daddies` | [ ] |
 | 3 | Lucia's driving | `raw-bike` | [ ] |
 | 3 | Escaping the police garage like a pro | `raw-busted` | [ ] |
