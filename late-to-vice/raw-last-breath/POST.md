@@ -1,7 +1,7 @@
 # Posting package (raw clip): Jason and Lucia's most romantic moment
 
 **Format:** raw clip: game audio only, one text hook, hard cut on the payoff, no narration, no end card.
-**Cover:** your photo-mode side view of the white Toros under the monorail at dusk, brightened, "LAST BREATH" in yellow-green (option 1 of 7 in `cover-options/`). Edit cover → Upload `thumbnail.jpg` (or post the `-cover-frame` MP4 and pick frame 1)
+**Cover:** your photo-mode side view of the white Toros under the monorail at dusk, brightened, "LAST BREATH" in white with a green accent behind it (option 1 of 7 in `cover-options/`). Edit cover → Upload `thumbnail.jpg` (or post the `-cover-frame` MP4 and pick frame 1)
 **Files:** `late-to-vice-raw-last-breath.mp4` (same file for **both** apps) · `late-to-vice-raw-last-breath-cover-frame.mp4` · `thumbnail.jpg`
 **Source:** Twitch VOD 2973803796 (30 Dec)
 **Search phrases:** gta 6 jason and lucia, gta 6 lucia

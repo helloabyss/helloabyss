@@ -269,6 +269,7 @@ three title covers). **Shorts only:** long-form covers keep the GTA-font (Priced
 notification-style card with the speaker's in-game avatar, over the full-bleed zoomed frame it contradicts
 (Randy: "Perfect. This is great condition." over the carjack). Irony at shelf size, no poster title.
 Build with `node tools/msgcover.js plate.png avatar.png "Randy" "Perfect.<br>This is great condition." out.jpg`.
+**White title, green accent** (owner, 2 Jan 2027: "make a last breath thumb title with white instead … add a hint of green behind it like the money glitch title, that was a cool touch"): white Pricedown title with a yellow-green `#c8ff3c` copy peeking out behind it, up and to the left, like the cyan/pink offsets on the money glitch "GLITCH". `node tools/covertitle.js in out "LINE|LINE" top "" size 1 "#ffffff" "#c8ff3c"`. Default for new covers.
 **Every cover has a title** (owner, 31 Dec: "you keep leaving the title off the thumbnail"): the message card *plus* a
 Pricedown title (white, black outline and drop, sky-blue Oswald subtitle) with `node tools/covertitle.js in.jpg out.jpg
 "LINE|LINE" <top_px> "<subtitle>" <size> [1 = add logo + wordmark] [title colour, e.g. "#ffb347" Vice yellow]`. Never over a face or the subject; never on the wordmark.
@@ -335,6 +336,12 @@ fastest Short to make (no narration, one hook, captions) and every stream is ful
 ignoring all the gameplay ahead").** When the owner points at one moment in a stream, build it, but still scan the
 whole VOD start to end (full transcript plus a frame sheet of every minute) and pitch everything else worth a video.
 Report the full slate, with the owner's moment as one part of it.
+
+## Shorter and sweeter (owner, 2 Jan 2027: "let's try to make the shorts shorter and sweeter, for future reference")
+
+Shorts default to the tight cut: **raw clips 10–15 s, narrated Shorts 15–25 s** (hard max 30 s). One moment, the payoff, out.
+Cut any line that isn't the setup or the punchline; speed through or drop everything between them. A longer version of the
+same scene (e.g. a full conversation) is a *follow-up* post, never the first one.
 
 ## Raw clips: the second Shorts format (owner, 31 Dec 2026: "Yes make the raw clips")
 
