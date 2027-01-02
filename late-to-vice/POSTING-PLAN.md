@@ -26,6 +26,7 @@ gets its own push. Tick a row when posted, and log the numbers after 24-48 h.
 | 5 | Robbing a jewelry store, calmly | `raw-jewelry` | [ ] |
 | 5 | Lucia came for their car | `raw-gang` | [ ] |
 | 5 | This GTA 6 NPC has a business plan | `raw-burn` | [ ] |
+| 6 | Part 2: the phone call (a day after part 1) | `raw-burn-2` | [ ] |
 
 ## Illuminati follow-up
 - Reply to early comments; pin a debate question ("What else do you think Cal knows? 👀").

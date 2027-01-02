@@ -81,3 +81,4 @@ Status key: ✅ delivered, waiting for your "watched" · 🔄 being made · ⏳ 
 | Raw clip: Jason and Lucia's most romantic moment | `raw-last-breath/` | ✅ sent 31 Dec | awaiting "watched" |
 | Raw clip: Wait, GTA 6 has Illuminati lore? | `raw-illuminati/` | ✅ sent 31 Dec | awaiting "watched" |
 | Raw: This GTA 6 NPC has a business plan (20.5s, burning car → lawsuit) | `raw-burn/` | ✅ sent 2 Jan | ✅ watched 2 Jan, ready to post |
+| Raw: Part 2: the phone call (20.8s, burning-car NPC calls Robbie) | `raw-burn-2/` | ✅ sent 2 Jan | awaiting "watched" |
