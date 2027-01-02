@@ -16,6 +16,7 @@ gets its own push. Tick a row when posted, and log the numbers after 24-48 h.
 | 1 | Eavesdropping on a gang | `raw-exorcist` | [ ] |
 | 2 | This GTA 6 NPC needs therapy | `raw-npc-dominate` | [ ] |
 | 1 | **Why won't GTA 6 let you shoot Mandy?** (mystery format, post first) | `raw-cant-shoot-mandy` | [ ] |
+| 2 | **Where does Mandy live in GTA 6?** (post a day after the shoot-Mandy one) | `raw-mandy-house` | [ ] |
 | 2 | Jason and Lucia's most romantic moment | `raw-last-breath` | [ ] |
 | 2b | Last breath, full conversation (post 1–2 days after #2, link it as #2's related video) | `raw-last-breath-full` | [ ] |
 | 2 | GTA 6 NPCs are unhinged | `raw-npc-daddies` | [ ] |
