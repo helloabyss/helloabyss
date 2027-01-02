@@ -49,7 +49,7 @@ Save this for later 📍 Key Lento → Calypso Ave → Peach Palm Dr, teal house
 | 0:07 | "…then Peach Palm Dr" | Minimap street label "Peach Palm Dr" |
 | 0:08.6 | "Teal house, black car outside" | Teal house with the dark coupe in the driveway; owner confirmed it is Mandy's |
 | 0:09.9 | "Mandy: Why are you still here, Jason?" | The game's own subtitle, Jason inside her house |
-| cover | Mandy's house + the map pin | Frames 680.2 (brightened) and the 413 ft marker |
+| cover | Mandy's house + Mandy at her fence | Frames 680.2 and 703.5 (brightened) |
 
 ## Before you post
 - [ ] **I watched the whole video with sound and every row in Claims to check is right**
