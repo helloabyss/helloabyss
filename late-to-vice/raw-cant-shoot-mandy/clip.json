@@ -1,0 +1,69 @@
+{
+ "vod": "/tmp/claude-0/s/280785235028/scratchpad/tw11/end.mp4",
+ "hook": "Why won't GTA 6 let you shoot Mandy?",
+ "out": "raw-cant-shoot-mandy/base.mp4",
+ "shots": [
+  [
+   495.5,
+   3.7,
+   960,
+   540,
+   1,
+   1,
+   1,
+   ""
+  ],
+  [
+   499.8,
+   1.5,
+   960,
+   540,
+   1,
+   1,
+   1,
+   ""
+  ],
+  [
+   502.0,
+   1.6,
+   960,
+   540,
+   1,
+   1,
+   1,
+   ""
+  ],
+  [
+   599.6,
+   3.6,
+   540,
+   540,
+   1,
+   1,
+   1,
+   ""
+  ]
+ ],
+ "subs": [
+  [
+   495.5,
+   499.2,
+   "Aiming at Mandy: locked."
+  ],
+  [
+   499.8,
+   501.3,
+   "Aiming at the trash: works fine."
+  ],
+  [
+   502.0,
+   503.6,
+   "Back at Mandy: locked again."
+  ],
+  [
+   599.6,
+   603.2,
+   "A minute later, the game had one more thing to say:"
+  ]
+ ]
+}

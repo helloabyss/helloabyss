@@ -88,3 +88,4 @@ Status key: ✅ delivered, waiting for your "watched" · 🔄 being made · ⏳ 
 | Raw: GTA 6 NPCs are preparing for war (carrier pigeons / hair wars) | `raw-npc-pigeons/` | ✅ sent 2 Jan | awaiting "watched" |
 | Raw: This GTA 6 NPC reads your future from your trash | `raw-npc-psychic/` | ✅ sent 2 Jan | awaiting "watched" |
 | Raw: Last breath, full conversation (57s, opens cold on the flip, "Ooh, that sounds kinda hot") | `raw-last-breath-full/` | ✅ sent 2 Jan | awaiting "watched" |
+| Raw: Why won't GTA 6 let you shoot Mandy? (10.5s, the 🚫 crosshair, lore/mystery format) | `raw-cant-shoot-mandy/` | ✅ sent 2 Jan | awaiting "watched" |

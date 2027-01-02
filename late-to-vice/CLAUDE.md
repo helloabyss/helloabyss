@@ -308,6 +308,9 @@ Think like a DaVinci Resolve / CapCut short-form editor, not a stream clipper. E
   This replaces the earlier "if video is dark lighten it" rule: every shot, night footage included, goes out exactly as the
   game renders it. No gamma, brightness, saturation or tint on footage or on the blurred background. If a shot is too dark
   to read, pick a different shot instead of brightening it.
+- **Exception, too-dark night footage** (owner, 2 Jan 2027: "It's too dark", after "Adjust brightness"): lift it with a
+  black-safe curve, footage box only: `curves=all='0/0 0.08/0.13 0.25/0.42 0.6/0.8 1/1'`. Never a flat gamma or brightness
+  lift (it greys the blacks into the haze the owner hated), never saturation or tint. See `raw-cant-shoot-mandy/`.
 
 **Tutorials show the route, not just the action** (owner: "you missed a big step, which is where to go up on the roof").
 Every how-to step that needs a place gets its own shot of *where*: the building from outside, the ladder or door, the map pin.
