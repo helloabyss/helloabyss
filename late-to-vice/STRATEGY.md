@@ -19,9 +19,11 @@ Built from what the channel has actually done in its first ~10 days: 35 narrated
 One stream becomes, in this order:
 1. **5+ NPC/dialogue raw clips** (the volume engine). Full transcript first, captions word for word.
 2. **3+ action raw clips**: crashes, fails, getaways, BUSTED/WASTED, ending hard on the payoff.
-3. **1–2 narrated Shorts** when there's a story or a how-to (glitch, location, Randy's list), in the owner's
-   clone with the route shown for every step.
+3. **2–3 narrated Shorts** (commentary stays: owner, 2 Jan). Stories and how-tos (glitches, locations, Randy's
+   list) in the owner's clone, with the route shown for every step. Raw clips add volume; narration adds the voice.
 4. **1 long-form how-to per week**, 8–12 min, built on a search phrase ("GTA 6 How to…", "…Location").
+   **Money glitch guides come first** (owner, 2 Jan: "money glitch guides are huge"): every working glitch gets a
+   Short, then a long-form full guide with the mistakes, then a no-commentary cut. First one: `longform-money-glitch/`.
 5. **1 no-commentary cut** of the stream for search and watch hours (dead time cut, chapters).
 
 Target: **about 10 Shorts per stream** plus 1 long and 1 no-commentary cut.
