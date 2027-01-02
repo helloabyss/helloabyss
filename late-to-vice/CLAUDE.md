@@ -202,7 +202,7 @@ no autograde, no brightening, no saturation, no haze or tint (spec `"nograde": t
 `"grade": "null"`). Light sharpening to undo the vertical-crop softness is allowed. Graphics are
 **clean**: flat captions, the end card and buttons, the logo drop; no glows, light leaks, sun
 rays, lens flares or gradients on new work. Covers: real frames, cropped and zoomed, no posterfx
-colour effects (a brightness lift only if the frame is genuinely too dark to read).
+colour effects and no brightness lift: choose a better-lit frame instead.
 
 ## Grab them in the first 15 seconds, then make it shareable (owner, 29 Dec 2026: "thousands of views and nine shares is bad. Fix this")
 
@@ -301,8 +301,10 @@ Think like a DaVinci Resolve / CapCut short-form editor, not a stream clipper. E
   placed so they aren't ducked; keep them under the voice (whoosh ~0.35, impact ~0.75, ding ~0.4, boom ~0.8).
 - **Loop:** the last shot returns to the first image.
 - **Quality:** intermediates CRF 12, finals CRF 17-18.
-- **Dark shots get lightened** (owner: "if video is dark lighten it"): measured luma under ~52 on 0-255 (daylight game frames are
-  60-90) gets a clean gamma/brightness lift. Never WASTED/BUSTED screens or menus (`"nolift"`).
+- **No lifting dark shots, no grading at all** (owner, 2 Jan 2027: "You are doing the ugly color grading again … STOP THIS").
+  This replaces the earlier "if video is dark lighten it" rule: every shot, night footage included, goes out exactly as the
+  game renders it. No gamma, brightness, saturation or tint on footage or on the blurred background. If a shot is too dark
+  to read, pick a different shot instead of brightening it.
 
 **Tutorials show the route, not just the action** (owner: "you missed a big step, which is where to go up on the roof").
 Every how-to step that needs a place gets its own shot of *where*: the building from outside, the ladder or door, the map pin.
@@ -506,13 +508,8 @@ ducked to about 28% under the voice. Captions stay as on-screen keywords and don
   `spec.json`; the old explainer layout only if the owner asks). `tools/thumbkit.py` builds covers (hero-poster look, see Thumbnails above).
 - **Smaller captions** (owner, Dec 2026): caption text 54px, "huge" hooks 78px, kicker 24px, sub-line 30px (cut again after "Captions are too big")
   (set in `tools/clip_template_full.html`). Don't go back up to the old 92/150px.
-- **Nothing too dark** (owner, Dec 2026). Grade gameplay up (`clipkit.DEFAULT_GRADE`, gamma ~1.55 for
-  **But never a blanket lift** (owner, Dec 2026: "the videos are not clear, they all have a tint"). The old fixed grade
-  (gamma 1.55 on every shot) washed out bright shots into a milky haze. Grade **per shot from its measured brightness** with
-  `tools/autograde.py` (`grade_for(video, t)`): dark night shots get lifted, well-lit and daylight shots are left alone.
-  Long-form builds pass `"AUTO"` per shot; Shorts get it baked into each source range when the source is cut. The stream
-  footage itself is clean, so if a render looks hazy, the grade is the cause.
-  night footage) and keep the blurred fill bright.
+- **No grading** (owner, 2 Jan 2027: "STOP THIS"). The old "nothing too dark / grade gameplay up / autograde per shot"
+  notes are retired: footage goes out exactly as the game renders it, day or night. `tools/autograde.py` is not used.
 - Keep text out of TikTok's UI: padding 200px top / 150px right / 330px bottom.
 - Hook in the first second, a comment prompt at the end, and an end that loops back into the start.
 - Guide videos: no story spoilers; mark disputed facts "check"; there is no Chapter 6 (five chapters, then post-game).

@@ -45,10 +45,8 @@ def zoom(vod, L, cx, cy, z0, z1, fx, t_mid, sp=1.0):
         ye = f"min(max({py * K},({cy}+{py})*{K}-ih/zoom/2),{(py + H) * K}-ih/zoom)"
         vf = pre + (f"pad=1920:1920:0:{py}:black,scale={1920 * K}:{1920 * K}:flags=lanczos,"
                     f"zoompan=z='{z}':x='{xe}':y='{ye}':d=1:s=1080x1080:fps=30")
-    if "nolift" not in fx:
-        Y = luma(vod, t_mid)
-        if Y < 52:
-            vf += f",eq=gamma={1.0 + (52 - Y) / 52 * 0.6 + 0.12:.2f}:brightness=0.02"
+    # No colour grading of any kind (owner, 2 Jan 2027: "You are doing the ugly color grading again ... STOP THIS").
+    # Footage goes out exactly as the game renders it, dark shots included.
     if "flash" in fx:
         vf += ",eq=brightness='if(lt(t,0.06),0.45,if(lt(t,0.12),0.2,0))':eval=frame"
     return vf + "," + SHARP

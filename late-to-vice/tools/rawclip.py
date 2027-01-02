@@ -58,7 +58,7 @@ for k, (t0, t1, txt) in enumerate(c.get("subs", [])):
 await p.setContent({json.dumps(sh)});await p.waitForTimeout(500);await p.screenshot({{path:{json.dumps(sp_png)},omitBackground:true}});await b.close();}})();"""
     open(f"{work}/sub{k}.js", "w").write(jj); subprocess.run(["node", f"{work}/sub{k}.js"], check=True)
     subs.append((sp_png, o0, o1))
-fc = ("[0:v]split[a][b];[a]scale=-2:1920,crop=1080:1920,boxblur=24:2,eq=brightness=-0.06:saturation=0.9[bg];"
+fc = ("[0:v]split[a][b];[a]scale=-2:1920,crop=1080:1920,boxblur=24:2[bg];"
       "[bg][b]overlay=0:420[v1];[v1][1:v]overlay=0:0:shortest=1[v2];" +
       "".join(f"[v{k+2}][{k+2}:v]overlay=0:0:enable='between(t,{o0:.2f},{o1:.2f})'[v{k+3}];" for k, (_, o0, o1) in enumerate(subs)) +
       f"[v{len(subs)+2}]format=yuv420p[v];"
