@@ -1,1 +1,4 @@
 longform-*/out/
+
+# render scratch folders
+*.mp4.work/
