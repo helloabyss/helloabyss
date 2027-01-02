@@ -344,6 +344,11 @@ pinned comment), so one file serves both apps. Build: `python3 tools/rawclip.py 
 - **End on the payoff.** Not one second of walking over, looking around or reacting after it.
 - **Cut the middle:** speed up (2x) or cut everything between setup and payoff.
 - Same quality rules as every Short: pixel-for-pixel footage, no slow-mo, titled cover with no HUD in the crop.
+- **Captions go below the footage, never on it** (owner, 2 Jan 2027: "put the caption lower so it doesn't clash with the
+  original game caption … and try a nicer font"): Poppins 700, 46px, white with a 7px black stroke, in the band under the
+  1080x1080 footage (top 1522px). The game's own subtitles stay visible in the footage; ours never cover them. The hook on top is
+  the GTA font (Pricedown, all caps, 58px, white, black stroke and hard drop; owner: "top caption smaller, GTA font"). The LATE TO
+  VICE wordmark sits above the hook (top 192px).
 
 ## How to cut a Short (owner, Dec 2026: "the hook, the allure")
 
