@@ -1,11 +1,21 @@
 {
  "vod": "/tmp/claude-0/s/280785235028/scratchpad/tw9/vod.mp4",
- "hook": "Jason and Lucia's full conversation (wait for the crash)",
+ "hook": "He flipped the car. They kept talking.",
  "out": "raw-last-breath-full/late-to-vice-raw-last-breath-full.mp4",
  "shots": [
   [
-   5870.3,
-   4.6,
+   5892.4,
+   3.4,
+   960,
+   540,
+   1,
+   1,
+   1,
+   ""
+  ],
+  [
+   5869.0,
+   5.9,
    960,
    540,
    1,
@@ -156,6 +166,11 @@
  ],
  "subs": [
   [
+   5869.0,
+   5870.7,
+   "23 seconds earlier\u2026"
+  ],
+  [
    5870.8,
    5872.9,
    "So, what's good around here?"
@@ -194,6 +209,11 @@
    5888.95,
    5890.9,
    "Yeah. That's the dream, you know?"
+  ],
+  [
+   5891.0,
+   5892.35,
+   "Make it to old age and you're still f***ing."
   ],
   [
    5895.9,
