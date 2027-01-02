@@ -45,6 +45,6 @@ Pinned comment:
 | Cover | burning car with the man beside it, 0:54:38, no HUD in crop |
 
 ## Verification
-- [ ] **I watched the whole video with sound and every row in Claims to check is right**
-- [ ] Watched it once with sound
+- [x] **I watched the whole video with sound and every row in Claims to check is right** (owner, 2 Jan)
+- [x] Watched it once with sound
 - [ ] Cover set on both apps

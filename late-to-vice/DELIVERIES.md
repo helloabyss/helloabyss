@@ -80,4 +80,4 @@ Status key: ✅ delivered, waiting for your "watched" · 🔄 being made · ⏳ 
 | Raw clip: Eavesdropping on a gang in GTA 6 | `raw-exorcist/` | ✅ sent 31 Dec | awaiting "watched" |
 | Raw clip: Jason and Lucia's most romantic moment | `raw-last-breath/` | ✅ sent 31 Dec | awaiting "watched" |
 | Raw clip: Wait, GTA 6 has Illuminati lore? | `raw-illuminati/` | ✅ sent 31 Dec | awaiting "watched" |
-| Raw: This GTA 6 NPC has a business plan (20.5s, burning car → lawsuit) | `raw-burn/` | ✅ sent 2 Jan | awaiting "watched" |
+| Raw: This GTA 6 NPC has a business plan (20.5s, burning car → lawsuit) | `raw-burn/` | ✅ sent 2 Jan | ✅ watched 2 Jan, ready to post |
