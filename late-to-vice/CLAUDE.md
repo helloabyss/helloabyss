@@ -313,6 +313,20 @@ voice with a sidechain (not a flat 28% bed) and the voice is not pushed into a l
 HeyGen download; EQ: highpass 90, light presence (+2 dB @ 4.2 kHz, +1.5 dB shelf @ 9 kHz), loudnorm -16.
 
 
+## NPC conversations are the volume engine (owner, 2 Jan 2027: "double down on NPC conversations … for volume of shorts")
+
+The Illuminati raw clip reached ~4,000 views early, the best start yet. NPC and Jason/Lucia dialogue clips are the
+fastest Short to make (no narration, one hook, captions) and every stream is full of them, so they carry volume.
+- **Transcribe every VOD in full** (`faster-whisper small.en` over the whole audio, VAD on) before pitching anything.
+  List every line that is funny, unhinged, surprising or lore-ish (Cal, secret societies, conspiracies) in the VOD's
+  slate. Target: **at least 5 NPC/dialogue raw clips per stream**, on top of the action clips.
+- **Captions must be word for word.** Re-transcribe each chosen stretch at beam 5 with the voice band boosted
+  (highpass 200, lowpass 5000, dynaudnorm), and where the game shows subtitles, **copy the game's subtitles**: they win
+  over the transcript. Star swearing in captions; never clip a stretch with slurs, and never caption words we are not sure of.
+- **Hook** names the surprise without spoiling the line ("GTA 6 NPCs have no filter", "Wait, GTA 6 has Illuminati lore?").
+- End on the punchline; cover uses a clean frame of the speaker or the place, title = the line's key words.
+- Build with `tools/rawclip.py` (`"subs"`), 7-20 s each. Post ~3 a day (see `POSTING-PLAN.md`).
+
 ## Raw clips: the second Shorts format (owner, 31 Dec 2026: "Yes make the raw clips")
 
 From a 10M-view GTA 6 clipper (notes in `VIRAL-SHORTS.md`): **8–20 s, game audio only, one text hook on screen the
