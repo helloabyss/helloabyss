@@ -84,3 +84,6 @@ Status key: ✅ delivered, waiting for your "watched" · 🔄 being made · ⏳ 
 | Raw: Part 2: the phone call (20.8s, burning-car NPC calls Robbie) | `raw-burn-2/` | ✅ sent 2 Jan | awaiting "watched" |
 | Raw: Visiting Mandy while Lucia's not looking (20.8s) | `raw-mandy-porch/` | ✅ sent 2 Jan | awaiting "watched" |
 | Raw: How not to be a creepy stalker in GTA 6 (17.9s, Mandy windows → Running on Empty) | `raw-mandy-window/` | ✅ sent 2 Jan | awaiting "watched" |
+| Raw: This GTA 6 NPC has done his own research (cigarettes / mind control) | `raw-npc-cigs/` | ✅ sent 2 Jan | awaiting "watched" |
+| Raw: GTA 6 NPCs are preparing for war (carrier pigeons / hair wars) | `raw-npc-pigeons/` | ✅ sent 2 Jan | awaiting "watched" |
+| Raw: This GTA 6 NPC reads your future from your trash | `raw-npc-psychic/` | ✅ sent 2 Jan | awaiting "watched" |
