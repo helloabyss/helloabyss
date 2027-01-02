@@ -202,7 +202,9 @@ no autograde, no brightening, no saturation, no haze or tint (spec `"nograde": t
 `"grade": "null"`). Light sharpening to undo the vertical-crop softness is allowed. Graphics are
 **clean**: flat captions, the end card and buttons, the logo drop; no glows, light leaks, sun
 rays, lens flares or gradients on new work. Covers: real frames, cropped and zoomed, no posterfx
-colour effects and no brightness lift: choose a better-lit frame instead.
+colour effects and no brightness lift: choose a better-lit frame instead. **Exception (owner, 2 Jan 2027: "Adjust brightness",
+"Side view too dark"):** the owner's photo-mode shots may get a clean gamma lift (no tint, no colour shift) when a cover is too dark,
+and every cover round offers several numbered iterations to pick from (owner: "Generate multiple iterations").
 
 ## Grab them in the first 15 seconds, then make it shareable (owner, 29 Dec 2026: "thousands of views and nine shares is bad. Fix this")
 
