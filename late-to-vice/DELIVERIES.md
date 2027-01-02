@@ -89,4 +89,5 @@ Status key: ✅ delivered, waiting for your "watched" · 🔄 being made · ⏳ 
 | Raw: This GTA 6 NPC reads your future from your trash | `raw-npc-psychic/` | ✅ sent 2 Jan | awaiting "watched" |
 | Raw: Last breath, full conversation (57s, opens cold on the flip, "Ooh, that sounds kinda hot") | `raw-last-breath-full/` | ✅ sent 2 Jan | awaiting "watched" |
 | Raw: Why won't GTA 6 let you shoot Mandy? (10.5s, the 🚫 crosshair, lore/mystery format) | `raw-cant-shoot-mandy/` | ✅ sent 2 Jan | awaiting "watched" |
-| Raw: Where does Mandy live in GTA 6? (29.4s, route + full porch talk + follows her in; recut 2 Jan) | `raw-mandy-house/` | ✅ sent 2 Jan | awaiting "watched" |
+| Raw: Where does Mandy live in GTA 6? (29.4s, route + full porch talk + follows her in; recut 2 Jan) | `raw-mandy-house/` | ✅ sent 2 Jan | ✅ watched + posted 2 Jan |
+| Raw: Jason just got back from Mandy's… (13.3s, Running on Empty, Mandy ep. 3) | `raw-running-on-empty/` | ✅ sent 2 Jan | awaiting "watched" |
