@@ -327,6 +327,11 @@ fastest Short to make (no narration, one hook, captions) and every stream is ful
 - End on the punchline; cover uses a clean frame of the speaker or the place, title = the line's key words.
 - Build with `tools/rawclip.py` (`"subs"`), 7-20 s each. Post ~3 a day (see `POSTING-PLAN.md`).
 
+**The owner's highlights are additions, not the whole list (owner, 2 Jan 2027: "you defaulted to the Mandy saga
+ignoring all the gameplay ahead").** When the owner points at one moment in a stream, build it, but still scan the
+whole VOD start to end (full transcript plus a frame sheet of every minute) and pitch everything else worth a video.
+Report the full slate, with the owner's moment as one part of it.
+
 ## Raw clips: the second Shorts format (owner, 31 Dec 2026: "Yes make the raw clips")
 
 From a 10M-view GTA 6 clipper (notes in `VIRAL-SHORTS.md`): **8–20 s, game audio only, one text hook on screen the
